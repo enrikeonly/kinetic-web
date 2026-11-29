@@ -374,12 +374,20 @@
       });
       document.getElementById('copySummaryBtn').addEventListener('click', function () {
         var txt = document.getElementById('ackSummary').textContent || '';
-        if (!txt || !navigator.clipboard) return;
-        navigator.clipboard.writeText(txt).then(function () {
+        if (!txt) return;
+        var markCopied = function () {
           var b = document.getElementById('copySummaryBtn');
           b.textContent = I18N[st.lang].copied;
           setTimeout(function () { b.textContent = I18N[st.lang].btnCopy; }, 1800);
-        }).catch(function () {});
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(markCopied).catch(function () {});
+          return;
+        }
+        try {
+          var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); markCopied();
+        } catch (err) { void err; }
       });
       var spot = document.getElementById('spotlight');
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
