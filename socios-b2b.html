@@ -29,6 +29,7 @@
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 2.5px solid var(--cyan); outline-offset: 3px; box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.25); }
     .skip-link { position: fixed; left: -9999px; top: 10px; z-index: 99; padding: 10px 16px; border-radius: 10px; background: #050505; color: var(--cyan); border: 2px solid var(--cyan); font-weight: 800; font-size: 14px; }
     .skip-link:focus, .skip-link:focus-visible { left: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .spotlight { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.9; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 18%), rgba(168, 85, 247, 0.14), rgba(0, 240, 255, 0.05) 36%, transparent 68%); will-change: background; }
     @media (prefers-reduced-motion: reduce) { .spotlight { display: none; } }
     .wrap { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -207,6 +208,7 @@
           <button type="button" id="copySummaryBtn" class="btn-violet" data-i18n="btnCopy">Copiar resumen (1 tap)</button>
           <a id="mailtoDemoLink" href="mailto:soporte@kineticapp.com.mx" class="btn-cyan" data-i18n="btnMailto">Enviar correo para demo 10 min ›</a>
         </div>
+        <span id="copyLive" class="sr-only" role="status" aria-live="polite"></span>
       </div>
     </section>
   </main>
@@ -321,6 +323,7 @@
         var d = I18N[st.lang];
         document.documentElement.lang = st.lang;
         document.getElementById('skipLink').textContent = d.skip;
+        document.getElementById('langBtn').setAttribute('aria-label', st.lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés');
         document.getElementById('heroTitle').innerHTML = d.heroHtml;
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var k = el.getAttribute('data-i18n');
@@ -333,14 +336,23 @@
       document.getElementById('langBtn').addEventListener('click', function () {
         applyLang(st.lang === 'es' ? 'en' : 'es');
       });
-      document.querySelectorAll('.seg-btn').forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.role = b.getAttribute('data-role') === 'especialista' ? 'especialista' : 'club';
-          document.querySelectorAll('.seg-btn').forEach(function (x) {
-            var act = x === b;
-            x.classList.toggle('active', act);
-            x.setAttribute('aria-selected', act ? 'true' : 'false');
-          });
+      var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+      function selectSeg(b) {
+        st.role = b.getAttribute('data-role') === 'especialista' ? 'especialista' : 'club';
+        segBtns.forEach(function (x) {
+          var act = x === b;
+          x.classList.toggle('active', act);
+          x.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+      }
+      segBtns.forEach(function (b, idx) {
+        b.addEventListener('click', function () { selectSeg(b); });
+        b.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            var nxt = segBtns[(idx + (ev.key === 'ArrowRight' ? 1 : -1) + segBtns.length) % segBtns.length];
+            selectSeg(nxt); nxt.focus();
+          }
         });
       });
       document.getElementById('triageForm').addEventListener('submit', function (ev) {
@@ -377,17 +389,22 @@
         if (!txt) return;
         var markCopied = function () {
           var b = document.getElementById('copySummaryBtn');
+          var live = document.getElementById('copyLive');
           b.textContent = I18N[st.lang].copied;
+          if (live) live.textContent = I18N[st.lang].copied;
           setTimeout(function () { b.textContent = I18N[st.lang].btnCopy; }, 1800);
         };
+        var fallbackCopy = function () {
+          try {
+            var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); markCopied();
+          } catch (err) { void err; }
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(markCopied).catch(function () {});
+          navigator.clipboard.writeText(txt).then(markCopied).catch(function (err) { void err; fallbackCopy(); });
           return;
         }
-        try {
-          var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); markCopied();
-        } catch (err) { void err; }
+        fallbackCopy();
       });
       var spot = document.getElementById('spotlight');
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
