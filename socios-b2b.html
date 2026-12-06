@@ -174,9 +174,12 @@
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiSplitLbl">Escrow 40% + Puerta QR 60%</span><span class="mini-v" id="outSplit">$1,440 + $2,160</span></div>
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiFixedLbl">Cuota fija mensual Kinetic</span><span class="mini-v" id="outFixed">$0.00 MXN</span></div>
           </div>
+          <div id="sociosDialMount" aria-live="polite"></div>
         </div>
       </div>
     </section>
+
+    <section id="flujoUnitario" class="card" aria-label="Flujo unitario Kinetic"></section>
 
     <section id="triaje" class="card" aria-labelledby="triageTitle">
       <h2 id="triageTitle" data-i18n="triageTitle">Triaje Inbound &lt; 2 Minutos ($0 Stack Propio)</h2>
@@ -319,6 +322,7 @@
         document.getElementById('outNoShow').textContent = fmtMxn(nsWeek);
         document.getElementById('outSplit').textContent = '$' + emptyEsc.toLocaleString('en-US') + ' + $' + emptyDoor.toLocaleString('en-US');
         document.getElementById('outFixed').textContent = '$0.00 MXN';
+        window.dispatchEvent(new CustomEvent('kinetic:socios:recalc', { detail: { tariff: tariff, empty: empty, noShows: noShows, netMonth: netMonth, nsMonth: nsWeek * 4, lang: st.lang } }));
       }
       function applyLang(lang) {
         st.lang = lang === 'en' ? 'en' : 'es';
@@ -331,6 +335,7 @@
           var k = el.getAttribute('data-i18n');
           if (d[k]) el.textContent = d[k];
         });
+        recalc();
       }
       ['inpTariff', 'inpEmpty', 'inpNoShow'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', recalc);
@@ -408,23 +413,25 @@
         }
         fallbackCopy();
       });
-      var spot = document.getElementById('spotlight');
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (spot && !reduced) {
+      function initSpotlight() {
+        var spot = document.getElementById('spotlight');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!spot || reduced) return;
         var raf = 0; var lx = 50; var ly = 18;
         window.addEventListener('pointermove', function (e) {
           lx = Math.round((e.clientX / Math.max(1, window.innerWidth)) * 100);
           ly = Math.round((e.clientY / Math.max(1, window.innerHeight)) * 100);
           if (raf) return;
           raf = requestAnimationFrame(function () {
-            spot.style.setProperty('--mx', lx + '%');
-            spot.style.setProperty('--my', ly + '%');
-            raf = 0;
+            spot.style.setProperty('--mx', lx + '%'); spot.style.setProperty('--my', ly + '%'); raf = 0;
           });
         }, { passive: true });
       }
       recalc();
+      var onIdle = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback : function (fn) { setTimeout(fn, 16); };
+      onIdle(function () { initSpotlight(); recalc(); }, { timeout: 600 });
     })();
   </script>
+  <script defer src="/socios-flourish-viz.js"></script>
 </body>
 </html>
