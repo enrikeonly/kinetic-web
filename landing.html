@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-l1Ewiz+SNxTwDl2YJ/eFU4SmMv7jUV4h9A+BEZwH1RU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://kineticapp.com.mx; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-JaZprdIFujBwDMYJ7HOxCRACJCFm5H2fBgRmgyGGUKk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://kineticapp.com.mx; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="google" content="notranslate" />
   <meta name="google" content="nopagereadaloud" />
@@ -1161,19 +1161,42 @@
         });
       }
 
-      // Query params (?ref= y ?sede=)
+      // Query params (?ref= y ?sede=) con persistencia segura en sessionStorage
+      var WAITLIST_REF_STORAGE_KEY = '@kinetic_waitlist_ref_v1';
+      function sanitizeWaitlistRef(raw) {
+        var c = String(raw == null ? '' : raw).replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toUpperCase();
+        return /^[A-Z0-9_-]{2,24}$/.test(c) ? c : '';
+      }
+      function buildWaitlistOrigin(refVal) {
+        var c = sanitizeWaitlistRef(refVal);
+        return c ? ('kineticapp.com.mx?ref=' + c).slice(0, 120) : 'kineticapp.com.mx';
+      }
       (function parseQueryParams() {
         try {
           var p = new URLSearchParams(window.location.search);
           var clean = function (v) { return String(v || '').replace(/[<>"'`]/g, '').trim().slice(0, 64); };
-          state.ref = clean(p.get('ref'));
+          var fromUrl = sanitizeWaitlistRef(p.get('ref'));
+          var topWin = null;
+          try { if (window.top && window.top !== window && window.top.location.origin === window.location.origin) topWin = window.top; } catch (err) { void err; }
+          if (fromUrl) {
+            state.ref = fromUrl;
+            try { window.sessionStorage.setItem(WAITLIST_REF_STORAGE_KEY, fromUrl); } catch (err) { void err; }
+            try { if (topWin && topWin.sessionStorage) topWin.sessionStorage.setItem(WAITLIST_REF_STORAGE_KEY, fromUrl); } catch (err) { void err; }
+          } else {
+            var cachedRef = '';
+            try { cachedRef = window.sessionStorage.getItem(WAITLIST_REF_STORAGE_KEY) || ''; } catch (err) { void err; }
+            if (!cachedRef && topWin && topWin.sessionStorage) {
+              try { cachedRef = topWin.sessionStorage.getItem(WAITLIST_REF_STORAGE_KEY) || ''; } catch (err) { void err; }
+            }
+            state.ref = sanitizeWaitlistRef(cachedRef);
+          }
           state.sede = clean(p.get('sede') || p.get('club') || p.get('evento'));
           var pill = document.getElementById('refPill');
           if (pill && (state.sede || state.ref)) {
             pill.style.display = 'inline-flex';
             pill.textContent = state.sede ? '📍 ' + state.sede : '✦ Ref: ' + state.ref;
           }
-        } catch (_) {}
+        } catch (err) { void err; }
       })();
 
       // Hero GPU Canvas (60fps con pausa real)
@@ -1849,12 +1872,13 @@
             Authorization: 'Bearer ' + SUPABASE_KEY,
             Prefer: 'return=minimal'
           };
+          var originVal = buildWaitlistOrigin(state.ref);
           var resp = await fetch(SUPABASE_URL + '/rest/v1/rpc/registrar_waitlist_con_consentimiento_v286', {
             method: 'POST', headers: headers, signal: controller.signal,
             body: JSON.stringify({
               p_nombre: rawName, p_email: rawEmail, p_whatsapp: digits,
               p_perfil_interes: tipoPerfil, p_zona: zoneNeutral, p_disciplina_favorita: discVal,
-              p_origen: 'kineticapp.com.mx', p_consent_accepted: true, p_privacy_version: KINETIC_PRIVACY_VERSION
+              p_origen: originVal, p_consent_accepted: true, p_privacy_version: KINETIC_PRIVACY_VERSION
             })
           });
           if (resp.status === 404) {
@@ -1863,7 +1887,7 @@
               body: JSON.stringify({
                 nombre: rawName, email: rawEmail, whatsapp: digits,
                 perfil_interes: tipoPerfil, zona: zoneNeutral, disciplina_favorita: discVal,
-                origen: 'kineticapp.com.mx', consent_accepted: true, consent_privacy_version: KINETIC_PRIVACY_VERSION
+                origen: originVal, consent_accepted: true, consent_privacy_version: KINETIC_PRIVACY_VERSION
               })
             });
           }
