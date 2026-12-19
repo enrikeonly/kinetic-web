@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#050505" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-Fz07xO+vRFoTZzQjg8R/jTMEEqaLOP9cvAn4qRkR0/g=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-Qcdi2iLPsX4SNy+aNASr4IcRbBvoRdbeBAp8/U71L+c=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google" content="notranslate" />
@@ -40,6 +40,25 @@
       #root {
         display: flex;
         flex: 1;
+      }
+      #kinetic-prepaint-landing {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        opacity: 1;
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: block;
+        background-color: #050505;
+        z-index: 2147483000;
+      }
+      html[data-kinetic-theme='light'] #kinetic-prepaint-landing,
+      html[data-theme='light'] #kinetic-prepaint-landing {
+        background-color: #ecf1f8;
       }
     </style>
     <script>
@@ -71,86 +90,270 @@
           var hasNativeCbTok = /(?:^|[?&#])(?:id_token|code|error)=/i.test(rawSearch + '&' + rawHash);
           var isNativeOAuth = isNativeInit || (hasNativeCbTok && /(?:^|[?&#])state=knt1\.native\.(?:b2c|b2b)\.[0-9a-f]{32}(?:&|$)/i.test(rawSearch + '&' + rawHash));
           var hasOauthReturn = /(?:^|[?&#])(?:code|access_token|id_token|error)=/i.test(rawSearch + '&' + rawHash);
+          var hasKpassQuery = /(?:^|[?&])kpass=[^&#]+/i.test(rawSearch);
+          var purgeLegacyKey = function (k, cName) {
+            try { window.localStorage && window.localStorage.removeItem(k); } catch (eA) {}
+            try { window.sessionStorage && window.sessionStorage.removeItem(k); } catch (eB) {}
+            if (cName) {
+              try {
+                var secP = window.location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = cName + '=; Path=/; Max-Age=0; SameSite=Lax' + secP;
+              } catch (eC) {}
+            }
+          };
           try {
-            var purgeLegacyKey = function (k, cName) {
-              try { window.localStorage && window.localStorage.removeItem(k); } catch (eA) {}
-              try { window.sessionStorage && window.sessionStorage.removeItem(k); } catch (eB) {}
-              if (cName) {
-                try {
-                  var secP = window.location.protocol === 'https:' ? '; Secure' : '';
-                  document.cookie = cName + '=; Path=/; Max-Age=0; SameSite=Lax' + secP;
-                } catch (eC) {}
-              }
-            };
             purgeLegacyKey('@kinetic_founder_web_device_v1', 'knt_fpass_v1');
             purgeLegacyKey('@kinetic_web_invite_grant_v286', 'knt_wgrant_v1');
           } catch (ePurge) {}
-          if (!isAlwaysExempt && !(isOauthRoute && isNativeOAuth)) {
-            var hasValidFounder = false;
-            try {
-              var readKStorage = function (k, cName) {
-                var val = null;
-                try { val = window.localStorage && window.localStorage.getItem(k); } catch (e0) {}
-                if (!val) { try { val = window.sessionStorage && window.sessionStorage.getItem(k); } catch (e1) {} }
-                if (!val && cName) {
-                  try {
-                    var pref = cName + '=';
-                    var partsC = String(document.cookie || '').split(';');
-                    for (var ci = 0; ci < partsC.length; ci++) {
-                      var itemC = partsC[ci].trim();
-                      if (itemC.indexOf(pref) === 0) { val = decodeURIComponent(itemC.slice(pref.length)); break; }
-                    }
-                  } catch (e3) {}
-                }
-                if (val) { try { window.localStorage && window.localStorage.setItem(k, val); } catch (e4) {} }
-                return val;
-              };
-              var salt = readKStorage('@kinetic_device_cipher_salt_v1', 'knt_salt_v1');
-              var rawPass = readKStorage('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
-              if (salt && rawPass && rawPass.indexOf('kenc_v2:') === 0) {
-                var v2Salt = salt + ':kenc_v2';
-                var parts = rawPass.slice(8).split(':');
-                if (parts.length === 3 && parts[0] && parts[1] && parts[2] && (parts[2].length & 1) === 0) {
-                  var fnvMix = function (inp, seed) {
-                    var h = seed >>> 0;
-                    for (var i = 0; i < inp.length; i++) h = Math.imul(h ^ inp.charCodeAt(i), 0x01000193) >>> 0;
-                    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-                    return (Math.imul(h ^ (h >>> 13), 0xc2b2ae35) ^ (h >>> 16)) >>> 0;
-                  };
-                  var fnvStep = function (stVal, idx, kSeed) {
-                    var h = (stVal ^ kSeed ^ Math.imul((idx + 1) >>> 0, 0x9e3779b9)) >>> 0;
-                    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-                    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
-                    return (h ^ (h >>> 16)) >>> 0;
-                  };
-                  var navUa = (typeof navigator !== 'undefined' ? navigator.userAgent || '' : '').slice(0, 48);
-                  var fp = fnvMix('knt25|web||' + navUa, 0x9e3779b9).toString(16).padStart(8, '0');
-                  var macIn = v2Salt + '|' + fp + '|' + parts[0] + '|' + parts[2];
-                  var expMac = fnvMix(macIn, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + macIn, 0x27d4eb2f).toString(16).padStart(8, '0');
-                  if (parts[1] === expMac) {
-                    var bLen = parts[2].length >>> 1;
-                    var outB = new Uint8Array(bLen);
-                    var keyStr = v2Salt + '|' + fp + '|' + parts[0];
-                    var kSeed = fnvMix(keyStr, 0x27d4eb2f);
-                    var cSt = fnvMix(keyStr, 0x811c9dc5);
-                    for (var bi = 0; bi < bLen; bi++) {
-                      if ((bi & 3) === 0) cSt = fnvStep(cSt, bi >>> 2, kSeed);
-                      outB[bi] = parseInt(parts[2].slice(bi * 2, bi * 2 + 2), 16) ^ ((cSt >>> ((bi & 3) * 8)) & 0xff);
-                    }
-                    var decoded = JSON.parse(new TextDecoder().decode(outB));
-                    var nowMs = Date.now();
-                    var okIss = decoded && decoded.v === 1 && decoded.issuer === 'kinetic_web_invite_v286' && typeof decoded.grantToken === 'string' && decoded.grantToken.indexOf('kwg1_') === 0;
-                    if (okIss && decoded.expiresAtMs > nowMs && decoded.issuedAtMs <= nowMs + 60000) {
-                      hasValidFounder = true;
-                    }
+          var fnvMix = function (inp, seed) {
+            var h = seed >>> 0;
+            for (var i = 0; i < inp.length; i++) h = Math.imul(h ^ inp.charCodeAt(i), 0x01000193) >>> 0;
+            h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+            return (Math.imul(h ^ (h >>> 13), 0xc2b2ae35) ^ (h >>> 16)) >>> 0;
+          };
+          var hasValidFounder = false;
+          try {
+            var readKStorage = function (k, cName) {
+              var val = null;
+              try { val = window.localStorage && window.localStorage.getItem(k); } catch (e0) {}
+              if (!val) { try { val = window.sessionStorage && window.sessionStorage.getItem(k); } catch (e1) {} }
+              if (!val && cName) {
+                try {
+                  var pref = cName + '=';
+                  var partsC = String(document.cookie || '').split(';');
+                  for (var ci = 0; ci < partsC.length; ci++) {
+                    var itemC = partsC[ci].trim();
+                    if (itemC.indexOf(pref) === 0) { val = decodeURIComponent(itemC.slice(pref.length)); break; }
+                  }
+                } catch (e3) {}
+              }
+              if (val) { try { window.localStorage && window.localStorage.setItem(k, val); } catch (e4) {} }
+              return val;
+            };
+            var salt = readKStorage('@kinetic_device_cipher_salt_v1', 'knt_salt_v1');
+            var rawPass = readKStorage('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
+            if (salt && rawPass && rawPass.indexOf('kenc_v2:') === 0) {
+              var v2Salt = salt + ':kenc_v2';
+              var parts = rawPass.slice(8).split(':');
+              if (parts.length === 3 && parts[0] && parts[1] && parts[2] && (parts[2].length & 1) === 0) {
+                var fnvStep = function (stVal, idx, kSeed) {
+                  var h = (stVal ^ kSeed ^ Math.imul((idx + 1) >>> 0, 0x9e3779b9)) >>> 0;
+                  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+                  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+                  return (h ^ (h >>> 16)) >>> 0;
+                };
+                var navUa = (typeof navigator !== 'undefined' ? navigator.userAgent || '' : '').slice(0, 48);
+                var fp = fnvMix('knt25|web||' + navUa, 0x9e3779b9).toString(16).padStart(8, '0');
+                var macIn = v2Salt + '|' + fp + '|' + parts[0] + '|' + parts[2];
+                var expMac = fnvMix(macIn, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + macIn, 0x27d4eb2f).toString(16).padStart(8, '0');
+                if (parts[1] === expMac) {
+                  var bLen = parts[2].length >>> 1;
+                  var outB = new Uint8Array(bLen);
+                  var keyStr = v2Salt + '|' + fp + '|' + parts[0];
+                  var kSeed = fnvMix(keyStr, 0x27d4eb2f);
+                  var cSt = fnvMix(keyStr, 0x811c9dc5);
+                  for (var bi = 0; bi < bLen; bi++) {
+                    if ((bi & 3) === 0) cSt = fnvStep(cSt, bi >>> 2, kSeed);
+                    outB[bi] = parseInt(parts[2].slice(bi * 2, bi * 2 + 2), 16) ^ ((cSt >>> ((bi & 3) * 8)) & 0xff);
+                  }
+                  var decoded = JSON.parse(new TextDecoder().decode(outB));
+                  var nowMs = Date.now();
+                  var okIss = decoded && decoded.v === 1 && decoded.issuer === 'kinetic_web_invite_v286' && typeof decoded.grantToken === 'string' && decoded.grantToken.indexOf('kwg1_') === 0;
+                  if (okIss && decoded.expiresAtMs > nowMs && decoded.issuedAtMs <= nowMs + 60000) {
+                    hasValidFounder = true;
                   }
                 }
               }
-            } catch (e2) {}
-            if (!hasValidFounder || (isOauthRoute && !hasOauthReturn)) {
-              var kpassQ = window.location.search && window.location.search.indexOf('kpass=') !== -1 ? window.location.search : '';
+            }
+            if (rawPass && !hasValidFounder) {
+              purgeLegacyKey('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
+            }
+          } catch (e2) {}
+          var hasLiveAuthSession = false;
+          try {
+            var nowEpochSec = Math.floor(Date.now() / 1000);
+            var decodeJwt = function (tok) {
+              if (typeof tok !== 'string' || tok.length > 4096) return null;
+              var segs = tok.split('.');
+              if (segs.length !== 3 || !segs[1]) return null;
+              var b64 = segs[1].replace(/-/g, '+').replace(/_/g, '/');
+              b64 += '==='.slice((b64.length + 3) % 4);
+              return JSON.parse(atob(b64));
+            };
+            var ls = window.localStorage;
+            if (ls) {
+              var sbKeys = [];
+              for (var si = 0; si < ls.length; si++) {
+                var sk = ls.key(si);
+                if (sk && /^sb-.*-auth-token$/.test(sk)) sbKeys.push(sk);
+              }
+              for (var ki = 0; ki < sbKeys.length; ki++) {
+                var keyName = sbKeys[ki];
+                var rawAuth = ls.getItem(keyName);
+                var keepAuthKey = false;
+                var liveJwt = false;
+                try {
+                  var parsedA = JSON.parse(rawAuth || '');
+                  var sessA = (parsedA && parsedA.currentSession) || parsedA;
+                  var tokA = sessA && typeof sessA.access_token === 'string' ? sessA.access_token.trim() : '';
+                  var refA = sessA && typeof sessA.refresh_token === 'string' ? sessA.refresh_token.trim() : '';
+                  var expAtA = sessA && typeof sessA.expires_at === 'number' ? sessA.expires_at : NaN;
+                  var claimsA = tokA ? decodeJwt(tokA) : null;
+                  var jwtExp = claimsA && typeof claimsA.exp === 'number' && isFinite(claimsA.exp) ? claimsA.exp : NaN;
+                  var tokShapeOk = /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/.test(tokA);
+                  liveJwt = Boolean(tokShapeOk && !isNaN(jwtExp) && jwtExp > nowEpochSec && (isNaN(expAtA) || expAtA > nowEpochSec));
+                  var uMail = String((sessA && sessA.user && sessA.user.email) || (claimsA && claimsA.email) || '').trim().toLowerCase();
+                  if (hasValidFounder) {
+                    keepAuthKey = Boolean(sessA && (tokA || refA));
+                  } else {
+                    var uMailHash = uMail ? fnvMix(uMail, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + uMail, 0x27d4eb2f).toString(16).padStart(8, '0') : '';
+                    keepAuthKey = Boolean(liveJwt && (uMail === 'admin@kineticapp.com.mx' || uMailHash === '57db9b14c2d9741d'));
+                  }
+                } catch (eParseA) {
+                  keepAuthKey = false;
+                }
+                if (keepAuthKey) {
+                  if (liveJwt) hasLiveAuthSession = true;
+                } else {
+                  purgeLegacyKey(keyName);
+                }
+              }
+            }
+            if (!hasValidFounder && !hasLiveAuthSession) {
+              purgeLegacyKey('kinetic_persisted_session_v1');
+              purgeLegacyKey('@kinetic_pending_oauth_mode_v1');
+            }
+          } catch (eAuthPurge) {}
+          if (!isAlwaysExempt && !(isOauthRoute && isNativeOAuth)) {
+            if ((!hasValidFounder && !hasLiveAuthSession) || (isOauthRoute && !hasOauthReturn)) {
+              var kpassQ = hasKpassQuery ? window.location.search : '';
               window.location.replace('/' + kpassQ);
               return;
+            }
+          }
+          if ((cleanRootSeg === '' || cleanRootSeg === 'index.html') && !hasKpassQuery && !hasOauthReturn && !hasLiveAuthSession && typeof document !== 'undefined') {
+            var qPart = rawSearch && rawSearch.charAt(0) === '?' ? rawSearch : '';
+            var obsTimer = null;
+            var mountPrepaintLanding = function () {
+              if (!document.body) return false;
+              var curP = String(window.location.pathname || '/');
+              if (curP !== '/' && curP !== '/index.html') return true;
+              if (!document.getElementById('kinetic-prepaint-landing')) {
+                var ifr = document.createElement('iframe');
+                ifr.id = 'kinetic-prepaint-landing';
+                ifr.title = 'KINETIC — Fitness, Deporte & Wellness';
+                ifr.src = '/landing.html' + (qPart ? (qPart.indexOf('v=297p0') === -1 ? qPart + '&v=297p0' : qPart) : '?v=297p0');
+                document.body.appendChild(ifr);
+              }
+              if (obsTimer) { clearTimeout(obsTimer); obsTimer = null; }
+              return true;
+            };
+            if (!mountPrepaintLanding()) {
+              if (typeof MutationObserver === 'function' && document.documentElement) {
+                var obs = new MutationObserver(function () {
+                  if (mountPrepaintLanding()) obs.disconnect();
+                });
+                obs.observe(document.documentElement, { childList: true, subtree: true });
+                obsTimer = setTimeout(function () { obs.disconnect(); mountPrepaintLanding(); }, 4000);
+              } else if (document.addEventListener) {
+                document.addEventListener('DOMContentLoaded', mountPrepaintLanding, { once: true });
+              }
+            }
+          }
+          try {
+            if (typeof navigator !== 'undefined' && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                for (var ri = 0; ri < regs.length; ri++) {
+                  try { regs[ri].unregister(); } catch (eSwU) {}
+                }
+              }).catch(function () {});
+            }
+            if (typeof window !== 'undefined' && 'caches' in window && window.caches && typeof window.caches.keys === 'function') {
+              window.caches.keys().then(function (cKeys) {
+                for (var ci = 0; ci < cKeys.length; ci++) {
+                  try { window.caches.delete(cKeys[ci]); } catch (eCaD) {}
+                }
+              }).catch(function () {});
+            }
+          } catch (eSw) {}
+          var BOOT_RELOAD_KEY = '__kinetic_boot_reload_v1';
+          var mountBootFallbackLink = function () {
+            try {
+              if (typeof document === 'undefined' || !document.body) return;
+              if (document.getElementById('kinetic-prepaint-landing') || document.getElementById('kinetic-boot-fallback')) return;
+              var box = document.createElement('div');
+              box.id = 'kinetic-boot-fallback';
+              box.setAttribute('style', 'position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#050505;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;z-index:2147482000');
+              var h = document.createElement('div');
+              h.setAttribute('style', 'font-size:20px;font-weight:800;letter-spacing:3px;color:#00F0FF');
+              h.textContent = 'KINETIC';
+              var p = document.createElement('p');
+              p.setAttribute('style', 'margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#CBD5E1');
+              p.textContent = 'Actualiza esta vista para cargar la versión más reciente.';
+              var row = document.createElement('div');
+              row.setAttribute('style', 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center');
+              var aLand = document.createElement('a');
+              aLand.href = '/landing.html?v=297p0';
+              aLand.textContent = 'Abrir Kinetic';
+              aLand.setAttribute('style', 'padding:12px 20px;border-radius:999px;background:#00F0FF;color:#050505;font-weight:800;font-size:14px;text-decoration:none');
+              var aRetry = document.createElement('a');
+              aRetry.href = '/';
+              aRetry.textContent = 'Reintentar';
+              aRetry.setAttribute('style', 'padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none');
+              row.appendChild(aLand);
+              row.appendChild(aRetry);
+              box.appendChild(h);
+              box.appendChild(p);
+              box.appendChild(row);
+              document.body.appendChild(box);
+            } catch (eFb) {}
+          };
+          var recoverDeadBoot = function () {
+            try {
+              var reloaded = String(window.location.search || '').indexOf('_kr=') !== -1;
+              try { reloaded = reloaded || Boolean(window.sessionStorage && window.sessionStorage.getItem(BOOT_RELOAD_KEY) === '1'); } catch (eRs) {}
+              if (!reloaded) {
+                try { window.sessionStorage && window.sessionStorage.setItem(BOOT_RELOAD_KEY, '1'); } catch (eWs) {}
+                var sep = window.location.search ? '&' : '?';
+                var safePath = '/' + String(window.location.pathname || '/').replace(/^\/+/, '');
+                window.location.replace(window.location.origin + safePath + (window.location.search || '') + sep + '_kr=' + Date.now() + (window.location.hash || ''));
+                return;
+              }
+            } catch (eRec) {}
+            mountBootFallbackLink();
+          };
+          if (typeof window !== 'undefined' && window.addEventListener) {
+            window.addEventListener('error', function (ev) {
+              try {
+                var tgt = ev && ev.target;
+                if (tgt && tgt.tagName === 'SCRIPT' && typeof tgt.src === 'string' && tgt.src.indexOf('/_expo/') !== -1) {
+                  recoverDeadBoot();
+                }
+              } catch (eErrEv) {}
+            }, true);
+            window.addEventListener('unhandledrejection', function (ev) {
+              try {
+                var rMsg = String((ev && ev.reason && (ev.reason.message || ev.reason)) || '');
+                if (/ChunkLoadError|Loading chunk/i.test(rMsg)) recoverDeadBoot();
+              } catch (eRej) {}
+            });
+            var armBootWatchdog = function () {
+              setTimeout(function () {
+                try {
+                  var rootEl = document.getElementById('root');
+                  var hasRoot = Boolean(rootEl && rootEl.children && rootEl.children.length > 0);
+                  if (hasRoot) {
+                    try { window.sessionStorage && window.sessionStorage.removeItem(BOOT_RELOAD_KEY); } catch (eCl) {}
+                    return;
+                  }
+                  if (!document.getElementById('kinetic-prepaint-landing')) recoverDeadBoot();
+                } catch (eWd) {}
+              }, 5500);
+            };
+            if (typeof document !== 'undefined' && document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', armBootWatchdog, { once: true });
+            } else {
+              armBootWatchdog();
             }
           }
         } catch (e) {}
@@ -189,6 +392,6 @@
   <body>
     <noscript>Necesitas habilitar JavaScript para ejecutar Kinetic.</noscript>
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-a013be8f7ccfb80859b9fd22aa31bfc0.js" defer></script><script src="/_expo/static/js/web/entry-b4c19cdb974197a3e5718ce8d3070bda.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-72bec31c2ab6f89e324441b6daf3dd26.js" defer></script><script src="/_expo/static/js/web/entry-4a49d4cc1c5282858075362ce464b937.js" defer></script>
 </body>
 </html>

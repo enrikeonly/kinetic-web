@@ -200,6 +200,8 @@
   }
 
   function init() {
+    var fontLink = byId('kineticFontsCss');
+    if (fontLink && fontLink.media !== 'all') fontLink.media = 'all';
     var savedTheme = 'dark';
     try {
       var stored = window.localStorage.getItem(THEME_KEY);
