@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kinetic B2B — Clubes, Estudios y Especialistas</title>
-  <meta name="description" content="$0.00 MXN cuota fija, protección 40/60, terminal QR de 60s y dispersión semanal 80/20 SPEI con Kinetic." />
+  <meta name="description" content="$0.00 MXN cuota fija, protección 40/60, terminal QR 60s, Tarifa Lista 75/25 y 12 Sedes Fundadoras 80/20 SPEI con Kinetic." />
   <meta name="color-scheme" content="dark" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-7H1GQ58s45M/5LWJ/8S7EhIsgQL72tORy8YoZPDdjao='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-nBBtqmgM/sqldxGpi4A7dsAsjbPXqXwlZaNPfykD8e0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=274" />
@@ -164,11 +164,11 @@
         </div>
         <div class="kpi-panel" aria-live="polite">
           <div class="kpi-main">
-            <div class="kpi-label" data-i18n="kpiMonthLbl">Flujo neto mensual recuperable (80% SPEI • 4 semanas)</div>
+            <div class="kpi-label" data-i18n="kpiMonthLbl">Flujo neto mensual recuperable (80% SPEI* • 4 semanas)</div>
             <div class="kpi-num" id="outNetMonth">$13,056 MXN</div>
           </div>
           <div class="kpi-subgrid">
-            <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiWeekLbl">Neto semanal SPEI (80%)</span><span class="mini-v cyan" id="outNetWeek">$3,264 MXN</span></div>
+            <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiWeekLbl">Neto semanal SPEI (80%*)</span><span class="mini-v cyan" id="outNetWeek">$3,264 MXN</span></div>
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiNoShowLbl">Garantía 40% No-Show / sem</span><span class="mini-v purple" id="outNoShow">$480 MXN</span></div>
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiSplitLbl">Escrow 40% + Puerta QR 60%</span><span class="mini-v" id="outSplit">$1,440 + $2,160</span></div>
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiFixedLbl">Cuota fija mensual Kinetic</span><span class="mini-v" id="outFixed">$0.00 MXN</span></div>
@@ -220,7 +220,13 @@
   </main>
   <footer class="wrap">
     <span data-i18n="footOrg">Operado por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC PM activo) • México</span>
-    <a href="mailto:soporte@kineticapp.com.mx" style="color:var(--cyan);font-weight:700;">soporte@kineticapp.com.mx</a>
+    <span style="display:inline-flex;gap:14px;flex-wrap:wrap;">
+      <a href="/" style="color:var(--cyan);font-weight:700;">Atletas</a>
+      <a href="/corporativo" style="color:var(--cyan);font-weight:700;">Corporativo</a>
+      <a href="/privacidad/" style="color:var(--cyan);font-weight:700;">Privacidad</a>
+      <a href="/terminos" style="color:var(--cyan);font-weight:700;">Términos</a>
+      <a href="mailto:soporte@kineticapp.com.mx" style="color:var(--cyan);font-weight:700;">soporte@kineticapp.com.mx</a>
+    </span>
   </footer>
   <script>
     (function () {
@@ -384,8 +390,8 @@
         var roleTxt = st.lang === 'en' ? (st.role === 'especialista' ? 'Specialist / Clinic' : 'Club / Studio') : (st.role === 'especialista' ? 'Especialista / Clinica' : 'Club / Estudio');
         var vPart = venue ? ' | Sede: ' + venue : '';
         var summary = st.lang === 'en'
-          ? 'Kinetic B2B Triage [' + refId + '] | Role: ' + roleTxt + vPart + ' | City/Zone: ' + city + ' | Weekly Capacity: ' + cap + ' | Est. Monthly Net (80% SPEI, $0 Fixed): ' + fmtMxn(st.netMonth) + ' | Requested: 10-min Reception Demo'
-          : 'Triaje B2B Kinetic [' + refId + '] | Perfil: ' + roleTxt + vPart + ' | Ciudad/Zona: ' + city + ' | Aforo semanal: ' + cap + ' | Neto mensual est. (80% SPEI, $0 fijo): ' + fmtMxn(st.netMonth) + ' | Solicitud: Demo 10 min en recepcion';
+          ? 'Kinetic B2B Triage [' + refId + '] | Role: ' + roleTxt + vPart + ' | City/Zone: ' + city + ' | Weekly Capacity: ' + cap + ' | Est. Monthly Net (75/25 List · 80/20* Founding, $0 Fixed): ' + fmtMxn(st.netMonth) + ' | Requested: 10-min Reception Demo'
+          : 'Triaje B2B Kinetic [' + refId + '] | Perfil: ' + roleTxt + vPart + ' | Ciudad/Zona: ' + city + ' | Aforo semanal: ' + cap + ' | Neto mensual est. (75/25 Lista · 80/20* Fundadoras, $0 fijo): ' + fmtMxn(st.netMonth) + ' | Solicitud: Demo 10 min en recepcion';
         document.getElementById('ackHeading').textContent = (st.lang === 'en' ? 'Ready • Reference ' : 'Acuse listo • Folio ') + refId;
         document.getElementById('ackSummary').textContent = summary;
         var subj = (st.lang === 'en' ? 'Kinetic B2B 10-min Reception Demo (' : 'Demo 10 min Kinetic B2B (') + refId + ')';

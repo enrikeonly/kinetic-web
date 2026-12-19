@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#050505" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-izbWRlWhJsOr+5SRj5BH8AsPn09qOwTbNA6weYi1cJE=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-Fz07xO+vRFoTZzQjg8R/jTMEEqaLOP9cvAn4qRkR0/g=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google" content="notranslate" />
@@ -62,7 +62,7 @@
             }
           }
           var cleanRootSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/')[0] || '';
-          var isAlwaysExempt = cleanRootSeg === '' || cleanRootSeg === 'index.html' || cleanRootSeg === 'privacidad' || cleanRootSeg === 'terminos';
+          var isAlwaysExempt = cleanRootSeg === '' || cleanRootSeg === 'index.html' || cleanRootSeg === 'privacidad' || cleanRootSeg === 'terminos' || cleanRootSeg === 'corporativo';
           var isOauthRoute = cleanRootSeg === 'oauth';
           var rawSearch = String(window.location.search || '');
           var rawHash = String(window.location.hash || '');
@@ -189,6 +189,6 @@
   <body>
     <noscript>Necesitas habilitar JavaScript para ejecutar Kinetic.</noscript>
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-6def9de6557de3a133f7b9a98ec54f66.js" defer></script><script src="/_expo/static/js/web/entry-2e4fdce18eda28793214bcf6ff5fe051.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-a013be8f7ccfb80859b9fd22aa31bfc0.js" defer></script><script src="/_expo/static/js/web/entry-b4c19cdb974197a3e5718ce8d3070bda.js" defer></script>
 </body>
 </html>
