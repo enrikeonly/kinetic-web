@@ -1,52 +1,44 @@
-// public/socios-flagship-ui.js — Tema, Drawer, Modales +, Sliders y Concierge B2B
+// public/socios-flagship-ui.js — Tema, Drawer, Modales +, Sliders y Concierge Unificado B2B
 (function () {
   var THEME_KEY = '@kinetic_user_theme_pref';
   var state = { lang: document.documentElement.lang === 'en' ? 'en' : 'es', theme: 'dark', scheme: 'fundadora', lastFocus: null, drawerFocus: null };
 
   var DETAILS = {
-    'zero-fee': {
-      tag: { es: '$0/MES FIJO', en: '$0/MO FIXED' },
-      title: { es: 'Cero rentas fijas ni hardware extra', en: 'Zero fixed rent or extra hardware' },
-      bullets: {
-        es: ['$0.00 MXN de suscripción mensual para clubes, estudios, canchas y especialistas.', 'Paridad directa 1 KC = $1.00 MXN en múltiplos de 10 KC y Cero Descuento sobre tu tarifa publicada.', 'Incluye Portal B2B propio y Terminal QR óptica desde cualquier celular o tablet.'],
-        en: ['$0.00 MXN monthly subscription for clubs, studios, courts and specialists.', 'Direct 1 KC = $1.00 MXN parity in 10 KC multiples and Zero Discount on your published rate.', 'Includes self-service B2B Portal and optical QR check-in from any phone or tablet.']
-      }
-    },
-    'commercial-v3': {
-      tag: { es: 'PROGRAMA 12×12 Y LISTA 75/25', en: '12×12 PROGRAM & 75/25 LIST' },
-      title: { es: 'Esquema comercial v3.0 transparente', en: 'Transparent v3.0 commercial model' },
-      bullets: {
-        es: ['Programa 12×12 Sedes Fundadoras: 80% Socio / 20% Kinetic vitalicio condicionado a estándares + 1 Mes Oficial Exclusivo de activaciones al año.', 'Tarifa Oficial de Lista (Sede #13+): 75% Socio / 25% Kinetic (IVA incluido, pasarela absorbida por Kinetic) + Promo Bienvenida 3 meses 80/20.', 'Cláusula Fiscal Dinámica LIF 2026/2027 según tu CSF vigente ante el SAT. Sujeto a T&C (Art. 32 LFPC).'],
-        en: ['12×12 Founding Venues Program: lifetime 80% Partner / 20% Kinetic conditioned on standards + 1 Official Exclusive Activation Month/year.', 'Official List Rate (Venue #13+): 75% Partner / 25% Kinetic (VAT incl., gateway absorbed by Kinetic) + 3-mo 80/20 Welcome Promo.', 'Dynamic Mexican SAT Tax Clause (LIF 2026/2027) matched to your valid CSF. Subject to T&C (Art. 32 LFPC).']
-      }
-    },
-    'escrow-qr': {
-      tag: { es: 'GARANTÍA 40% + QR 60S', en: '40% SHIELD + 60S QR' },
-      title: { es: 'Blindaje anti-inasistencias 40/60', en: '40/60 no-show protection' },
-      bullets: {
-        es: ['Garantía 40% No-Show retenida desde la reserva si el atleta falta o cancela con menos de 72h.', '60% restante liberado al instante al escanear la Llave QR dinámica de 60s en recepción.', 'Respaldo con cola offline hasta 24h por si falla el Wi-Fi de tu sede.'],
-        en: ['40% No-Show Guarantee locked at booking if an athlete misses class or cancels within 72h.', 'Remaining 60% unlocked instantly upon scanning the 60s dynamic QR Key at reception.', 'Built-in offline queue resilience up to 24h if venue Wi-Fi drops.']
-      }
-    },
-    'spei-weekly': {
-      tag: { es: 'DISPERSIÓN SEMANAL SPEI', en: 'WEEKLY SPEI PAYOUTS' },
-      title: { es: 'Flujo bancario semanal trazable', en: 'Traceable weekly bank payouts' },
-      bullets: {
-        es: ['Corte automático cada domingo 23:59 y depósito SPEI directo cada miércoles a tu CLABE verificada.', 'Estado de cuenta por sesión sin cargos ocultos de pasarela ni comisiones sorpresa.', 'Si ya eres sede activa, entra directo desde /partner.'],
-        en: ['Automated Sunday 23:59 cutoff and direct Wednesday SPEI transfer to your verified CLABE.', 'Per-session statement with zero hidden gateway fees or surprise deductions.', 'Active partners can sign in directly at /partner.']
-      }
-    },
-    'sim-detail': {
-      tag: { es: 'DESGLOSE DEL SIMULADOR', en: 'SIMULATOR BREAKDOWN' },
-      title: { es: 'Cómo calculamos tu ingreso en horas valle', en: 'How off-peak recovered revenue works' },
-      bullets: {
-        es: ['Ingreso semanal = (lugares valle × tarifa) + (inasistencias <72h × 40% Garantía No-Show).', 'Aplica el esquema seleccionado: 80% neto en 12 Sedes Fundadoras 12×12 (o Promo 3m) o 75% en Tarifa Lista.', 'Multiplica por 4 semanas para estimar el depósito mensual SPEI a $0/mes fijo.'],
-        en: ['Weekly gross = (off-peak spots × rate) + (no-shows <72h × 40% No-Show Shield).', 'Applies your chosen split: 80% net for 12×12 Founding Venues (or 3-mo Promo) or 75% List Rate.', 'Multiplied by 4 weeks to estimate monthly SPEI payout at $0/mo fixed fee.']
-      }
-    }
+    'zero-fee': { tag: { es: '$0/MES FIJO', en: '$0/MO FIXED' }, title: { es: 'Cero rentas fijas ni hardware extra', en: 'Zero fixed rent or extra hardware' },
+      bullets: { es: ['$0.00 MXN de suscripción mensual para clubes, estudios, canchas y especialistas.', 'Paridad directa 1 KC = $1.00 MXN en múltiplos de 10 KC y Cero Descuento sobre tu tarifa publicada.', 'Incluye Portal B2B propio y Terminal QR óptica desde cualquier celular o tablet.'],
+        en: ['$0.00 MXN monthly subscription for clubs, studios, courts and specialists.', 'Direct 1 KC = $1.00 MXN parity in 10 KC multiples and Zero Discount on your published rate.', 'Includes self-service B2B Portal and optical QR check-in from any phone or tablet.'] } },
+    'commercial-model': { tag: { es: 'PROGRAMA 12×12 Y LISTA 75/25', en: '12×12 PROGRAM & 75/25 LIST' }, title: { es: 'Esquema comercial transparente', en: 'Transparent commercial model' },
+      bullets: { es: ['Programa 12×12 Sedes Fundadoras: 12 cupos por ciudad al 80% Socio / 20% Kinetic vitalicio condicionado a estándares + 1 Mes Oficial de activaciones al año.', 'Tarifa Oficial de Lista: 75% Socio / 25% Kinetic (IVA incluido, pasarela absorbida por Kinetic) + Promo Bienvenida de lanzamiento 3 meses al 80/20.', 'Cláusula Fiscal Dinámica LIF 2026/2027 según tu CSF vigente ante el SAT.'],
+        en: ['12×12 Founding Venues Program: 12 spots per city at lifetime 80% Partner / 20% Kinetic conditioned on standards + 1 Official Activation Month/year.', 'Official List Rate: 75% Partner / 25% Kinetic (VAT incl., gateway absorbed by Kinetic) + 3-mo 80/20 launch Welcome Promo.', 'Dynamic Mexican SAT Tax Clause (LIF 2026/2027) matched to your valid CSF.'] } },
+    'escrow-qr': { tag: { es: 'GARANTÍA 40% + QR 60S', en: '40% SHIELD + 60S QR' }, title: { es: 'Blindaje anti-inasistencias 40/60', en: '40/60 no-show protection' },
+      bullets: { es: ['Doble Ventana justa: cancelar >=72h (o en 5 min tras reservar) devuelve 100%; entre 72h y 4h aplican Perdones VIP; <4h o No-Show retiene 40% Escrow para tu sede.', '60% restante liberado al instante al escanear la Llave QR dinámica de 60s en recepción.', 'Respaldo con cola offline hasta 24h por si falla el Wi-Fi de tu sede.'],
+        en: ['Fair Dual-Window rule: >=72h (or 5-min grace) cancels refund 100%; 72h–4h use VIP Forgiveness; <4h or No-Show retains 40% Escrow for your venue.', 'Remaining 60% unlocked instantly upon scanning the 60s dynamic QR Key at reception.', 'Built-in offline queue resilience up to 24h if venue Wi-Fi drops.'] } },
+    'spei-weekly': { tag: { es: 'DISPERSIÓN SEMANAL SPEI', en: 'WEEKLY SPEI PAYOUTS' }, title: { es: 'Flujo bancario semanal trazable', en: 'Traceable weekly bank payouts' },
+      bullets: { es: ['Corte automático cada domingo 23:59 y depósito SPEI directo cada miércoles a tu CLABE verificada.', 'Estado de cuenta por sesión en PDF A4 sin cargos ocultos de pasarela.', 'Si tu sede ya cuenta con invitación activa, ingresa directo en /partner.'],
+        en: ['Automated Sunday 23:59 cutoff and direct Wednesday SPEI transfer to your verified CLABE.', 'Per-session A4 PDF statement with zero hidden gateway fees.', 'Venues with an active invitation sign in directly at /partner.'] } },
+    'sim-detail': { tag: { es: 'DESGLOSE DEL SIMULADOR', en: 'SIMULATOR BREAKDOWN' }, title: { es: 'Cómo calculamos tu ingreso en horas valle', en: 'How off-peak recovered revenue works' },
+      bullets: { es: ['Bruto semanal = (lugares valle × tarifa) + (inasistencias <4h × 40% Garantía No-Show).', 'Neto SPEI semanal y mensual = Bruto × 80% (Fundadoras 12×12 / Promo 3m) o 75% (Tarifa Lista), sin decimales ocultos.', 'La tarjeta Garantía 40% muestra el monto bruto reservado por inasistencias antes del reparto SPEI.'],
+        en: ['Weekly gross = (off-peak spots × rate) + (no-shows <4h × 40% No-Show Shield).', 'Weekly & monthly net SPEI = Gross × 80% (12×12 Founding / 3-mo Promo) or 75% (List Rate).', 'The 40% Shield metric shows gross protected booking deposits prior to SPEI split.'] } },
   };
 
   function byId(id) { return document.getElementById(id); }
+
+  function buildThemeSvg(isLight) {
+    var ns = 'http:' + '//www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16');
+    svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+    if (isLight) {
+      var p = document.createElementNS(ns, 'path'); p.setAttribute('d', 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'); svg.appendChild(p);
+    } else {
+      var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '4'); svg.appendChild(c);
+      ['M12 2v2', 'M12 20v2', 'M4.93 4.93l1.41 1.41', 'M17.66 17.66l1.41 1.41', 'M2 12h2', 'M20 12h2', 'M6.34 17.66l-1.41 1.41', 'M19.07 4.93l-1.41 1.41'].forEach(function (d) {
+        var pt = document.createElementNS(ns, 'path'); pt.setAttribute('d', d); svg.appendChild(pt);
+      });
+    }
+    return svg;
+  }
 
   function applyTheme(next) {
     state.theme = next === 'light' ? 'light' : 'dark';
@@ -56,7 +48,8 @@
     var btn = byId('themeBtn');
     if (!btn) return;
     var en = state.lang === 'en';
-    btn.textContent = state.theme === 'light' ? '🌙' : '☀️';
+    btn.textContent = '';
+    btn.appendChild(buildThemeSvg(state.theme === 'light'));
     btn.setAttribute('aria-label', state.theme === 'light' ? (en ? 'Switch to dark mode' : 'Cambiar a modo oscuro') : (en ? 'Switch to light mode' : 'Cambiar a modo claro'));
     btn.setAttribute('aria-pressed', state.theme === 'light' ? 'true' : 'false');
   }
@@ -69,12 +62,10 @@
   }
 
   function setDrawer(open, skipRestore) {
-    var drawer = byId('navDrawer'), bd = byId('drawerBackdrop');
-    var openBtn = byId('menuOpenBtn'), closeBtn = byId('menuCloseBtn');
+    var drawer = byId('navDrawer'), bd = byId('drawerBackdrop'), openBtn = byId('menuOpenBtn'), closeBtn = byId('menuCloseBtn');
     if (!drawer || !bd) return;
     if (open && document.activeElement) state.drawerFocus = document.activeElement;
-    drawer.classList.toggle('open', open);
-    bd.classList.toggle('open', open);
+    drawer.classList.toggle('open', open); bd.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && closeBtn) closeBtn.focus();
@@ -85,8 +76,7 @@
   function closeModal() {
     var ov = byId('sociosSheetOverlay');
     if (!ov || !ov.classList.contains('open')) return;
-    ov.classList.remove('open');
-    ov.setAttribute('aria-hidden', 'true');
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
     updateFab();
     if (state.lastFocus && typeof state.lastFocus.focus === 'function') { state.lastFocus.focus(); state.lastFocus = null; }
   }
@@ -100,22 +90,15 @@
     var body = byId('sheetBody');
     body.textContent = '';
     body.appendChild(contentNode);
-    var cta = document.createElement('a');
-    cta.href = '#triaje';
-    cta.className = 'btn-cyan';
-    cta.style.width = '100%';
-    cta.textContent = state.lang === 'en' ? 'Request 10-min demo ›' : 'Solicitar demo 10 min ›';
-    cta.addEventListener('click', closeModal);
-    body.appendChild(cta);
-    ov.classList.add('open');
-    ov.setAttribute('aria-hidden', 'false');
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
     updateFab();
     if (byId('sheetCloseBtn')) byId('sheetCloseBtn').focus();
   }
 
-  function openDetail(key) {
+  function openDetail(key, origin) {
     var item = DETAILS[key];
     if (!item) return;
+    var wrap = document.createElement('div');
     var ul = document.createElement('ul');
     ul.className = 'sheet-list';
     item.bullets[state.lang].forEach(function (txt) {
@@ -124,32 +107,53 @@
       var sp = document.createElement('span'); sp.textContent = txt;
       li.appendChild(dot); li.appendChild(sp); ul.appendChild(li);
     });
-    showSheet(item.tag[state.lang], item.title[state.lang], ul);
+    wrap.appendChild(ul);
+    var cta = document.createElement('a');
+    cta.href = '#triaje'; cta.className = 'btn-cyan'; cta.style.width = '100%';
+    cta.textContent = state.lang === 'en' ? 'Request Founding Access ›' : 'Solicitar Alta Fundadora ›';
+    cta.addEventListener('click', closeModal);
+    wrap.appendChild(cta);
+    showSheet(item.tag[state.lang], item.title[state.lang], wrap, origin);
   }
 
   function openConcierge(focusOrigin) {
+    if (typeof window.__kineticOpenUnifiedConcierge !== 'function') return;
+    window.__kineticOpenUnifiedConcierge({ overlayId: 'sociosSheetOverlay', tagId: 'sheetTag', titleId: 'sheetTitle', bodyId: 'sheetBody', lang: state.lang, ctx: 'socios', ctaClass: 'btn-cyan', focusOrigin: focusOrigin,
+      onOpen: function (orig) { state.lastFocus = orig || document.activeElement; updateFab(); },
+      onCta: function () { closeModal(); var el = byId('triaje'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
+  }
+
+  function hasActivePartnerAccess() {
+    try {
+      if (window.localStorage.getItem('@kinetic_web_invite_grant_kenc_v2')) return true;
+      for (var i = 0; i < window.localStorage.length; i += 1) {
+        var k = window.localStorage.key(i) || '';
+        if (k.indexOf('auth-token') !== -1 && window.localStorage.getItem(k)) return true;
+      }
+    } catch (e) { void e; }
+    return false;
+  }
+
+  function openPartnerGateModal(origin) {
     var en = state.lang === 'en';
-    var topics = en
-      ? [
-          ['$0 Fixed Fee', 'Zero monthly subscription, zero POS hardware, and 100% of your published tariff honored.'],
-          ['12×12 Founding vs 75/25', 'First 12 Founding Venues lock 80/20 + 1 Official Month/yr; #13+ get 75/25 List + 3-mo 80/20 Promo.'],
-          ['40% No-Show & 60s QR', '40% held upon booking + 60% unlocked via 60s dynamic QR Key (24h offline queue) + weekly SPEI.']
-        ]
-      : [
-          ['$0/mes fijo', 'Cero suscripción mensual, cero hardware extra y cobro íntegro sobre tu tarifa publicada.'],
-          ['Programa 12×12 vs 75/25', '12 Sedes Fundadoras aseguran 80/20 vitalicio + 1 Mes Oficial/año; Sede #13+ entra en Lista 75/25 + Promo 3m 80/20.'],
-          ['Garantía 40% + QR 60s', '40% apartado al reservar + 60% al escanear QR dinámico 60s (24h offline) y depósito SPEI cada miércoles.']
-        ];
-    var box = document.createElement('div');
-    box.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin:12px 0 18px;';
-    topics.forEach(function (t) {
-      var card = document.createElement('div');
-      card.style.cssText = 'padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);';
-      var h = document.createElement('div'); h.style.cssText = 'font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:4px;'; h.textContent = t[0];
-      var p = document.createElement('div'); p.style.cssText = 'font-size:13px;color:var(--text-sec);line-height:1.45;'; p.textContent = t[1];
-      card.appendChild(h); card.appendChild(p); box.appendChild(card);
-    });
-    showSheet(en ? 'PARTNER CONCIERGE 24/7' : 'CONCIERGE SOCIOS 24/7', en ? 'Quick answers for your venue' : 'Respuestas rápidas para tu sede', box, focusOrigin);
+    var wrap = document.createElement('div');
+    var p = document.createElement('p');
+    p.style.cssText = 'font-size:14px;color:var(--text-sec);line-height:1.55;margin:10px 0 18px;';
+    p.textContent = en
+      ? 'Partner Hub (/partner) is open exclusively to invited founding clubs & specialists during pre-launch. Submit your venue request below to receive your private pass.'
+      : 'El Panel de Socios (/partner) opera con invitación privada durante el pre-lanzamiento. Registra tu sede para recibir tu clave de acceso o entra con tu sesión autorizada.';
+    var row = document.createElement('div');
+    row.className = 'cta-row';
+    var req = document.createElement('a');
+    req.href = '#triaje'; req.className = 'btn-cyan'; req.style.flex = '1';
+    req.textContent = en ? 'Request Founding Pass ›' : 'Solicitar Alta Fundadora ›';
+    req.addEventListener('click', closeModal);
+    var go = document.createElement('a');
+    go.href = '/partner'; go.className = 'btn-violet';
+    go.textContent = en ? 'I Have an Invite → /partner' : 'Tengo Invitación → /partner';
+    row.appendChild(req); row.appendChild(go);
+    wrap.appendChild(p); wrap.appendChild(row);
+    showSheet(en ? 'PRIVATE PARTNER ACCESS' : 'ACCESO PRIVADO SOCIOS', en ? 'Partner Hub Pre-Launch Gate' : 'Panel B2B por Invitación', wrap, origin);
   }
 
   function updateFab() {
@@ -157,8 +161,7 @@
     if (!fab) return;
     var active = document.activeElement;
     var inpFocused = Boolean(active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
-    var hide = inpFocused || (ov && ov.classList.contains('open')) || (dr && dr.classList.contains('open'));
-    fab.classList.toggle('fab-hidden', Boolean(hide));
+    fab.classList.toggle('fab-hidden', Boolean(inpFocused || (ov && ov.classList.contains('open')) || (dr && dr.classList.contains('open'))));
   }
 
   function bindRangePair(rangeId, inputId) {
@@ -180,16 +183,19 @@
       if (window.localStorage.getItem('@kinetic_language_v25') === 'en') state.lang = 'en';
     } catch (e) { void e; }
     applyTheme(saved);
-    if (byId('themeBtn')) byId('themeBtn').addEventListener('click', function () { applyTheme(state.theme === 'light' ? 'dark' : 'light'); });
-    if (byId('menuOpenBtn')) byId('menuOpenBtn').addEventListener('click', function () { setDrawer(true); });
-    if (byId('menuCloseBtn')) byId('menuCloseBtn').addEventListener('click', function () { setDrawer(false); });
-    if (byId('drawerBackdrop')) byId('drawerBackdrop').addEventListener('click', function () { setDrawer(false); });
+    var on = function (id, fn) { var el = byId(id); if (el) el.addEventListener('click', fn); };
+    on('themeBtn', function () { applyTheme(state.theme === 'light' ? 'dark' : 'light'); });
+    on('menuOpenBtn', function () { setDrawer(true); }); on('menuCloseBtn', function () { setDrawer(false); });
+    on('drawerBackdrop', function () { setDrawer(false); }); on('sheetCloseBtn', closeModal);
+    on('headerConciergeBtn', function () { openConcierge(byId('headerConciergeBtn')); });
+    on('sociosConciergeFab', function () { openConcierge(byId('sociosConciergeFab')); });
+    on('drawerConciergeBtn', function () { setDrawer(false, true); openConcierge(byId('menuOpenBtn')); });
     document.querySelectorAll('[data-close-drawer]').forEach(function (a) { a.addEventListener('click', function () { setDrawer(false); }); });
-    document.querySelectorAll('[data-sdetail]').forEach(function (btn) { btn.addEventListener('click', function () { openDetail(btn.getAttribute('data-sdetail')); }); });
-    if (byId('sheetCloseBtn')) byId('sheetCloseBtn').addEventListener('click', closeModal);
+    document.querySelectorAll('[data-sdetail]').forEach(function (b) { b.addEventListener('click', function () { openDetail(b.getAttribute('data-sdetail'), b); }); });
     if (byId('sociosSheetOverlay')) byId('sociosSheetOverlay').addEventListener('click', function (ev) { if (ev.target === byId('sociosSheetOverlay')) closeModal(); });
-    if (byId('sociosConciergeFab')) byId('sociosConciergeFab').addEventListener('click', function () { openConcierge(); });
-    if (byId('drawerConciergeBtn')) byId('drawerConciergeBtn').addEventListener('click', function () { setDrawer(false, true); openConcierge(byId('menuOpenBtn')); });
+    document.querySelectorAll('a[href="/partner"]').forEach(function (lnk) {
+      lnk.addEventListener('click', function (ev) { if (!hasActivePartnerAccess()) { ev.preventDefault(); setDrawer(false, true); openPartnerGateModal(lnk); } });
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') { closeModal(); setDrawer(false); return; }
       if (ev.key !== 'Tab') return;
@@ -205,23 +211,21 @@
     });
     document.addEventListener('focusin', updateFab);
     document.addEventListener('focusout', function () { setTimeout(updateFab, 100); });
-    bindRangePair('rngTariff', 'inpTariff');
-    bindRangePair('rngEmpty', 'inpEmpty');
-    bindRangePair('rngNoShow', 'inpNoShow');
+    bindRangePair('rngTariff', 'inpTariff'); bindRangePair('rngEmpty', 'inpEmpty'); bindRangePair('rngNoShow', 'inpNoShow');
     document.querySelectorAll('[data-scheme]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.scheme = btn.getAttribute('data-scheme') === 'lista' ? 'lista' : 'fundadora';
         window.__kineticSociosSchemePct = state.scheme === 'lista' ? 75 : 80;
         document.querySelectorAll('[data-scheme]').forEach(function (b) {
           var act = b.getAttribute('data-scheme') === state.scheme;
-          b.classList.toggle('active', act);
-          b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          b.classList.toggle('active', act); b.setAttribute('aria-pressed', act ? 'true' : 'false');
         });
         window.dispatchEvent(new CustomEvent('kinetic:socios:scheme', { detail: { pct: window.__kineticSociosSchemePct } }));
       });
     });
     window.addEventListener('kinetic:lang-changed', function (ev) {
       state.lang = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
+      if (typeof window.__kineticResetConciergeWebLog === 'function') window.__kineticResetConciergeWebLog();
       applyTheme(state.theme);
     });
   }

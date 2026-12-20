@@ -7,22 +7,13 @@
   <meta name="description" content="$0/mes fijo, Programa 12×12 Sedes Fundadoras 80/20, Lista 75/25, Garantía 40% No-Show, QR 60s offline 24h y dispersión semanal SPEI." />
   <meta name="color-scheme" content="dark light" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-JZSMXrZgCxJFNVdc8PFcUFvxVsiVWml2o9wHUlJK5Jo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-hurlt5SLVVYMaGpB2qiy6Hvgb446IYvSoDaykHvXq6E='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#050505" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=297" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=298" />
   <style>
-    :root {
-      --bg: #050505; --surface: #090C12; --surface-2: #121726; --border: rgba(255, 255, 255, 0.14);
-      --border-hi: rgba(255, 255, 255, 0.24); --purple: #A855F7; --purple-aaa: #E9D5FF;
-      --cyan: #00F0FF; --green: #00FF66; --text: #FFFFFF; --text-sec: #CBD5E1; --text-muted: #8E9BB0;
-      --danger-bg: #2A0D14; --danger-fg: #FCA5A5; --radius: 24px;
-    }
-    html[data-theme="light"] {
-      --bg: #F4F7FB; --surface: #FFFFFF; --surface-2: #F1F5F9; --border: rgba(15, 23, 42, 0.14);
-      --border-hi: rgba(15, 23, 42, 0.24); --purple: #6D28D9; --purple-aaa: #4C1D95;
-      --cyan: #006B82; --green: #047857; --text: #0F172A; --text-sec: #334155; --text-muted: #475569;
-    }
+    :root { --bg: #050505; --surface: #090C12; --surface-2: #121726; --border: rgba(255, 255, 255, 0.14); --border-hi: rgba(255, 255, 255, 0.24); --purple: #A855F7; --purple-aaa: #E9D5FF; --cyan: #00F0FF; --green: #00FF66; --text: #FFFFFF; --text-sec: #CBD5E1; --text-muted: #8E9BB0; --danger-bg: #2A0D14; --danger-fg: #FCA5A5; --radius: 24px; }
+    html[data-theme="light"] { --bg: #F4F7FB; --surface: #FFFFFF; --surface-2: #F1F5F9; --border: rgba(15, 23, 42, 0.16); --border-hi: rgba(15, 23, 42, 0.26); --purple: #6D28D9; --purple-aaa: #4C1D95; --cyan: #005A6E; --green: #047857; --text: #0F172A; --text-sec: #334155; --text-muted: #475569; --danger-bg: #FEF2F2; --danger-fg: #991B1B; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { background: var(--bg); color: var(--text); max-width: 100%; overflow-x: hidden; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 76px; }
     input, button, select { font-family: inherit; font-size: 16px; }
@@ -36,10 +27,12 @@
     @media (prefers-reduced-motion: reduce) { .spotlight { display: none; } }
     .wrap { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
     .topbar { position: sticky; top: 0; z-index: 90; height: 64px; background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); display: flex; align-items: center; }
-    html[data-theme="light"] .topbar { background: rgba(244, 247, 251, 0.9); }
+    html[data-theme="light"] .topbar { background: rgba(244, 247, 251, 0.92); }
     .topbar-in { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; gap: 8px; }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-right { flex-shrink: 0; }
     .menu-btn { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); font-size: 16px; flex-shrink: 0; }
+    html[data-theme="light"] .menu-btn, html[data-theme="light"] .lang-pill { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.16); color: #0F172A; }
     .brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: #050505; border: 1px solid rgba(0, 240, 255, 0.3); overflow: hidden; flex-shrink: 0; }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -47,10 +40,9 @@
     .topbar-links { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
     .topbar-nav-link { padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--text-sec); border: 1px solid var(--border); white-space: nowrap; }
     .topbar-nav-link.active, .topbar-nav-link:hover { border-color: var(--cyan); color: var(--text); }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .lang-pill { padding: 7px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sec); white-space: nowrap; }
+    .lang-pill { padding: 7px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sec); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
     .cta-mag { padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--cyan); color: #050505; white-space: nowrap; }
-    html[data-theme="light"] .cta-mag, html[data-theme="light"] .btn-cyan { background: #006B82; color: #FFFFFF; }
+    html[data-theme="light"] .cta-mag, html[data-theme="light"] .btn-cyan { background: #005A6E; color: #FFFFFF; border-bottom-color: #003E4D; }
     .drawer-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(5, 5, 5, 0.72); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 120; background: var(--surface); border-right: 1px solid var(--border); padding: 22px; transform: translate3d(-104%, 0, 0); visibility: hidden; transition: transform 0.28s ease, visibility 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; }
@@ -60,34 +52,46 @@
     .drawer-link:hover { background: var(--surface-2); color: var(--text); }
     main { padding: 26px 0 40px; display: flex; flex-direction: column; gap: 24px; }
     .hero { background: radial-gradient(circle at 80% 15%, rgba(0, 240, 255, 0.14), transparent 45%), var(--surface); border: 1px solid var(--border); border-top-color: var(--border-hi); border-radius: 28px; padding: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 54px rgba(0, 0, 0, 0.42); }
+    html[data-theme="light"] .hero, html[data-theme="light"] .card { box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border-bottom-color: rgba(15, 23, 42, 0.18); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .hero-viz { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-viz-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hero-viz-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+    .hero-viz-bar { display: flex; height: 28px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); padding: 2px; gap: 3px; }
+    .hv-seg { border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #FFFFFF; transition: width 0.3s ease; }
     .eyebrow { color: var(--cyan); font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
-    h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.7px; }
+    h1 { font-size: clamp(27px, 4.2vw, 42px); line-height: 1.1; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.7px; }
     .tone-cyan { color: var(--cyan); }
-    .lead { color: var(--text-sec); font-size: 16px; max-width: 68ch; margin-bottom: 20px; }
+    .lead { color: var(--text-sec); font-size: 16px; max-width: 56ch; margin-bottom: 20px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-cyan { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 14px; background: var(--cyan); color: #050505; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.45); border-bottom: 3px solid #020617; }
     .btn-violet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; background: rgba(168, 85, 247, 0.16); color: var(--purple-aaa); border: 1px solid var(--purple); min-height: 44px; }
+    html[data-theme="light"] .btn-violet { background: rgba(109, 40, 217, 0.1); }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-top-color: var(--border-hi); border-bottom: 3.5px solid #020617; border-radius: var(--radius); padding: 22px; min-width: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 44px rgba(0, 0, 0, 0.36); }
     .plus-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .plus-icon { width: 44px; height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--border-hi); }
-    .plus-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-    .plus-circle { width: 40px; height: 40px; min-width: 40px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-hi); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 500; transition: transform 0.2s ease, background 0.2s ease; }
-    .plus-circle:hover { background: var(--cyan); color: #050505; border-color: var(--cyan); transform: scale(1.06); }
+    .plus-icon { width: 44px; height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--border-hi); color: var(--cyan); }
+    html[data-theme="light"] .plus-icon { background: rgba(0, 90, 110, 0.08); }
+    .icon-purple { color: var(--purple); } .icon-green { color: var(--green); }
+    .plus-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .plus-pill { min-height: 36px; padding: 0 13px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-hi); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }
+    .plus-pill:hover { background: var(--cyan); color: #050505; border-color: var(--cyan); }
+    html[data-theme="light"] .plus-pill:hover { background: #005A6E; color: #FFFFFF; border-color: #005A6E; }
     .card h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
     .card p.sub { color: var(--text-sec); font-size: 14px; margin-bottom: 14px; }
     .calc-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 20px; align-items: start; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .range-row { display: flex; align-items: center; gap: 10px; }
-    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: #00F0FF; height: 28px; cursor: pointer; }
-    .field input[type="number"], .field input[type="text"] { width: 100%; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 44px; font-size: 16px; }
+    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 28px; cursor: pointer; }
+    .field input[type="number"], .field input[type="text"], .field input[type="email"], .field input[type="tel"] { width: 100%; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 44px; font-size: 16px; }
     .range-num { width: 96px !important; flex-shrink: 0; text-align: center; font-weight: 800; }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip-btn { padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-sec); min-height: 38px; }
     .chip-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+    html[data-theme="light"] .chip-btn.active, html[data-theme="light"] .seg-btn.active { background: rgba(0, 90, 110, 0.1); }
     .kpi-panel { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
     .kpi-label { font-size: 12.5px; color: var(--text-sec); font-weight: 700; }
     .kpi-num { font-size: clamp(26px, 3.8vw, 36px); font-weight: 800; color: var(--green); }
     .kpi-subgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -96,22 +100,25 @@
     .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .seg-btn { padding: 11px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; min-height: 44px; background: var(--surface-2); color: var(--text-sec); border: 1px solid var(--border); }
     .seg-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 14px; font-size: 13px; color: var(--text-sec); }
+    .consent-row input { width: 20px; height: 20px; min-width: 20px; margin-top: 2px; accent-color: var(--cyan); cursor: pointer; }
     .err { display: none; padding: 10px 14px; border-radius: 10px; background: var(--danger-bg); color: var(--danger-fg); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
     .ack { display: none; background: var(--surface-2); border: 1px solid var(--green); border-radius: 14px; padding: 16px; margin-top: 14px; }
     .ack pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13.5px; color: var(--text-sec); background: var(--bg); padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin: 10px 0; }
     footer { border-top: 1px solid var(--border); padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px)); color: var(--text-sec); font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .sheet-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(18px); display: none; align-items: flex-end; justify-content: center; padding: 16px; }
+    .sheet-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(5, 5, 5, 0.82); backdrop-filter: blur(18px); display: none; align-items: flex-end; justify-content: center; padding: 16px; }
+    html[data-theme="light"] .sheet-overlay { background: rgba(15, 23, 42, 0.72); }
     .sheet-overlay.open { display: flex; }
     @media (min-width: 720px) { .sheet-overlay { align-items: center; } }
     .sheet-box { width: min(540px, 100%); max-height: 88dvh; overflow-y: auto; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-hi); padding: 24px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75); }
     .sheet-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 14px 0 20px; }
     .sheet-list li { font-size: 14px; color: var(--text-sec); display: flex; gap: 9px; align-items: flex-start; line-height: 1.5; }
-    .concierge-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 80; height: 38px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid rgba(0, 240, 255, 0.45); display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); transition: opacity 0.12s ease; }
+    .concierge-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 80; height: 38px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--cyan); display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: opacity 0.12s ease; }
     .concierge-fab.fab-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
-    @media (max-width: 960px) { .topbar-links { display: none; } .calc-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 767px) { .grid-2, .kpi-subgrid { grid-template-columns: 1fr; } .concierge-fab { height: 34px; padding: 0 11px; font-size: 11px; right: 12px; } .concierge-fab .fab-ext { display: none; } }
+    @media (max-width: 960px) { .topbar-links { display: none; } .hero-grid, .calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .grid-2, .kpi-subgrid, .hero-viz-row { grid-template-columns: 1fr; } .concierge-fab { display: none !important; } .hc-lbl { display: none; } }
     @media (max-width: 580px) { .topbar-in { padding: 0 10px; gap: 6px; } .topbar-left { gap: 7px; } .menu-btn { width: 32px; height: 32px; font-size: 14px; } .brand-mark { width: 26px; height: 26px; } .brand-word { font-size: 12px; letter-spacing: 1.4px; } .topbar-right { gap: 5px; } .lang-pill { padding: 6px 8px; font-size: 10.5px; } .cta-mag { padding: 7px 10px; font-size: 10.5px; } }
   </style>
 </head>
@@ -130,9 +137,10 @@
         </nav>
       </div>
       <div class="topbar-right">
-        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false">☀️</button>
-        <button type="button" id="langBtn" class="lang-pill" aria-label="Cambiar idioma a inglés">ES | EN</button>
-        <a href="#triaje" class="cta-mag" data-i18n="navCta">Demo 10 min</a>
+        <button type="button" id="headerConciergeBtn" class="lang-pill" aria-label="Abrir asistente Concierge 24/7">✦ <span class="hc-lbl" data-i18n="conciergeBtn">Concierge</span></button>
+        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false"></button>
+        <button type="button" id="langBtn" class="lang-pill" aria-label="Cambiar idioma a inglés">[ES] | EN</button>
+        <a href="#triaje" class="cta-mag" data-i18n="navCta">Solicitar Alta</a>
       </div>
     </div>
   </header>
@@ -143,9 +151,9 @@
       <nav class="drawer-links">
         <a href="/" class="drawer-link" data-close-drawer><span data-i18n="navAth">Atletas</span><span>↗</span></a>
         <a href="#diagnostico" class="drawer-link" data-close-drawer><span data-i18n="diagTitle">Simulador de Sede</span><span>›</span></a>
-        <a href="#triaje" class="drawer-link" data-close-drawer><span data-i18n="navCta">Demo 10 min</span><span>›</span></a>
+        <a href="#triaje" class="drawer-link" data-close-drawer><span data-i18n="navCta">Solicitar Alta</span><span>›</span></a>
         <a href="/corporativo" class="drawer-link" data-close-drawer><span data-i18n="navCorp">Corporativo</span><span>↗</span></a>
-        <a href="/partner" class="drawer-link" data-close-drawer><span data-i18n="navPartner">Ya soy Socio → Abrir Panel</span><span>↗</span></a>
+        <a href="/partner" class="drawer-link" data-close-drawer><span data-i18n="navPartner">Acceso Socios (con Invitación)</span><span>↗</span></a>
         <button type="button" id="drawerConciergeBtn" class="drawer-link"><span>Concierge 24/7</span><span>✦</span></button>
       </nav>
     </div>
@@ -153,35 +161,49 @@
   </aside>
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow" data-i18n="heroTag">ALIANZA PARA SEDES v3.0 • $0/MES FIJO</div>
-      <h1 id="heroTitle">Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span></h1>
-      <p class="lead" data-i18n="heroLead">$0/mes fijo para clubes, estudios y especialistas. Programa 12×12 Sedes Fundadoras (80/20 vitalicio condicionado a estándares + 1 Mes Oficial al año), Tarifa Lista 75/25, Garantía 40% No-Show, QR 60s offline 24h y dispersión semanal SPEI.</p>
-      <div class="cta-row">
-        <a href="#diagnostico" class="btn-cyan" data-i18n="ctaDiag">Simular ingreso valle ›</a>
-        <a href="#triaje" class="btn-violet" data-i18n="ctaTriage">Solicitar demo 10 min</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroTag">ALIANZA PARA SEDES · $0/MES FIJO</div>
+          <h1 id="heroTitle">Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span></h1>
+          <p class="lead" data-i18n="heroLead">Cero renta fija mensual y 100% de tu tarifa publicada: llena tus horarios libres con atletas verificados y cobra cada miércoles vía SPEI.</p>
+          <div class="cta-row">
+            <a href="#diagnostico" class="btn-cyan" data-i18n="ctaDiag">Simular ingreso valle ›</a>
+            <a href="#triaje" class="btn-violet" data-i18n="ctaTriage">Solicitar Alta Fundadora</a>
+          </div>
+        </div>
+        <aside class="hero-viz" aria-label="Resumen de liquidación SPEI">
+          <div class="eyebrow" style="margin:0" id="heroVizEyebrow" data-i18n="hvEyebrow">ARQUITECTURA DE COBRO EN VIVO</div>
+          <div style="font-size:18px;font-weight:800;" id="heroVizTitle">Programa 12×12 Fundadoras (80/20)</div>
+          <div class="hero-viz-bar"><div id="hvBarClub" class="hv-seg" style="width:80%;background:var(--green);">80% Sede SPEI</div><div id="hvBarFee" class="hv-seg" style="width:20%;background:var(--purple);">20%</div></div>
+          <div class="hero-viz-row">
+            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat1L">Renta fija</div><strong class="mini-v">$0/mes</strong></div>
+            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat2L">No-Show &lt;4h</div><strong class="mini-v tone-cyan">40% Escrow</strong></div>
+            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat3L">Liquidación</div><strong class="mini-v" data-i18n="hvStat3V">Miércoles</strong></div>
+          </div>
+        </aside>
       </div>
     </section>
     <section class="grid-2" aria-label="Beneficios clave para sedes">
       <article class="card plus-card">
-        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00F0FF" stroke-width="1.8"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5" stroke="#00FF66" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <div class="plus-foot"><div><h2 data-i18n="c1T">$0/mes fijo</h2><p class="sub" style="margin:0" data-i18n="c1B">Cero suscripciones ni hardware. Cero descuento sobre tu tarifa.</p></div><button type="button" class="plus-circle" data-sdetail="zero-fee" aria-label="Detalles de $0/mes fijo" aria-haspopup="dialog">+</button></div>
+        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="plus-foot"><div><h2 data-i18n="c1T">$0/mes fijo</h2><p class="sub" style="margin:0" data-i18n="c1B">Cero suscripciones ni hardware. Cero descuento sobre tu tarifa.</p></div><button type="button" class="plus-pill" data-sdetail="zero-fee" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeDet">Ver detalle</span></button></div>
       </article>
       <article class="card plus-card">
-        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="#A855F7" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-        <div class="plus-foot"><div><h2 data-i18n="c2T">12×12 y Lista 75/25</h2><p class="sub" style="margin:0" data-i18n="c2B">12 Sedes Fundadoras 80/20 + 1 Mes Oficial/año. Lista 75% Socio.</p></div><button type="button" class="plus-circle" data-sdetail="commercial-v3" aria-label="Detalles del esquema comercial v3.0" aria-haspopup="dialog">+</button></div>
+        <div class="plus-icon icon-purple" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="plus-foot"><div><h2 data-i18n="c2T">12×12 y Lista 75/25</h2><p class="sub" style="margin:0" data-i18n="c2B">12 Sedes Fundadoras 80/20 + 1 Mes Oficial/año. Lista 75% Socio.</p></div><button type="button" class="plus-pill" data-sdetail="commercial-model" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeDet">Ver detalle</span></button></div>
       </article>
       <article class="card plus-card">
-        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#00F0FF" stroke-width="1.8"/><path d="M8 9h2v2H8zm6 0h2v2h-2zm-6 4h2v2H8zm4 0h4v2h-4z" fill="#00F0FF"/></svg></div>
-        <div class="plus-foot"><div><h2 data-i18n="c3T">Garantía 40% + QR 60s</h2><p class="sub" style="margin:0" data-i18n="c3B">Apartado 40% No-Show y liberación 60% en sede offline 24h.</p></div><button type="button" class="plus-circle" data-sdetail="escrow-qr" aria-label="Detalles de Garantía 40% y QR 60s" aria-haspopup="dialog">+</button></div>
+        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h2v2H8zm6 0h2v2h-2zm-6 4h2v2H8zm4 0h4v2h-4z" fill="currentColor"/></svg></div>
+        <div class="plus-foot"><div><h2 data-i18n="c3T">Garantía 40% + QR 60s</h2><p class="sub" style="margin:0" data-i18n="c3B">Protección 40% en falta &lt;4h y liberación 60% con QR offline 24h.</p></div><button type="button" class="plus-pill" data-sdetail="escrow-qr" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeDet">Ver detalle</span></button></div>
       </article>
       <article class="card plus-card">
-        <div class="plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M14 6l6 6-6 6" stroke="#00FF66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="plus-foot"><div><h2 data-i18n="c4T">Dispersión semanal SPEI</h2><p class="sub" style="margin:0" data-i18n="c4B">Corte domingo 23:59 y depósito cada miércoles a tu CLABE.</p></div><button type="button" class="plus-circle" data-sdetail="spei-weekly" aria-label="Detalles de dispersión semanal SPEI" aria-haspopup="dialog">+</button></div>
+        <div class="plus-icon icon-green" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="plus-foot"><div><h2 data-i18n="c4T">Dispersión semanal SPEI</h2><p class="sub" style="margin:0" data-i18n="c4B">Corte domingo 23:59 y depósito cada miércoles a tu CLABE.</p></div><button type="button" class="plus-pill" data-sdetail="spei-weekly" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeDet">Ver detalle</span></button></div>
       </article>
     </section>
     <section id="diagnostico" class="card" aria-labelledby="diagTitle">
       <h2 id="diagTitle" data-i18n="diagTitle">Simulador de Ingreso en Horas Valle</h2>
-      <p class="sub" data-i18n="diagSub">Desliza para estimar el ingreso mensual neto recuperado con $0/mes fijo y protección No-Show.</p>
+      <p class="sub" data-i18n="diagSub">Calcula tu ingreso neto SPEI mensual y semanal con $0/mes fijo y protección No-Show.</p>
       <div class="chip-wrap" role="group" aria-label="Esquema comercial">
         <button type="button" class="chip-btn active" data-scheme="fundadora" aria-pressed="true" data-i18n="schFound">12 Sedes Fundadoras 80/20</button>
         <button type="button" class="chip-btn" data-scheme="lista" aria-pressed="false" data-i18n="schList">Tarifa Lista 75/25</button>
@@ -190,16 +212,16 @@
         <div>
           <div class="field"><label for="inpTariff" data-i18n="lblTariff">Tarifa promedio por sesión (MXN)</label><div class="range-row"><input id="rngTariff" type="range" min="100" max="1500" step="10" value="300" aria-label="Ajustar tarifa" /><input id="inpTariff" class="range-num" type="number" min="100" max="50000" step="10" value="300" inputmode="numeric" /></div></div>
           <div class="field"><label for="inpEmpty" data-i18n="lblEmpty">Lugares en horas valle / semana</label><div class="range-row"><input id="rngEmpty" type="range" min="0" max="80" step="1" value="12" aria-label="Ajustar lugares valle" /><input id="inpEmpty" class="range-num" type="number" min="0" max="5000" step="1" value="12" inputmode="numeric" /></div></div>
-          <div class="field"><label for="inpNoShow" data-i18n="lblNoShow">Inasistencias &lt;72h / semana</label><div class="range-row"><input id="rngNoShow" type="range" min="0" max="30" step="1" value="4" aria-label="Ajustar inasistencias" /><input id="inpNoShow" class="range-num" type="number" min="0" max="5000" step="1" value="4" inputmode="numeric" /></div></div>
+          <div class="field"><label for="inpNoShow" data-i18n="lblNoShow">Inasistencias &lt;4h / semana (72h–4h: Perdón VIP)</label><div class="range-row"><input id="rngNoShow" type="range" min="0" max="30" step="1" value="4" aria-label="Ajustar inasistencias" /><input id="inpNoShow" class="range-num" type="number" min="0" max="5000" step="1" value="4" inputmode="numeric" /></div></div>
         </div>
         <div class="kpi-panel" aria-live="polite">
           <div class="kpi-top">
-            <div><div class="kpi-label" data-i18n="kpiMonthLbl">Ingreso mensual recuperado en horas valle</div><div class="kpi-num" id="outNetMonth">$13,056 MXN</div></div>
-            <button type="button" class="plus-circle" data-sdetail="sim-detail" aria-label="Ver fórmula exacta del simulador" aria-haspopup="dialog">+</button>
+            <div><div class="kpi-label" id="kpiMonthLbl">Neto Mensual SPEI (80% Fundadora)</div><div class="kpi-num" id="outNetMonth">$13,056 MXN</div><div class="kpi-label" id="outGrossNote" style="margin-top:2px">Bruto semanal: $4,080 MXN · Neto sede: 80%</div></div>
+            <button type="button" class="plus-pill" data-sdetail="sim-detail" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeFormula">Ver fórmula</span></button>
           </div>
           <div class="kpi-subgrid">
-            <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiWeekLbl">Semanal SPEI</span><span class="mini-v tone-cyan" id="outNetWeek">$3,264 MXN</span></div>
-            <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiNoShowLbl">Garantía 40%</span><span class="mini-v" id="outNoShow">$480 MXN</span></div>
+            <div class="mini-kpi"><span class="kpi-label" id="kpiWeekLbl">Neto Semanal SPEI (80%)</span><span class="mini-v tone-cyan" id="outNetWeek">$3,264 MXN</span></div>
+            <div class="mini-kpi"><span class="kpi-label" id="kpiNoShowLbl">Garantía 40% / sem (Bruto)</span><span class="mini-v" id="outNoShow">$480 MXN</span></div>
             <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiFixedLbl">Cuota fija</span><span class="mini-v" id="outFixed">$0/mes</span></div>
           </div>
           <div id="sociosDialMount" aria-live="polite"></div>
@@ -209,37 +231,41 @@
     <section id="flujoUnitario" class="card" aria-label="Flujo unitario Kinetic"></section>
     <section id="sociosStoryMount" class="card" aria-label="Recorrido operativo Kinetic"></section>
     <section id="triaje" class="card" aria-labelledby="triageTitle">
-      <h2 id="triageTitle" data-i18n="triageTitle">Agenda tu Demo de 10 Minutos</h2>
-      <p class="sub" data-i18n="triageSub">3 datos rápidos para preparar tu prueba en recepción con soporte oficial.</p>
+      <h2 id="triageTitle" data-i18n="triageTitle">Solicita tu Alta de Sede en Pre-Registros</h2>
+      <p class="sub" data-i18n="triageSub">Envío directo a nuestro panel de evaluación comercial para clubes, estudios y consultorios.</p>
       <form id="triageForm" novalidate>
         <div class="seg" role="tablist" aria-label="Tipo de sede">
           <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-role="club" data-i18n="roleClub">Club o Estudio</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-role="especialista" data-i18n="roleSpec">Especialista o Clínica</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-role="especialista" data-i18n="roleSpec">Especialista o Consultorio</button>
         </div>
         <div class="grid-2">
-          <div class="field"><label for="inpCity" data-i18n="lblCity">Ciudad y zona *</label><input id="inpCity" type="text" required maxlength="70" placeholder="Ej. San José del Cabo / Polanco" /></div>
-          <div class="field"><label for="inpCap" data-i18n="lblCap">Lugares por semana *</label><input id="inpCap" type="number" min="1" max="50000" step="1" value="120" inputmode="numeric" /></div>
+          <div class="field"><label for="inpName" data-i18n="lblName">Nombre completo *</label><input id="inpName" type="text" required maxlength="100" placeholder="Ej. Nombre y apellido" autocomplete="name" /></div>
+          <div class="field"><label for="inpVenue" data-i18n="lblVenue">Club o consultorio *</label><input id="inpVenue" type="text" required maxlength="100" placeholder="Ej. Studio Norte / FisioLab" autocomplete="organization" /></div>
+          <div class="field"><label for="inpCity" data-i18n="lblCity">Ciudad y zona *</label><input id="inpCity" type="text" required maxlength="80" placeholder="Ej. Tu ciudad y colonia o zona" /></div>
+          <div class="field"><label for="inpEmail" data-i18n="lblEmail">Correo electrónico *</label><input id="inpEmail" type="email" required maxlength="120" placeholder="correo@tusede.mx" autocomplete="email" autocapitalize="none" /></div>
+          <div class="field"><label for="inpWa" data-i18n="lblWa">WhatsApp (10 dígitos) *</label><input id="inpWa" type="tel" required maxlength="20" placeholder="10 dígitos" inputmode="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="inpCap" data-i18n="lblCap">Lugares por semana (opcional)</label><input id="inpCap" type="number" min="1" max="50000" step="1" value="120" inputmode="numeric" /></div>
         </div>
-        <div class="field"><label for="inpVenue" data-i18n="lblVenue">Nombre de la sede (opcional)</label><input id="inpVenue" type="text" maxlength="70" placeholder="Ej. Studio Norte / FisioLab" /></div>
+        <label class="consent-row" for="inpConsent"><input id="inpConsent" type="checkbox" /><span id="consentTxt">Acepto el <a href="/privacidad/" style="color:var(--cyan);text-decoration:underline;font-weight:700;">Aviso de Privacidad</a> conforme a la LFPDPPP 2025 / SABG y autorizo contacto comercial sobre el alta de mi sede.</span></label>
         <div id="triageErr" class="err" role="alert"></div>
         <div class="cta-row">
-          <button type="submit" class="btn-cyan" data-i18n="btnTriage">Generar resumen y agendar demo ›</button>
-          <a href="/partner" class="btn-violet" data-i18n="ctaPartner">Ya soy Socio → Abrir Panel</a>
+          <button type="submit" id="triageSubmitBtn" class="btn-cyan" data-i18n="btnTriage">Enviar Pre-Registro B2B ›</button>
+          <a href="/partner" id="partnerPortalBtn" class="btn-violet" data-i18n="ctaPartner">Acceso Socios (con Invitación)</a>
         </div>
       </form>
       <div id="triageAck" class="ack" aria-live="polite">
-        <strong style="color:var(--green);font-size:17px;" id="ackHeading">Acuse listo • Folio KNT-B2B-000000</strong>
+        <strong style="color:var(--green);font-size:17px;" id="ackHeading">Pre-Registro guardado • Folio KNT-B2B-000000</strong>
         <pre id="ackSummary"></pre>
-        <div class="cta-row"><button type="button" id="copySummaryBtn" class="btn-violet" data-i18n="btnCopy">Copiar resumen</button><a id="mailtoDemoLink" href="mailto:soporte@kineticapp.com.mx" class="btn-cyan" data-i18n="btnMailto">Enviar correo para demo ›</a></div>
+        <div class="cta-row"><button type="button" id="copySummaryBtn" class="btn-violet" data-i18n="btnCopy">Copiar folio</button><a id="mailtoFallbackLink" href="mailto:soporte@kineticapp.com.mx" class="btn-cyan" style="display:none" data-i18n="btnMailto">Escribir a soporte@kineticapp.com.mx ›</a></div>
         <span id="copyLive" class="sr-only" role="status" aria-live="polite"></span>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <span data-i18n="footOrg">Operado por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC PM activo) • México • 12 Sedes Fundadoras 80/20 y Tarifa Lista 75% Socio sujetas a T&amp;C (Art. 32 LFPC).</span>
-    <span class="foot-links"><a href="/" style="color:var(--cyan);font-weight:700;" data-i18n="fAth">Atletas</a><a href="/corporativo" style="color:var(--cyan);font-weight:700;" data-i18n="fCorp">Corporativo</a><a href="/privacidad/" style="color:var(--cyan);font-weight:700;" data-i18n="fPriv">Privacidad</a><a href="/terminos" style="color:var(--cyan);font-weight:700;" data-i18n="fTerms">Términos</a><a href="mailto:soporte@kineticapp.com.mx" style="color:var(--cyan);font-weight:700;">soporte@kineticapp.com.mx</a></span>
+    <span data-i18n="footOrg">© 2026 Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC PM activo — RESICO PM) • Los Cabos, B.C.S., México • LFPDPPP 2025 / SABG.</span>
+    <span class="foot-links"><a href="/" style="color:var(--cyan);font-weight:700;" data-i18n="fAth">Atletas</a><a href="/socios" style="color:var(--cyan);font-weight:700;" data-i18n="navSoc">Clubes y Especialistas</a><a href="/corporativo" style="color:var(--cyan);font-weight:700;" data-i18n="fCorp">Corporativo</a><a href="/privacidad/" style="color:var(--cyan);font-weight:700;" data-i18n="fPriv">Privacidad</a><a href="/terminos" style="color:var(--cyan);font-weight:700;" data-i18n="fTerms">Términos</a><a href="mailto:soporte@kineticapp.com.mx" style="color:var(--cyan);font-weight:700;">soporte@kineticapp.com.mx</a></span>
   </footer>
-  <button type="button" id="sociosConciergeFab" class="concierge-fab" aria-label="Abrir asistente Concierge 24/7">✦ <span>Concierge</span><span class="fab-ext"> 24/7</span></button>
+  <button type="button" id="sociosConciergeFab" class="concierge-fab" aria-label="Abrir asistente Concierge 24/7">✦ <span>Concierge 24/7</span></button>
   <div id="sociosSheetOverlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-box">
       <div class="sheet-top"><span id="sheetTag" style="font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--cyan)">KINETIC</span><button type="button" id="sheetCloseBtn" class="menu-btn" aria-label="Cerrar">✕</button></div>
@@ -249,133 +275,146 @@
   </div>
   <script>
     (function () {
-      var st = { lang: 'es', role: 'club', netMonth: 13056, schemePct: 80, ackData: null };
+      var st = { lang: 'es', role: 'club', netMonth: 13056, schemePct: 80, ackData: null, busy: false };
       var I18N = {
         es: {
           skip: 'Saltar al simulador de sede', navAth: 'Atletas', navSoc: 'Clubes y Especialistas', navCorp: 'Corporativo',
-          navPartner: 'Ya soy Socio → Abrir Panel', navCta: 'Demo 10 min',
-          heroTag: 'ALIANZA PARA SEDES v3.0 • $0/MES FIJO',
-          heroHtml: 'Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span>',
-          heroLead: '$0/mes fijo para clubes, estudios y especialistas. Programa 12×12 Sedes Fundadoras (80/20 vitalicio condicionado a estándares + 1 Mes Oficial al año), Tarifa Lista 75/25, Garantía 40% No-Show, QR 60s offline 24h y dispersión semanal SPEI.',
-          ctaDiag: 'Simular ingreso valle ›', ctaTriage: 'Solicitar demo 10 min', ctaPartner: 'Ya soy Socio → Abrir Panel',
+          navPartner: 'Acceso Socios (con Invitación)', navCta: 'Solicitar Alta', conciergeBtn: 'Concierge', seeDet: 'Ver detalle', seeFormula: 'Ver fórmula',
+          heroTag: 'ALIANZA PARA SEDES · $0/MES FIJO', heroHtml: 'Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span>',
+          heroLead: 'Cero renta fija mensual y 100% de tu tarifa publicada: llena tus horarios libres con atletas verificados y cobra cada miércoles vía SPEI.',
+          ctaDiag: 'Simular ingreso valle ›', ctaTriage: 'Solicitar Alta Fundadora', ctaPartner: 'Acceso Socios (con Invitación)',
+          hvEyebrow: 'ARQUITECTURA DE COBRO EN VIVO', hvStat1L: 'Renta fija', hvStat2L: 'No-Show <4h', hvStat3L: 'Liquidación', hvStat3V: 'Miércoles',
           c1T: '$0/mes fijo', c1B: 'Cero suscripciones ni hardware. Cero descuento sobre tu tarifa.',
           c2T: '12×12 y Lista 75/25', c2B: '12 Sedes Fundadoras 80/20 + 1 Mes Oficial/año. Lista 75% Socio.',
-          c3T: 'Garantía 40% + QR 60s', c3B: 'Apartado 40% No-Show y liberación 60% en sede offline 24h.',
+          c3T: 'Garantía 40% + QR 60s', c3B: 'Protección 40% en falta <4h y liberación 60% con QR offline 24h.',
           c4T: 'Dispersión semanal SPEI', c4B: 'Corte domingo 23:59 y depósito cada miércoles a tu CLABE.',
-          diagTitle: 'Simulador de Ingreso en Horas Valle',
-          diagSub: 'Desliza para estimar el ingreso mensual neto recuperado con $0/mes fijo y protección No-Show.',
+          diagTitle: 'Simulador de Ingreso en Horas Valle', diagSub: 'Calcula tu ingreso neto SPEI mensual y semanal con $0/mes fijo y protección No-Show.',
           schFound: '12 Sedes Fundadoras 80/20', schList: 'Tarifa Lista 75/25',
-          lblTariff: 'Tarifa promedio por sesión (MXN)', lblEmpty: 'Lugares en horas valle / semana', lblNoShow: 'Inasistencias <72h / semana',
-          kpiMonthLbl: 'Ingreso mensual recuperado en horas valle', kpiWeekLbl: 'Semanal SPEI', kpiNoShowLbl: 'Garantía 40%', kpiFixedLbl: 'Cuota fija',
-          triageTitle: 'Agenda tu Demo de 10 Minutos', triageSub: '3 datos rápidos para preparar tu prueba en recepción con soporte oficial.',
-          roleClub: 'Club o Estudio', roleSpec: 'Especialista o Clínica', lblCity: 'Ciudad y zona *', lblCap: 'Lugares por semana *', lblVenue: 'Nombre de la sede (opcional)',
-          phCity: 'Ej. San José del Cabo / Polanco', phVenue: 'Ej. Studio Norte / FisioLab',
-          btnTriage: 'Generar resumen y agendar demo ›', btnCopy: 'Copiar resumen', copied: '¡Resumen copiado!', btnMailto: 'Enviar correo para demo ›',
-          errCity: 'Ingresa tu ciudad o zona operativa (mínimo 2 caracteres).', errCap: 'Ingresa una capacidad semanal válida (mínimo 1 lugar).',
+          lblTariff: 'Tarifa promedio por sesión (MXN)', lblEmpty: 'Lugares en horas valle / semana', lblNoShow: 'Inasistencias <4h / semana (72h–4h: Perdón VIP)', kpiFixedLbl: 'Cuota fija',
+          triageTitle: 'Solicita tu Alta de Sede en Pre-Registros', triageSub: 'Envío directo a nuestro panel de evaluación comercial para clubes, estudios y consultorios.',
+          roleClub: 'Club o Estudio', roleSpec: 'Especialista o Consultorio', lblName: 'Nombre completo *', lblVenue: 'Club o consultorio *', lblCity: 'Ciudad y zona *', lblEmail: 'Correo electrónico *', lblWa: 'WhatsApp (10 dígitos) *', lblCap: 'Lugares por semana (opcional)',
+          phName: 'Ej. Nombre y apellido', phVenue: 'Ej. Studio Norte / FisioLab', phCity: 'Ej. Tu ciudad y colonia o zona', phEmail: 'correo@tusede.mx', phWa: '10 dígitos',
+          consentHtml: 'Acepto el <a href="/privacidad/" style="color:var(--cyan);text-decoration:underline;font-weight:700;">Aviso de Privacidad</a> conforme a la LFPDPPP 2025 / SABG y autorizo contacto comercial sobre el alta de mi sede.',
+          btnTriage: 'Enviar Pre-Registro B2B ›', btnCopy: 'Copiar folio', copied: '¡Folio copiado!', btnMailto: 'Escribir a soporte@kineticapp.com.mx ›',
+          errName: 'Ingresa tu nombre completo (mínimo 2 caracteres).', errVenue: 'Ingresa el nombre de tu club o consultorio.', errCity: 'Ingresa tu ciudad y zona operativa.', errEmail: 'Ingresa un correo electrónico válido.', errWa: 'Ingresa un WhatsApp válido de 10 dígitos.', errConsent: 'Acepta el Aviso de Privacidad LFPDPPP 2025 / SABG para continuar.', errNet: 'No pudimos guardar ahora. Intenta de nuevo o escríbenos directo a soporte@kineticapp.com.mx.',
           fAth: 'Atletas', fCorp: 'Corporativo', fPriv: 'Privacidad', fTerms: 'Términos',
-          footOrg: 'Operado por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC PM activo) • México • 12 Sedes Fundadoras 80/20 y Tarifa Lista 75% Socio sujetas a T&C (Art. 32 LFPC).'
+          footOrg: '© 2026 Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC PM activo — RESICO PM) • Los Cabos, B.C.S., México • LFPDPPP 2025 / SABG.'
         },
         en: {
           skip: 'Skip to venue simulator', navAth: 'Athletes', navSoc: 'Clubs & Specialists', navCorp: 'Corporate',
-          navPartner: 'Existing Partner → Open Portal', navCta: '10-min Demo',
-          heroTag: 'VENUE PARTNERSHIP v3.0 • $0/MO FIXED',
-          heroHtml: 'Monetize off-peak hours and <span class="tone-cyan">protect every no-show.</span>',
-          heroLead: '$0/mo fixed fee for clubs, studios and specialists. 12×12 Founding Program (lifetime 80/20 conditioned on standards + 1 Official Month/year), 75/25 List Rate, 40% No-Show Guarantee, 60s QR offline 24h & weekly SPEI payouts.',
-          ctaDiag: 'Simulate off-peak flow ›', ctaTriage: 'Request 10-min demo', ctaPartner: 'Existing Partner → Open Portal',
+          navPartner: 'Partner Access (Invite-Only)', navCta: 'Apply Now', conciergeBtn: 'Concierge', seeDet: 'Details', seeFormula: 'Formula',
+          heroTag: 'VENUE PARTNERSHIP · $0/MO FIXED', heroHtml: 'Monetize off-peak hours and <span class="tone-cyan">protect every no-show.</span>',
+          heroLead: 'Zero monthly rent and 100% of your published rate honored: fill idle off-peak spots with verified athletes and receive Wednesday SPEI payouts.',
+          ctaDiag: 'Simulate off-peak flow ›', ctaTriage: 'Apply for Founding Access', ctaPartner: 'Partner Access (Invite-Only)',
+          hvEyebrow: 'LIVE PAYOUT ARCHITECTURE', hvStat1L: 'Fixed fee', hvStat2L: 'No-Show <4h', hvStat3L: 'Settlement', hvStat3V: 'Wednesdays',
           c1T: '$0/mo fixed', c1B: 'Zero subscriptions or hardware. Zero discount on your rate.',
           c2T: '12×12 & 75/25 List', c2B: '12 Founding Venues 80/20 + 1 Official Month/yr. 75% Partner List.',
-          c3T: '40% Shield + 60s QR', c3B: '40% No-Show hold and 60% check-in unlock with 24h offline queue.',
+          c3T: '40% Shield + 60s QR', c3B: '40% hold on <4h no-shows and 60% check-in unlock offline 24h.',
           c4T: 'Weekly SPEI payout', c4B: 'Sunday 23:59 cutoff and Wednesday transfer to your CLABE.',
-          diagTitle: 'Off-Peak Revenue Simulator',
-          diagSub: 'Slide to estimate monthly recovered net payout with $0/mo fixed fee and No-Show protection.',
+          diagTitle: 'Off-Peak Revenue Simulator', diagSub: 'Calculate monthly and weekly net SPEI payout at $0/mo fixed fee and No-Show protection.',
           schFound: '12 Founding Venues 80/20', schList: '75/25 List Rate',
-          lblTariff: 'Average session rate (MXN)', lblEmpty: 'Off-peak spots / week', lblNoShow: 'No-shows <72h / week',
-          kpiMonthLbl: 'Monthly recovered revenue in off-peak hours', kpiWeekLbl: 'Weekly SPEI', kpiNoShowLbl: '40% Shield', kpiFixedLbl: 'Fixed fee',
-          triageTitle: 'Book Your 10-Minute Demo', triageSub: '3 quick details to prepare your reception walkthrough with official support.',
-          roleClub: 'Club or Studio', roleSpec: 'Specialist or Clinic', lblCity: 'City & zone *', lblCap: 'Weekly spots *', lblVenue: 'Venue name (optional)',
-          phCity: 'e.g. San Jose del Cabo / Polanco', phVenue: 'e.g. Studio North / PhysioLab',
-          btnTriage: 'Generate summary & book demo ›', btnCopy: 'Copy summary', copied: 'Summary copied!', btnMailto: 'Email support for demo ›',
-          errCity: 'Please enter your city or zone (at least 2 characters).', errCap: 'Please enter valid weekly spots (at least 1).',
+          lblTariff: 'Average session rate (MXN)', lblEmpty: 'Off-peak spots / week', lblNoShow: 'No-shows <4h / week (72h–4h: VIP Forgiveness)', kpiFixedLbl: 'Fixed fee',
+          triageTitle: 'Submit Your Venue Pre-Registration', triageSub: 'Direct submission to our partner onboarding queue for clubs, studios and specialists.',
+          roleClub: 'Club or Studio', roleSpec: 'Specialist or Clinic', lblName: 'Full name *', lblVenue: 'Club or clinic *', lblCity: 'City & area *', lblEmail: 'Email address *', lblWa: 'WhatsApp (10 digits) *', lblCap: 'Weekly spots (optional)',
+          phName: 'e.g. Full name', phVenue: 'e.g. Studio North / PhysioLab', phCity: 'e.g. Your city and neighborhood', phEmail: 'hello@yourvenue.com', phWa: '10 digits',
+          consentHtml: 'I accept the <a href="/privacidad/" style="color:var(--cyan);text-decoration:underline;font-weight:700;">Privacy Notice</a> under LFPDPPP 2025 / SABG and authorize partner onboarding contact.',
+          btnTriage: 'Submit B2B Pre-Registration ›', btnCopy: 'Copy folio', copied: 'Folio copied!', btnMailto: 'Email soporte@kineticapp.com.mx ›',
+          errName: 'Enter your full name (at least 2 characters).', errVenue: 'Enter your club or clinic name.', errCity: 'Enter your city and area.', errEmail: 'Enter a valid email address.', errWa: 'Enter a valid 10-digit WhatsApp number.', errConsent: 'Accept the LFPDPPP 2025 / SABG Privacy Notice to continue.', errNet: 'Could not save right now. Try again or email soporte@kineticapp.com.mx.',
           fAth: 'Athletes', fCorp: 'Corporate', fPriv: 'Privacy', fTerms: 'Terms',
-          footOrg: 'Operated by Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • Active RFC PM) • Mexico • 12 Founding 80/20 & 75% Partner List subject to T&C (Art. 32 LFPC).'
+          footOrg: '© 2026 Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • Active RFC PM — RESICO PM) • Los Cabos, B.C.S., Mexico • LFPDPPP 2025 / SABG.'
         }
       };
-      function fmtMxn(v) { return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' MXN'; }
+      function byId(id) { return document.getElementById(id); }
+      function fmtMxn(v) { return '$' + Math.round(Number(v || 0)).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' MXN'; }
       function cleanScalar(raw, max) { return String(raw || '').replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, ' ').replace(/<[^>]*>/g, '').replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
-      function readWhole(id, min, max) { var n = Number(document.getElementById(id).value); return !Number.isFinite(n) || n <= 0 ? min : Math.min(max, Math.max(min, Math.floor(n))); }
+      function readWhole(id, min, max) { var n = Number(byId(id).value); return !Number.isFinite(n) || n <= 0 ? min : Math.min(max, Math.max(min, Math.floor(n))); }
       function recalc() {
-        var rawT = Number(document.getElementById('inpTariff').value);
-        var tariff = Math.min(50000, Math.round((Number.isFinite(rawT) && rawT > 0 ? Math.min(50000, rawT) : 0) / 10) * 10);
+        var rawT = Number(byId('inpTariff').value), tariff = Math.min(50000, Math.round((Number.isFinite(rawT) && rawT > 0 ? Math.min(50000, rawT) : 0) / 10) * 10);
         var empty = readWhole('inpEmpty', 0, 5000), noShows = readWhole('inpNoShow', 0, 5000);
-        var nsWeek = noShows * ((tariff * 4) / 10), grossWeek = empty * tariff + nsWeek;
+        var nsWeek = Math.round(noShows * ((tariff * 4) / 10)), grossWeek = empty * tariff + nsWeek;
         var pct = Number(window.__kineticSociosSchemePct) === 75 ? 75 : 80;
         st.schemePct = pct;
-        var netWeek = (grossWeek * pct) / 100, netMonth = (grossWeek * pct * 4) / 100;
+        var netWeek = Math.round((grossWeek * pct) / 100), netMonth = Math.round((grossWeek * pct * 4) / 100), en = st.lang === 'en';
         st.netMonth = netMonth;
-        document.getElementById('outNetMonth').textContent = fmtMxn(netMonth);
-        document.getElementById('outNetWeek').textContent = fmtMxn(netWeek);
-        document.getElementById('outNoShow').textContent = fmtMxn(nsWeek);
-        document.getElementById('outFixed').textContent = '$0/' + (st.lang === 'en' ? 'mo' : 'mes');
-        window.dispatchEvent(new CustomEvent('kinetic:socios:recalc', { detail: { tariff: tariff, empty: empty, noShows: noShows, netMonth: netMonth, nsMonth: nsWeek * 4, lang: st.lang } }));
+        byId('kpiMonthLbl').textContent = en ? ('Monthly Net SPEI (' + pct + '%)') : ('Neto Mensual SPEI (' + pct + '% ' + (pct === 80 ? 'Fundadora' : 'Lista') + ')');
+        byId('kpiWeekLbl').textContent = en ? ('Weekly Net SPEI (' + pct + '%)') : ('Neto Semanal SPEI (' + pct + '%)');
+        byId('kpiNoShowLbl').textContent = en ? '40% Shield / wk (Gross)' : 'Garantía 40% / sem (Bruto)';
+        byId('outGrossNote').textContent = en ? ('Weekly gross: ' + fmtMxn(grossWeek) + ' · Partner share: ' + pct + '%') : ('Bruto semanal: ' + fmtMxn(grossWeek) + ' · Neto sede: ' + pct + '%');
+        byId('outNetMonth').textContent = fmtMxn(netMonth); byId('outNetWeek').textContent = fmtMxn(netWeek); byId('outNoShow').textContent = fmtMxn(nsWeek);
+        byId('outFixed').textContent = '$0/' + (en ? 'mo' : 'mes');
+        var hvT = byId('heroVizTitle'), hvC = byId('hvBarClub'), hvF = byId('hvBarFee');
+        if (hvT) hvT.textContent = pct === 80 ? (en ? '12×12 Founding Program (80/20)' : 'Programa 12×12 Fundadoras (80/20)') : (en ? 'Official List Rate (75/25)' : 'Tarifa Oficial de Lista (75/25)');
+        if (hvC && hvF) { hvC.style.width = pct + '%'; hvF.style.width = (100 - pct) + '%'; hvC.textContent = pct + '% ' + (en ? 'Partner' : 'Sede SPEI'); hvF.textContent = (100 - pct) + '%'; }
+        window.dispatchEvent(new CustomEvent('kinetic:socios:recalc', { detail: { tariff: tariff, empty: empty, noShows: noShows, netMonth: netMonth, nsMonth: nsWeek * 4, schemePct: pct, lang: st.lang } }));
       }
       function renderAck() {
         if (!st.ackData) return;
         var a = st.ackData, en = st.lang === 'en';
-        var summary = 'Kinetic B2B [' + a.refId + '] | ' + (a.venue || (en ? (a.role === 'especialista' ? 'Specialist' : 'Club') : (a.role === 'especialista' ? 'Especialista' : 'Club'))) + ' | ' + a.city + ' | ' + a.cap + (en ? '/wk | Est. Net: ' : '/sem | Neto est.: ') + fmtMxn(st.netMonth);
-        document.getElementById('ackHeading').textContent = (en ? 'Ready • ' : 'Acuse listo • ') + a.refId;
-        document.getElementById('ackSummary').textContent = summary;
-        document.getElementById('mailtoDemoLink').href = 'mailto:soporte@kineticapp.com.mx?subject=' + encodeURIComponent((en ? 'Kinetic 10-min Demo (' : 'Demo 10 min Kinetic (') + a.refId + ')') + '&body=' + encodeURIComponent(summary);
+        byId('ackHeading').textContent = (en ? 'Pre-registration saved • ' : 'Pre-Registro guardado • ') + a.refId;
+        byId('ackSummary').textContent = 'Kinetic B2B [' + a.refId + '] | ' + a.venue + ' (' + a.name + ') | ' + a.city + ' | ' + a.email + ' | ' + (en ? 'Est. Net SPEI: ' : 'Neto SPEI est.: ') + fmtMxn(st.netMonth);
+        byId('mailtoFallbackLink').href = 'mailto:soporte@kineticapp.com.mx?subject=' + encodeURIComponent('Kinetic B2B ' + a.refId);
       }
       function applyLang(lang) {
         st.lang = lang === 'en' ? 'en' : 'es';
         try { window.localStorage.setItem('@kinetic_language_v25', st.lang); } catch (e) { void e; }
         var d = I18N[st.lang];
         document.documentElement.lang = st.lang;
-        document.getElementById('skipLink').textContent = d.skip;
-        document.getElementById('langBtn').setAttribute('aria-label', st.lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés');
-        document.getElementById('heroTitle').innerHTML = d.heroHtml;
-        document.getElementById('inpCity').placeholder = d.phCity;
-        document.getElementById('inpVenue').placeholder = d.phVenue;
+        byId('skipLink').textContent = d.skip;
+        byId('langBtn').textContent = st.lang === 'en' ? 'ES | [EN]' : '[ES] | EN';
+        byId('langBtn').setAttribute('aria-label', st.lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés');
+        byId('heroTitle').innerHTML = d.heroHtml;
+        byId('inpName').placeholder = d.phName; byId('inpVenue').placeholder = d.phVenue; byId('inpCity').placeholder = d.phCity; byId('inpEmail').placeholder = d.phEmail; byId('inpWa').placeholder = d.phWa;
+        byId('consentTxt').innerHTML = d.consentHtml;
         document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (d[k]) el.textContent = d[k]; });
-        recalc();
-        renderAck();
+        recalc(); renderAck();
         try { window.dispatchEvent(new CustomEvent('kinetic:lang-changed', { detail: { lang: st.lang } })); } catch (e) { void e; }
       }
-      ['inpTariff', 'inpEmpty', 'inpNoShow'].forEach(function (id) { document.getElementById(id).addEventListener('input', recalc); });
+      ['inpTariff', 'inpEmpty', 'inpNoShow'].forEach(function (id) { byId(id).addEventListener('input', recalc); });
       window.addEventListener('kinetic:socios:scheme', recalc);
-      document.getElementById('langBtn').addEventListener('click', function () { applyLang(st.lang === 'es' ? 'en' : 'es'); });
+      byId('langBtn').addEventListener('click', function () { applyLang(st.lang === 'es' ? 'en' : 'es'); });
       var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
-      function selectSeg(b) { st.role = b.getAttribute('data-role') === 'especialista' ? 'especialista' : 'club'; segBtns.forEach(function (x) { var act = x === b; x.classList.toggle('active', act); x.setAttribute('aria-selected', act ? 'true' : 'false'); }); }
-      segBtns.forEach(function (b) { b.addEventListener('click', function () { selectSeg(b); }); });
-      document.getElementById('triageForm').addEventListener('submit', function (ev) {
-        ev.preventDefault(); recalc();
-        var d = I18N[st.lang], err = document.getElementById('triageErr'), city = cleanScalar(document.getElementById('inpCity').value, 70);
-        var rawCap = Number(document.getElementById('inpCap').value);
-        if (city.length < 2) { err.textContent = d.errCity; err.style.display = 'block'; document.getElementById('inpCity').focus(); return; }
-        if (!Number.isFinite(rawCap) || rawCap < 1) { err.textContent = d.errCap; err.style.display = 'block'; document.getElementById('inpCap').focus(); return; }
-        err.style.display = 'none';
-        var venue = cleanScalar(document.getElementById('inpVenue').value, 70), cap = readWhole('inpCap', 1, 50000);
-        var seed = st.role + '|' + venue + '|' + city + '|' + cap, h = 0x811c9dc5;
+      segBtns.forEach(function (b) { b.addEventListener('click', function () { st.role = b.getAttribute('data-role') === 'especialista' ? 'especialista' : 'club'; segBtns.forEach(function (x) { var act = x === b; x.classList.toggle('active', act); x.setAttribute('aria-selected', act ? 'true' : 'false'); }); }); });
+      ['inpName', 'inpVenue', 'inpCity', 'inpEmail', 'inpWa', 'inpCap', 'inpConsent'].forEach(function (id) {
+        var el = byId(id);
+        if (el) el.addEventListener(id === 'inpConsent' ? 'change' : 'input', function () { var err = byId('triageErr'); err.style.display = 'none'; err.textContent = ''; });
+      });
+      byId('triageForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault(); if (st.busy) return; recalc();
+        var d = I18N[st.lang], err = byId('triageErr'), subBtn = byId('triageSubmitBtn');
+        var name = cleanScalar(byId('inpName').value, 100), venue = cleanScalar(byId('inpVenue').value, 100), city = cleanScalar(byId('inpCity').value, 80);
+        var email = cleanScalar(byId('inpEmail').value, 120).toLowerCase(), waDigits = String(byId('inpWa').value || '').replace(/\D/g, ''), cap = readWhole('inpCap', 1, 50000);
+        if (name.length < 2) { err.textContent = d.errName; err.style.display = 'block'; byId('inpName').focus(); return; }
+        if (venue.length < 2) { err.textContent = d.errVenue; err.style.display = 'block'; byId('inpVenue').focus(); return; }
+        if (city.length < 2) { err.textContent = d.errCity; err.style.display = 'block'; byId('inpCity').focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = d.errEmail; err.style.display = 'block'; byId('inpEmail').focus(); return; }
+        if (waDigits.length < 10 || waDigits.length > 15) { err.textContent = d.errWa; err.style.display = 'block'; byId('inpWa').focus(); return; }
+        if (!byId('inpConsent').checked) { err.textContent = d.errConsent; err.style.display = 'block'; byId('inpConsent').focus(); return; }
+        err.style.display = 'none'; st.busy = true; subBtn.disabled = true; subBtn.textContent = '...';
+        var seed = st.role + '|' + venue + '|' + city + '|' + email, h = 0x811c9dc5;
         for (var i = 0; i < seed.length; i += 1) h = Math.imul(h ^ seed.charCodeAt(i), 0x01000193) >>> 0;
         var refId = 'KNT-B2B-' + h.toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
-        st.ackData = { refId: refId, role: st.role, venue: venue, city: city, cap: cap };
-        renderAck();
-        document.getElementById('triageAck').style.display = 'block';
+        var okCloud = typeof window.__kineticSubmitWaitlistPreRegistro === 'function' ? await window.__kineticSubmitWaitlistPreRegistro({
+          nombre: name, email: email, whatsapp: waDigits,
+          perfil_interes: st.role === 'especialista' ? 'Especialista / Consultorio B2B' : 'Club / Estudio B2B',
+          zona: city, disciplina_favorita: ('[B2B_SOCIOS] ' + venue + ' | ' + cap + '/sem | ' + refId).slice(0, 200),
+          origen: 'kineticapp.com.mx/socios', consent_privacy_version: 'v2.9.4-2026-12'
+        }) : { ok: false };
+        st.busy = false; subBtn.disabled = false; subBtn.textContent = d.btnTriage;
+        if (!okCloud.ok) { err.textContent = d.errNet; err.style.display = 'block'; byId('mailtoFallbackLink').style.display = 'inline-flex'; return; }
+        byId('mailtoFallbackLink').style.display = 'none';
+        st.ackData = { refId: refId, role: st.role, name: name, venue: venue, city: city, email: email, cap: cap };
+        renderAck(); byId('triageAck').style.display = 'block';
       });
-      document.getElementById('copySummaryBtn').addEventListener('click', function () {
-        var txt = document.getElementById('ackSummary').textContent || '';
-        if (!txt) return;
-        var done = function () { var b = document.getElementById('copySummaryBtn'); b.textContent = I18N[st.lang].copied; setTimeout(function () { b.textContent = I18N[st.lang].btnCopy; }, 1600); };
-        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(function (e) { void e; }); }
+      byId('copySummaryBtn').addEventListener('click', function () {
+        var txt = byId('ackSummary').textContent || ''; if (!txt) return;
+        var done = function () { var b = byId('copySummaryBtn'); b.textContent = I18N[st.lang].copied; setTimeout(function () { b.textContent = I18N[st.lang].btnCopy; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function (e) { void e; });
       });
       function initSpotlight() {
-        var spot = document.getElementById('spotlight'), reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var spot = byId('spotlight'), reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!spot || reduced) return;
         var raf = 0, lx = 50, ly = 18;
-        window.addEventListener('pointermove', function (e) {
-          lx = Math.round((e.clientX / Math.max(1, window.innerWidth)) * 100); ly = Math.round((e.clientY / Math.max(1, window.innerHeight)) * 100);
-          if (!raf) raf = requestAnimationFrame(function () { spot.style.setProperty('--mx', lx + '%'); spot.style.setProperty('--my', ly + '%'); raf = 0; });
-        }, { passive: true });
+        window.addEventListener('pointermove', function (e) { lx = Math.round((e.clientX / Math.max(1, window.innerWidth)) * 100); ly = Math.round((e.clientY / Math.max(1, window.innerHeight)) * 100); if (!raf) raf = requestAnimationFrame(function () { spot.style.setProperty('--mx', lx + '%'); spot.style.setProperty('--my', ly + '%'); raf = 0; }); }, { passive: true });
       }
       var savedLang = 'es';
       try { if (window.localStorage.getItem('@kinetic_language_v25') === 'en') savedLang = 'en'; } catch (e) { void e; }
@@ -384,6 +423,7 @@
       onIdle(function () { initSpotlight(); recalc(); }, { timeout: 600 });
     })();
   </script>
+  <script defer src="/kinetic-concierge-web.js"></script>
   <script defer src="/socios-flagship-ui.js"></script>
   <script defer src="/socios-flourish-viz.js"></script>
   <script defer src="/socios-scrollytelling.js"></script>

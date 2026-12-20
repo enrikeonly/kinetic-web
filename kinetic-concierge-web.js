@@ -1,0 +1,331 @@
+// === public/kinetic-concierge-web.js — Concierge 24/7 Unificado + Supabase Waitlist === //
+(function () {
+  var SB_URL = 'https://gcppxrlzxlgkuapktxvl.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjcHB4cmx6eGxna3VhcGt0eHZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MTY3NjUsImV4cCI6MjEwMjk5Mjc2NX0.OPrZgeE3dv_2P3wMe4QFxlf2w2Rye84jF1CahAm6kkc';
+  var RIVAL_HASHES = [1507459749, 1800830082, 79832761, 2447318640, 2016519120];
+  var chatLog = [];
+  var activeSeq = 0;
+  var typingTid = null;
+
+  function ensureStyles() {
+    if (document.getElementById('kineticConciergeUnifiedCss')) return;
+    var st = document.createElement('style');
+    st.id = 'kineticConciergeUnifiedCss';
+    st.textContent =
+      '.concierge-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}' +
+      '.concierge-chip{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);color:var(--text-sec,#CBD5E1);min-height:36px}' +
+      '.concierge-chip:hover{border-color:var(--cyan,#00F0FF);color:var(--text,#FFF)}' +
+      '.concierge-stream{max-height:min(42vh,310px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 6px;margin-bottom:12px}' +
+      '.c-msg{max-width:92%;padding:12px 14px;border-radius:16px;font-size:13.5px;line-height:1.55}' +
+      '.c-msg.ai{align-self:flex-start;background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.28);color:var(--text-sec,#E2E8F0)}' +
+      '.c-msg.user{align-self:flex-end;background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.45);color:var(--text,#FFF)}' +
+      '.c-typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}' +
+      '.c-typing span{width:6px;height:6px;border-radius:50%;background:var(--cyan,#00F0FF);animation:kDotB 1s infinite ease-in-out}' +
+      '.c-typing span:nth-child(2){animation-delay:.16s}.c-typing span:nth-child(3){animation-delay:.32s}' +
+      '@keyframes kDotB{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}' +
+      '.concierge-form{display:flex;align-items:center;gap:8px}' +
+      '.concierge-input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;background:var(--surface-2,#050505);border:1px solid var(--border-hi,rgba(255,255,255,0.22));color:var(--text,#FFF);outline:none;font-size:16px!important}' +
+      '.concierge-input:focus{border-color:var(--cyan,#00F0FF)}' +
+      '.concierge-send{width:44px;height:44px;min-width:44px;border-radius:999px;background:var(--cyan,#00F0FF);color:#050505;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}' +
+      'html[data-theme="light"] .concierge-chip{background:#F1F5F9;border-color:rgba(15,23,42,0.2);color:#0F172A}' +
+      'html[data-theme="light"] .c-msg.ai{background:rgba(0,107,130,0.08);border-color:rgba(0,107,130,0.3);color:#0F172A}' +
+      'html[data-theme="light"] .c-msg.user{background:rgba(109,40,217,0.12);border-color:rgba(109,40,217,0.38);color:#0F172A}' +
+      'html[data-theme="light"] .concierge-input{background:#F8FAFC;color:#0F172A;border-color:rgba(15,23,42,0.24)}' +
+      'html[data-theme="light"] .concierge-send{background:#006B82;color:#FFFFFF}';
+    document.head.appendChild(st);
+  }
+
+  function hasRival(q) {
+    return q.split(/[^a-z0-9]+/).some(function (t) {
+      if (!t) return false;
+      var h = 2166136261 >>> 0;
+      for (var i = 0; i < t.length; i += 1) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0;
+      return RIVAL_HASHES.indexOf(h) !== -1;
+    });
+  }
+
+  function resolveReply(rawQ, lang, ctx) {
+    var q = String(rawQ || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var en = lang === 'en';
+    var isSoc = ctx === 'socios';
+    var wantsClub = /\b(club|gym|gimnasio|estudio|studio|sede|cancha|venue|partner|socio|b2b|12x12|12×12|75\/25|80\/20|spei|sat|cfdi)\b/.test(q);
+    var wantsSpec = /\b(especialista|consultorio|fisio|fisioterapia|recovery|specialist|clinic)\b/.test(q);
+    var roleHint = wantsSpec ? 'especialista' : wantsClub ? 'club' : null;
+
+    if (/\b(cancel|cancelo|cancelar|reembols|refund|devolucion|72\s*h|4\s*h|perdon|forgiv|tarde|late|no[\s-]?show|noshow)\b/.test(q)) {
+      return {
+        matched: true,
+        text: en
+          ? 'Dual-Window Rule: cancel >=72h prior or within 5 min after booking for an automatic 100% refund of your 40% Escrow. Between 72h and 4h, Silver (1/mo), Gold (2/mo) & Platinum (3/mo) Forgiveness passes refund 100%. Under 4h or No-Show, the 40% Escrow stays with the venue and the remaining 60% is never charged.'
+          : 'Regla de Doble Ventana: si cancelas con >=72h de anticipación o dentro de 5 min tras reservar recuperas el 100%. Entre 72h y 4h aplican Perdones VIP (Silver 1, Gold 2 y Platinum 3 al mes) para reembolso íntegro. Con menos de 4h o No-Show se retiene el 40% Escrow para la sede y nunca se cobra el 60%.',
+      };
+    }
+    if (/\b(3d|seleccion|selection|espacio|estacion|cama|reformer|bici|bicicleta|camilla|spot|station|bed|bike|court)\b/.test(q)) {
+      return {
+        matched: true,
+        text: en
+          ? 'With 3D Selection you open the interactive venue layout before leaving home to pick your exact Pilates bed, cycling bike, training rack, padel court, or treatment bed. Book with 40% Escrow and check in via your 60s dynamic QR pass with zero queues.'
+          : 'Con Selección 3D abres el mapa espacial de cada sede para elegir tu cama de Pilates, bicicleta, rack, cancha de pádel o camilla exacta antes de salir. Apartas con 40% Escrow y entras directo con tu llave QR de 60s sin filas ni efectivo.',
+      };
+    }
+    if (/\b(nivel|pilar|pilares|fuerza|zen|resistencia|agilidad|racha|rachas|cofre|cofres|premio|premios|trofeo|escudo|level|pillar|strength|endurance|agility|streak|shield|chest|reward|trophy)\b/.test(q)) {
+      return {
+        matched: true,
+        text: en
+          ? 'Every verified check-in powers 4 athletic pillars (Strength, Zen, Endurance, Agility) and Levels 1–99. Active streaks unlock reward chests and 3D trophies, plus 1 free 24h Streak Shield every month (extra shields 20 KC).'
+          : 'Cada check-in real impulsa 4 pilares atléticos (Fuerza, Zen, Resistencia y Agilidad) y niveles 1–99. Al sostener tu racha desbloqueas cofres con premios y trofeos, además de 1 Escudo de Racha gratis al mes (adicional 20 KC).',
+      };
+    }
+    if (wantsClub || wantsSpec || /\b(tengo|own)\b/.test(q)) {
+      return {
+        matched: true,
+        ctaRole: roleHint || 'club',
+        text: en
+          ? 'Clubs, studios & specialists join at $0/mo fixed fee and 100% published tariff: 75/25 List Rate, 12×12 Founding Program (12 spots/city at conditional lifetime 80/20 + 1 Official Month/yr) and 3-mo 80/20 launch promo. Includes 40% No-Show guarantee, 60s offline QR (24h), and Wednesday SPEI payouts.'
+          : 'Clubes, estudios y consultorios operan con $0/mes fijo y cobro íntegro sobre su tarifa: Tarifa Lista 75/25, Programa 12×12 (12 Sedes Fundadoras por ciudad con 80/20 vitalicio condicionado + 1 Mes Oficial/año) y Promo de lanzamiento 3 meses 80/20. Garantía 40% No-Show, QR 60s (24h offline) y pagos SPEI los miércoles.',
+      };
+    }
+    if (/\b(corporativo|corporate|empresa|empresas|hotel|hoteles|rh|colaboradores|copago|co-pago)\b/.test(q)) {
+      return {
+        matched: true,
+        text: en
+          ? 'Kinetic Corporate offers 3 flexible plans (100% Company, Shared Co-Pay, or Network Benefit) with volume bonus KC, unrestricted club access, and strictly aggregated LFPDPPP 2025 / SABG reporting.'
+          : 'Kinetic Corporativo ofrece 3 modalidades (100% Empresa, Co-Pago Compartido o Beneficio Red) con bono por volumen en KC, acceso sin restricciones a clubes y especialistas, y reportes agregados bajo LFPDPPP 2025 / SABG.',
+      };
+    }
+    if (hasRival(q) || /\b(precio|precios|costo|membresia|membresias|plan|planes|bronze|bronce|silver|plata|gold|oro|platinum|platino|topup|recarga|kc|kineticoin|pricing|membership)\b/.test(q)) {
+      return {
+        matched: true,
+        ctaRole: 'atleta',
+        text: en
+          ? 'Official plans (1 KC = $1 MXN): Bronze $699 (600 KC), Silver $1,549 (1,500 KC · 1 Forgiveness), Gold $2,529 (2,500 KC · 2 Forgiveness), Platinum $3,600 (3,600 KC · 3 Forgiveness) and Base Access $0. Try without lock-ins and cancel anytime; 0% Top-Up fee on active plans.'
+          : 'Planes oficiales (1 KC = $1 MXN): Bronze $699 (600 KC), Silver $1,549 (1,500 KC · 1 Perdón), Gold $2,529 (2,500 KC · 2 Perdones), Platinum $3,600 (3,600 KC · 3 Perdones) y Acceso Base $0. Pruébalo sin ataduras y cancela cuando quieras; Top-Up 1:1 con 0% comisión.',
+      };
+    }
+    if (/\b(que es|what is|como funciona|how does|kinetic)\b/.test(q)) {
+      return {
+        matched: true,
+        ctaRole: isSoc ? 'club' : 'atleta',
+        text: isSoc
+          ? (en
+              ? 'Kinetic connects athletes with your club or clinic at $0/mo fixed fee: 40% Escrow No-Show protection, 60s dynamic QR check-in (24h offline), and Wednesday SPEI settlements.'
+              : 'Kinetic conecta atletas activos con tu club o consultorio a $0/mes fijo: Garantía 40% Escrow anti-inasistencias, check-in QR 60s (24h offline) y pagos SPEI cada miércoles.')
+          : (en
+              ? 'Kinetic is the all-in-one fitness, sports & wellness pass: choose your exact 3D spot before leaving home, book with 40/60 Escrow (1 KC = $1 MXN), enter via 60s QR, and level up across 4 athletic pillars.'
+              : 'Kinetic es el pase digital que conecta más de 230 disciplinas de fitness, deporte y recuperación: eliges tu lugar exacto en 3D antes de salir, apartas con 40% Escrow (1 KC = $1 MXN) y entrenas sin filas con QR de 60s.'),
+      };
+    }
+    return {
+      matched: false,
+      ctaRole: isSoc ? 'club' : 'atleta',
+      text: en
+        ? 'I can help with 3D spot selection, cancellation windows, memberships, corporate programs, or club & specialist onboarding. Support: soporte@kineticapp.com.mx.'
+        : 'Puedo ayudarte con Selección 3D, reglas de cancelación, planes, programas corporativos o afiliación de clubes y especialistas. Soporte: soporte@kineticapp.com.mx.',
+    };
+  }
+
+  async function askUnified(rawQ, lang, ctx) {
+    var local = resolveReply(rawQ, lang, ctx);
+    if (local.matched || !navigator.onLine) return local;
+    var ctrl = new AbortController();
+    var tid = setTimeout(function () { ctrl.abort(); }, 6000);
+    try {
+      var res = await fetch(SB_URL + '/functions/v1/kinetic-concierge-ai', {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+        body: JSON.stringify({ message: String(rawQ || '').slice(0, 600), lang: lang === 'en' ? 'en' : 'es', isLanding: true })
+      });
+      if (!res.ok) return local;
+      var data = await res.json();
+      var txt = data && data.ok === true && typeof data.reply === 'string' ? data.reply.trim() : '';
+      var redactGuard = new RegExp('\\[REDACTED_' + 'PHONE\\]|no tengo ese dato|no cuento con ese dato|i do not have that exact confirmed', 'i');
+      if (!txt || redactGuard.test(txt)) {
+        return local;
+      }
+      return { matched: true, text: txt, ctaRole: local.ctaRole };
+    } catch (_) {
+      return local;
+    } finally {
+      clearTimeout(tid);
+    }
+  }
+
+  function renderStream(streamEl, isTyping, lang, opts) {
+    streamEl.textContent = '';
+    chatLog.forEach(function (msg) {
+      var b = document.createElement('div');
+      b.className = 'c-msg ' + (msg.from === 'user' ? 'user' : 'ai');
+      var p = document.createElement('div');
+      p.textContent = msg.text;
+      b.appendChild(p);
+      if (msg.ctaRole && opts.onCta) {
+        var cta = document.createElement('button');
+        cta.type = 'button';
+        cta.className = opts.ctaClass || 'btn-pill btn-cyan';
+        cta.style.cssText = 'margin-top:10px;padding:9px 16px;font-size:12px;';
+        cta.textContent = lang === 'en' ? (opts.ctx === 'socios' ? 'Request Demo ›' : 'Request Invitation') : (opts.ctx === 'socios' ? 'Solicitar Demo ›' : 'Solicitar Invitación');
+        cta.addEventListener('click', function () { opts.onCta(msg.ctaRole); });
+        b.appendChild(cta);
+      }
+      streamEl.appendChild(b);
+    });
+    if (isTyping) {
+      var tw = document.createElement('div');
+      tw.className = 'c-msg ai';
+      var dots = document.createElement('div');
+      dots.className = 'c-typing';
+      dots.appendChild(document.createElement('span'));
+      dots.appendChild(document.createElement('span'));
+      dots.appendChild(document.createElement('span'));
+      tw.appendChild(dots);
+      streamEl.appendChild(tw);
+    }
+    streamEl.scrollTop = streamEl.scrollHeight;
+  }
+
+  window.__kineticResolveConciergeWebReply = resolveReply;
+  window.__kineticAskConciergeUnified = askUnified;
+  window.__kineticResetConciergeWebLog = function () { chatLog = []; };
+
+  window.__kineticOpenUnifiedConcierge = function (opts) {
+    ensureStyles();
+    var ov = document.getElementById(opts.overlayId);
+    var tag = document.getElementById(opts.tagId);
+    var title = document.getElementById(opts.titleId);
+    var body = document.getElementById(opts.bodyId);
+    if (!ov || !tag || !title || !body) return;
+    var isEn = opts.lang === 'en';
+    var isSoc = opts.ctx === 'socios';
+    if (typingTid) { clearTimeout(typingTid); typingTid = null; }
+    activeSeq += 1;
+
+    tag.textContent = isEn ? 'SMART CONCIERGE 24/7' : 'CONCIERGE INTELIGENTE 24/7';
+    title.textContent = '';
+    var sp1 = document.createElement('span'); sp1.className = 'tone-bright'; sp1.textContent = isEn ? 'Ask ' : 'Pregunta a ';
+    var sp2 = document.createElement('span'); sp2.className = isSoc ? 'tone-cyan' : 'tone-titanium'; sp2.textContent = 'Kinetic.';
+    title.appendChild(sp1); title.appendChild(sp2);
+
+    if (chatLog.length === 0 || chatLog[0].ctx !== opts.ctx || chatLog[0].lang !== opts.lang) {
+      chatLog = [{
+        ctx: opts.ctx,
+        lang: opts.lang,
+        from: 'ai',
+        text: isSoc
+          ? (isEn
+              ? 'Welcome to Kinetic Concierge 24/7 for Clubs & Specialists. Ask about $0/mo fixed fee, the 12×12 program, 40% No-Show protection, or Wednesday SPEI payouts.'
+              : '¡Hola! Soy tu Concierge 24/7 de Kinetic para Clubes y Especialistas. Pregúntame sobre $0/mes fijo, el programa 12×12, Garantía 40% No-Show o pagos SPEI.')
+          : (isEn
+              ? 'Welcome to Kinetic Concierge 24/7. Ask about 3D spot selection, class cancellations, flexible plans, or training across verified clubs and studios.'
+              : '¡Hola! Soy tu Concierge 24/7 de Kinetic. Pregúntame sobre la selección 3D, cómo cancelar una clase, planes flexibles o cómo sumar tu club o consultorio.'),
+      }];
+    }
+
+    var chips = isSoc
+      ? (isEn
+          ? [['12×12 & 75/25', 'How do 12x12 Founding and 75/25 List work?'], ['40% Shield & 60s QR', 'How does 40% no-show escrow work?'], ['Cancel Class Rule', 'How do I cancel a class?'], ['3D Selection', 'How does 3D spot selection work?']]
+          : [['Programa 12×12 y 75/25', '¿Cómo funciona 12×12 y 75/25?'], ['Garantía 40% y QR 60s', '¿Cómo funciona la garantía 40% no-show y QR?'], ['¿Cómo cancelo una clase?', '¿Cómo cancelo una clase?'], ['Selección 3D', '¿Cómo funciona la selección 3D?']])
+      : (isEn
+          ? [['What is Kinetic?', 'What is Kinetic?'], ['3D Selection', 'How does 3D spot selection work?'], ['Cancel a Class', 'How do I cancel a class?'], ['I Own a Club or Clinic', 'I own a club or clinic']]
+          : [['¿Qué es Kinetic?', '¿Qué es Kinetic?'], ['Selección 3D', '¿Cómo funciona la selección 3D?'], ['¿Cómo cancelo una clase?', '¿Cómo cancelo una clase?'], ['Tengo un Club o Consultorio', 'Tengo un club o consultorio']]);
+
+    body.textContent = '';
+    var chipsRow = document.createElement('div');
+    chipsRow.className = 'concierge-chips';
+    var streamEl = document.createElement('div');
+    streamEl.className = 'concierge-stream';
+    var formEl = document.createElement('form');
+    formEl.className = 'concierge-form';
+    var inputEl = document.createElement('input');
+    inputEl.type = 'text';
+    inputEl.className = 'concierge-input';
+    inputEl.placeholder = isEn ? 'Ask anything...' : 'Escribe tu pregunta...';
+    inputEl.setAttribute('aria-label', inputEl.placeholder);
+    var sendBtn = document.createElement('button');
+    sendBtn.type = 'submit';
+    sendBtn.className = 'concierge-send';
+    sendBtn.setAttribute('aria-label', isEn ? 'Send' : 'Enviar');
+    sendBtn.textContent = '↑';
+    formEl.appendChild(inputEl);
+    formEl.appendChild(sendBtn);
+
+    function sendQuery(rawTxt) {
+      var q = String(rawTxt || '').trim();
+      if (!q || typingTid) return;
+      var mySeq = ++activeSeq;
+      chatLog.push({ from: 'user', text: q, ctx: opts.ctx, lang: opts.lang });
+      inputEl.value = '';
+      renderStream(streamEl, true, opts.lang, opts);
+      typingTid = setTimeout(function () {}, 6200);
+      askUnified(q, opts.lang, opts.ctx).then(function (out) {
+        if (typingTid) { clearTimeout(typingTid); typingTid = null; }
+        if (mySeq !== activeSeq) return;
+        chatLog.push({ from: 'ai', text: out.text, ctaRole: out.ctaRole, ctx: opts.ctx, lang: opts.lang });
+        renderStream(streamEl, false, opts.lang, opts);
+      });
+    }
+
+    chips.forEach(function (c) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'concierge-chip';
+      btn.textContent = c[0];
+      btn.addEventListener('click', function () { sendQuery(c[1]); });
+      chipsRow.appendChild(btn);
+    });
+    formEl.addEventListener('submit', function (ev) { ev.preventDefault(); sendQuery(inputEl.value); });
+
+    body.appendChild(chipsRow);
+    body.appendChild(streamEl);
+    body.appendChild(formEl);
+    renderStream(streamEl, false, opts.lang, opts);
+    if (opts.onOpen) opts.onOpen(opts.focusOrigin || document.activeElement);
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { inputEl.focus(); });
+  };
+
+  window.__kineticSubmitWaitlistPreRegistro = async function (payload) {
+    var headers = { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Prefer: 'return=minimal' };
+    var ctrl = new AbortController();
+    var tid = setTimeout(function () { ctrl.abort(); }, 10000);
+    var digits = String(payload.whatsapp || '').replace(/\D/g, '');
+    try {
+      var resp = null;
+      if (digits.length >= 10 && digits.length <= 15) {
+        resp = await fetch(SB_URL + '/rest/v1/rpc/registrar_waitlist_con_consentimiento_v286', {
+          method: 'POST', headers: headers, signal: ctrl.signal,
+          body: JSON.stringify({
+            p_nombre: payload.nombre, p_email: payload.email, p_whatsapp: digits,
+            p_perfil_interes: payload.perfil_interes, p_zona: payload.zona, p_disciplina_favorita: payload.disciplina_favorita,
+            p_origen: payload.origen, p_consent_accepted: true, p_privacy_version: payload.consent_privacy_version || 'v2.9.4-2026-12'
+          })
+        });
+      }
+      if (!resp || resp.status === 404 || resp.status === 400) {
+        resp = await fetch(SB_URL + '/rest/v1/fundadores_waitlist', {
+          method: 'POST', headers: headers, signal: ctrl.signal,
+          body: JSON.stringify({
+            nombre: payload.nombre, email: payload.email, whatsapp: digits,
+            perfil_interes: payload.perfil_interes, zona: payload.zona, disciplina_favorita: payload.disciplina_favorita,
+            origen: payload.origen, consent_accepted: true, consent_privacy_version: payload.consent_privacy_version || 'v2.9.4-2026-12'
+          })
+        });
+      }
+      if (resp.ok || resp.status === 201 || resp.status === 204 || resp.status === 409) {
+        fetch(SB_URL + '/functions/v1/kinetic-push-dispatcher', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+          body: JSON.stringify({ action: 'notify_waitlist_admin', email: payload.email })
+        }).catch(function (err) { void err; });
+        return { ok: true, status: resp.status };
+      }
+      return { ok: false, status: resp.status };
+    } catch (err) {
+      void err;
+      return { ok: false, status: 0 };
+    } finally {
+      clearTimeout(tid);
+    }
+  };
+})();

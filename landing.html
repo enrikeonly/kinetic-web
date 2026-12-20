@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-f1Znu2WePy729lADIRrHm7OyB8S0uCayq6hi7xsGLuE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://kineticapp.com.mx; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-PRpR/8ZAQDXKYcY1UVqg114ITLvHXOPr5VWR/IA+iR8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://kineticapp.com.mx; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="google" content="notranslate" />
   <meta name="google" content="nopagereadaloud" />
@@ -137,9 +137,10 @@
     }
     .hero-bg-layer {
       position: absolute; inset: 0; z-index: 0;
-      background-size: cover; background-position: center; opacity: 0.24;
-      transition: opacity 0.7s ease, background-image 0.7s ease;
+      background-size: cover; background-position: center; opacity: 0;
+      transition: opacity 0.65s ease, background-image 0.7s ease;
     }
+    .hero-bg-layer.is-loaded { opacity: 0.24; }
     .hero-vignette {
       position: absolute; inset: 0; z-index: 1;
       background: radial-gradient(circle at 72% 24%, rgba(0, 240, 255, 0.16), transparent 46%),
@@ -339,11 +340,13 @@
     }
     .snap-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.26); }
     .snap-media {
-      height: 220px; position: relative; background-color: #090C12; overflow: hidden;
+      height: 220px; position: relative; background: linear-gradient(135deg, #090C12 0%, #141B2D 100%); overflow: hidden;
     }
     .snap-img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+      opacity: 0; transition: opacity 0.35s ease;
     }
+    .snap-img.is-loaded { opacity: 1; }
     .snap-media::after {
       content: ''; position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(180deg, rgba(5, 5, 5, 0.1) 0%, rgba(9, 12, 18, 0.92) 100%);
@@ -416,7 +419,7 @@
     .acc-body { padding: 0 0 18px; font-size: 13.5px; color: var(--titanium); line-height: 1.65; }
     .footer-base {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      margin-top: 26px; font-size: 12px; color: #64748B;
+      margin-top: 26px; font-size: 12px; color: var(--titanium);
     }
 
     /* Hoja de Detalle Glass (Modal / Bottom Sheet) & Concierge */
@@ -505,7 +508,20 @@
     html[data-theme="light"] .drawer,
     html[data-theme="light"] .sheet-box,
     html[data-theme="light"] .waitlist-card,
-    html[data-theme="light"] .concierge-fab { background: #FFFFFF; color: #0F172A; border-color: rgba(15, 23, 42, 0.16); }
+    html[data-theme="light"] .concierge-fab { background: #FFFFFF; color: #0F172A; border-color: rgba(15, 23, 42, 0.16); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }
+    html[data-theme="light"] .hero-founding-pill { background: rgba(0, 107, 130, 0.1); border-color: rgba(0, 107, 130, 0.38); color: #006B82; }
+    html[data-theme="light"] .concierge-send { background: #006B82; color: #FFFFFF; }
+    html[data-theme="light"] .concierge-chip { background: #F1F5F9; border-color: rgba(15, 23, 42, 0.22); color: #0F172A; }
+    html[data-theme="light"] .c-msg.ai { background: rgba(0, 107, 130, 0.08); border-color: rgba(0, 107, 130, 0.28); color: #0F172A; }
+    html[data-theme="light"] .c-msg.user { background: rgba(109, 40, 217, 0.12); border-color: rgba(109, 40, 217, 0.38); color: #0F172A; }
+    html[data-theme="light"] .media-toggle { background: rgba(255, 255, 255, 0.9); border-color: rgba(15, 23, 42, 0.22); color: #0F172A; }
+    html[data-theme="light"] .scene-dot { background: rgba(15, 23, 42, 0.28); }
+    html[data-theme="light"] .comm-node { background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); }
+    html[data-theme="light"] .comm-core { background: rgba(4, 120, 87, 0.12); border-color: rgba(4, 120, 87, 0.48); color: #064E3B; }
+    html[data-theme="light"] .venue-pill { background: #FFFFFF; border-color: rgba(109, 40, 217, 0.35); color: #0F172A; }
+    html[data-theme="light"] .m-cell { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.2); }
+    html[data-theme="light"] .acc-item, html[data-theme="light"] .quick-item, html[data-theme="light"] .seg-btn, html[data-theme="light"] .sculpture-footer { border-color: rgba(15, 23, 42, 0.14); }
+    html[data-theme="light"] .snap-media { background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%); }
     html[data-theme="light"] .hero-vignette {
       background: radial-gradient(circle at 72% 24%, rgba(0, 107, 130, 0.14), transparent 46%),
                   linear-gradient(180deg, rgba(244, 247, 251, 0.4) 0%, rgba(244, 247, 251, 0.85) 65%, #F4F7FB 100%);
@@ -632,8 +648,8 @@
     }
     @media (max-width: 767px) {
       .waitlist-section { padding: 36px 0 84px; }
-      .concierge-fab { height: 34px; padding: 0 11px; font-size: 11px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-      .concierge-fab .fab-ext { display: none; }
+      .concierge-fab { display: none !important; }
+      .hc-lbl { display: none; }
     }
     @media (max-width: 520px) {
       .showcase-card { padding: 18px 16px; }
@@ -695,7 +711,8 @@
         </nav>
       </div>
       <div class="topbar-right">
-        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false">☀️</button>
+        <button type="button" id="headerConciergeBtn" class="lang-pill" aria-label="Abrir asistente Concierge 24/7">✦ <span class="hc-lbl" data-i18n="conciergeBtn">Concierge</span></button>
+        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
         <button type="button" id="langBtn" class="lang-pill" aria-label="Cambiar idioma a inglés">ES | EN</button>
         <a href="#waitlist" id="navCtaBtn" class="cta-mag" style="white-space:nowrap;" data-i18n="navCta">Acceso Anticipado</a>
       </div>
@@ -723,7 +740,7 @@
         <a href="#disciplines" class="drawer-link" data-close-drawer><span data-i18n="dDisc">Disciplinas</span><span aria-hidden="true">›</span></a>
         <a href="#waitlist" class="drawer-link" data-close-drawer><span data-i18n="dInvite">Acceso Anticipado</span><span aria-hidden="true">›</span></a>
         <a href="/socios" target="_top" class="drawer-link"><span data-i18n="navSoc">Clubes y Especialistas</span><span aria-hidden="true">↗</span></a>
-        <a href="/corporativo" target="_top" class="drawer-link"><span data-i18n="navCorpLink">Empresas y Hoteles</span><span aria-hidden="true">↗</span></a>
+        <a href="/corporativo" target="_top" class="drawer-link"><span data-i18n="navCorp">Corporativo</span><span aria-hidden="true">↗</span></a>
         <button type="button" id="drawerConciergeBtn" class="drawer-link"><span data-i18n="dConcierge">Concierge 24/7</span><span aria-hidden="true">✦</span></button>
       </nav>
     </div>
@@ -737,7 +754,7 @@
       <div class="hero-vignette"></div>
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <div id="heroContent" class="hero-content">
-        <div class="hero-founding-pill" data-i18n="heroFoundingPill">⚡ FASE FUNDADORA • LOS CABOS, B.C.S.</div>
+        <div class="hero-founding-pill" data-i18n="heroFoundingPill">FASE FUNDADORA · ACCESO ANTICIPADO</div>
         <h1 id="heroHeadline" class="hero-title font-display">
           <span class="tone-bright">Tu ciudad entera,</span> <span class="tone-titanium">un solo pase.</span>
         </h1>
@@ -977,27 +994,27 @@
           </div>
           <div class="demo-layout">
             <div class="demo-stage-wrap">
-              <div id="demoVenueName" style="font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:8px;text-align:center;">Corredor Turístico · Pilates</div>
+              <div id="demoVenueName" style="font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:8px;text-align:center;">Estudio Boutique · Pilates</div>
               <div id="demo3dGrid" class="demo-grid-3d"></div>
             </div>
             <div class="demo-result-card">
               <div class="demo-res-head">
                 <div>
-                  <div id="demoSelectedSpot" class="demo-res-title font-display">Cama #02 · 320 KC</div>
-                  <div id="demoSelectedMxn" class="demo-res-sub">$320 MXN por sesión</div>
+                  <div id="demoSelectedSpot" class="demo-res-title font-display">Cama #02 · 300 KC</div>
+                  <div id="demoSelectedMxn" class="demo-res-sub">$300 MXN por sesión (1 KC = $1 MXN)</div>
                 </div>
                 <button type="button" class="plus-circle" data-detail="demo3d-rules" aria-label="Detalles de reserva y llave QR 60s" aria-haspopup="dialog">+</button>
               </div>
               <div class="demo-split-row">
                 <div class="demo-split-pill">
                   <span class="demo-split-lbl" data-i18n="demoEscrowLbl">Hoy 40%</span>
-                  <strong id="demoEscrowVal" class="demo-split-val font-display">128 KC</strong>
-                  <span id="demoEscrowMxn" class="demo-split-mxn">$128 MXN</span>
+                  <strong id="demoEscrowVal" class="demo-split-val font-display">120 KC</strong>
+                  <span id="demoEscrowMxn" class="demo-split-mxn">$120 MXN</span>
                 </div>
                 <div class="demo-split-pill">
                   <span class="demo-split-lbl" data-i18n="demoRecLbl">En sede 60%</span>
-                  <strong id="demoReceptionVal" class="demo-split-val font-display">192 KC</strong>
-                  <span id="demoReceptionMxn" class="demo-split-mxn">$192 MXN</span>
+                  <strong id="demoReceptionVal" class="demo-split-val font-display">180 KC</strong>
+                  <span id="demoReceptionMxn" class="demo-split-mxn">$180 MXN</span>
                 </div>
               </div>
               <div class="demo-qr-pill">
@@ -1017,13 +1034,14 @@
         <div class="showcase-card">
           <span class="showcase-eyebrow" data-i18n="b2cEyebrow">TU PLAN IDEAL EN 2 PASOS</span>
           <h2 class="section-title font-display" style="margin-bottom:6px" data-i18n-html="b2cTitle">
-            <span class="tone-bright">Diseña tu ritmo</span> <span class="tone-titanium">en Los Cabos.</span>
+            <span class="tone-bright">Diseña tu ritmo</span> <span class="tone-titanium">de entrenamiento.</span>
           </h2>
           <p class="section-sub" data-i18n="b2cSub">Elige cuántos días entrenas y qué disciplinas prefieres. Recomendamos el nivel que más te conviene.</p>
           <div class="demo-layout">
             <div class="b2c-panel">
               <div class="b2c-step-lbl" data-i18n="b2cFreqLbl">1. ¿Cuántos días entrenas por semana?</div>
               <div class="chip-wrap">
+                <button type="button" class="chip-btn" data-b2c-freq="1" aria-pressed="false" data-i18n="b2cF1">1 día</button>
                 <button type="button" class="chip-btn" data-b2c-freq="2" aria-pressed="false" data-i18n="b2cF2">2 días</button>
                 <button type="button" class="chip-btn active" data-b2c-freq="3" aria-pressed="true" data-i18n="b2cF3">3 días</button>
                 <button type="button" class="chip-btn" data-b2c-freq="4" aria-pressed="false" data-i18n="b2cF4">4 días</button>
@@ -1042,14 +1060,14 @@
               <div class="demo-res-head">
                 <div>
                   <span class="showcase-eyebrow" style="margin-bottom:4px" data-i18n="b2cRecEyebrow">MEMBRESÍA RECOMENDADA</span>
-                  <div id="b2cRecTier" class="demo-res-title font-display" style="font-size:24px;">Nivel Gold</div>
+                  <div id="b2cRecTier" class="demo-res-title font-display" style="font-size:24px;">Platinum · Leyenda VIP</div>
                 </div>
-                <button type="button" class="plus-circle" data-detail="b2c-breakdown" aria-label="Ver desglose exacto 1 KC = $1 MXN" aria-haspopup="dialog">+</button>
+                <button type="button" class="plus-circle" data-detail="b2c-breakdown" aria-label="Ver planes oficiales y desglose 1 KC = $1 MXN" aria-haspopup="dialog">+</button>
               </div>
-              <div id="b2cMonthlyTotal" class="font-display" style="font-size:28px;font-weight:800;color:var(--cyan);">~$4,560 MXN / mes</div>
-              <p id="b2cMetaLine" class="demo-res-sub">12 sesiones al mes · ~380 KC/sesión</p>
-              <p id="b2cVipSummary" class="b2c-perk-line">2 cancelaciones flexibles al mes · Hasta 15% en lugares de último momento · 1 Escudo de Racha gratis.</p>
-              <p class="b2c-human-note" data-i18n="b2cHumanNote">Sin plazos forzosos · Tu saldo no caduca mientras tu cuenta esté activa.</p>
+              <div id="b2cMonthlyTotal" class="font-display" style="font-size:26px;font-weight:800;color:var(--cyan);">$3,600 MXN / mes · 3,600 KC</div>
+              <p id="b2cMetaLine" class="demo-res-sub">12 sesiones al mes · ~4,800 KC ritmo est. · Top-Up opcional 1:1 (0% comisión): +1,200 KC</p>
+              <p id="b2cVipSummary" class="b2c-perk-line">3,600 KC íntegros · 3 Perdones flexibles (72h–4h) · 20% Flash · 1 Escudo de Racha gratis/mes.</p>
+              <p class="b2c-human-note" data-i18n="b2cHumanNote">Pruébalo sin ataduras y cancela cuando quieras · Incluye 1 Escudo de Racha gratis/mes.</p>
               <button type="button" id="b2cWaitlistBtn" class="btn-pill btn-cyan" data-i18n="demoCta">Apartar lugar en Acceso Anticipado ›</button>
             </div>
           </div>
@@ -1110,10 +1128,10 @@
             </div>
             <div class="inst-card-foot">
               <div>
-                <h3 class="inst-card-title font-display" data-i18n-html="instRTitle"><span class="tone-bright">Reglas Claras</span> <span class="tone-titanium">v3.0.</span></h3>
+                <h3 class="inst-card-title font-display" data-i18n-html="instRTitle"><span class="tone-bright">Reglas</span> <span class="tone-titanium">Claras.</span></h3>
                 <p class="inst-card-desc" data-i18n="instRShort">1 KC = $1 MXN, $0/mes fijo a sedes y cero contratos forzosos.</p>
               </div>
-              <button type="button" class="plus-circle" data-detail="inst-rules" aria-label="Ver Reglas Claras v3.0" aria-haspopup="dialog">+</button>
+              <button type="button" class="plus-circle" data-detail="inst-rules" aria-label="Ver Reglas Claras" aria-haspopup="dialog">+</button>
             </div>
           </article>
         </div>
@@ -1175,7 +1193,7 @@
       </div>
       <div class="acc-item">
         <button type="button" id="accBtn3" class="acc-btn" aria-expanded="false" aria-controls="accPanel3"><span data-i18n="fB2B">Clubes y Especialistas</span><span class="acc-chev" aria-hidden="true">⌄</span></button>
-        <div id="accPanel3" class="acc-panel" role="region" aria-labelledby="accBtn3"><div class="acc-body" data-i18n="fB2BBody">$0.00 MXN fijos al mes para clubes, estudios y especialistas: garantía 40% Escrow, llave QR 60s, Tarifa Oficial de Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 + Programa 12×12 y Promo Bienvenida 3m 80/20 (Art. 32 LFPC / PROFECO).</div></div>
+        <div id="accPanel3" class="acc-panel" role="region" aria-labelledby="accBtn3"><div class="acc-body" data-i18n="fB2BBody">$0.00 MXN fijos al mes para clubes, estudios y especialistas: garantía 40% Escrow, llave QR 60s, Tarifa Oficial de Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 + Programa 12×12 y Promo Bienvenida 3m 80/20.</div></div>
       </div>
       <div class="acc-item">
         <button type="button" id="accBtn4" class="acc-btn" aria-expanded="false" aria-controls="accPanel4"><span data-i18n="fFaq">Preguntas Frecuentes</span><span class="acc-chev" aria-hidden="true">⌄</span></button>
@@ -1185,15 +1203,6 @@
         <button type="button" id="accBtn5" class="acc-btn" aria-expanded="false" aria-controls="accPanel5"><span data-i18n="fLeg">Legal y Privacidad</span><span class="acc-chev" aria-hidden="true">⌄</span></button>
         <div id="accPanel5" class="acc-panel" role="region" aria-labelledby="accBtn5">
           <div class="acc-body">
-            <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px;">
-              <a href="/" target="_top" style="color:var(--cyan);font-weight:700" data-i18n="navAth">Atletas</a>
-              <a href="/socios" target="_top" style="color:var(--cyan);font-weight:700" data-i18n="navSoc">Clubes y Especialistas</a>
-              <a href="/corporativo" target="_top" style="color:var(--cyan);font-weight:700" data-i18n="navCorpLink">Empresas y Hoteles</a>
-              <a href="/privacidad/" target="_top" style="color:var(--cyan);font-weight:700" data-i18n="fPrivLink">Aviso de Privacidad</a>
-              <a href="/terminos" target="_top" style="color:var(--cyan);font-weight:700" data-i18n="fTermsLink">Términos de Uso</a>
-              <a href="https://www.instagram.com/kinetic.mex/" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:700">@kinetic.mex</a>
-              <a href="mailto:soporte@kineticapp.com.mx" style="color:var(--text-sec)">soporte@kineticapp.com.mx</a>
-            </div>
             <span data-i18n="fLegNote">Operado por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC Persona Moral activo — RESICO PM) • Los Cabos, B.C.S., México • LFPDPPP (DOF 20 marzo 2025) ante la SABG.</span>
           </div>
         </div>
@@ -1205,9 +1214,10 @@
           <a href="/" target="_top" rel="noopener" data-i18n="navAth">Atletas</a>
           <a href="/socios" target="_top" rel="noopener" data-i18n="navSoc">Clubes y Especialistas</a>
           <a href="/corporativo" target="_top" rel="noopener" data-i18n="navCorp">Corporativo</a>
-          <a href="/privacidad/" target="_top" rel="noopener">Privacidad</a>
-          <a href="/terminos" target="_top" rel="noopener">Términos</a>
+          <a href="/privacidad/" target="_top" rel="noopener" data-i18n="fPriv">Privacidad</a>
+          <a href="/terminos" target="_top" rel="noopener" data-i18n="fTerms">Términos</a>
           <a href="https://www.instagram.com/kinetic.mex/" target="_blank" rel="noopener noreferrer">@kinetic.mex</a>
+          <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a>
           <button type="button" id="footerLangBtn" class="lang-pill" aria-label="Cambiar idioma entre Español e Inglés">Español / English</button>
         </div>
       </div>
@@ -1264,7 +1274,7 @@
       var I18N = {
         es: {
           docTitle: 'KINETIC — Fitness, Deporte & Wellness',
-          navAth: 'Atletas', navSoc: 'Clubes y Especialistas', navCorp: 'Corporativo', navCorpLink: 'Empresas y Hoteles',
+          navAth: 'Atletas', navSoc: 'Clubes y Especialistas', navCorp: 'Corporativo', navCorpLink: 'Corporativo',
           dDemo3d: 'Demo Espacial 3D', dSimB2c: 'Arma tu Mes', dManifesto: 'Propósito y Reglas',
           demoEyebrow: 'MINI-DEMO ESPACIAL 3D',
           demoTitle: '<span class="tone-bright">Elige tu lugar</span> <span class="tone-titanium">antes de salir.</span>',
@@ -1273,14 +1283,14 @@
           demoEscrowLbl: 'Hoy 40%', demoRecLbl: 'En sede 60%',
           demoCta: 'Apartar lugar en Acceso Anticipado ›',
           b2cEyebrow: 'TU PLAN IDEAL EN 2 PASOS',
-          b2cTitle: '<span class="tone-bright">Diseña tu ritmo</span> <span class="tone-titanium">en Los Cabos.</span>',
+          b2cTitle: '<span class="tone-bright">Diseña tu ritmo</span> <span class="tone-titanium">de entrenamiento.</span>',
           b2cSub: 'Elige cuántos días entrenas y qué disciplinas prefieres. Recomendamos el nivel que más te conviene.',
           b2cFreqLbl: '1. ¿Cuántos días entrenas por semana?',
-          b2cF2: '2 días', b2cF3: '3 días', b2cF4: '4 días', b2cF5: '5+ días',
+          b2cF1: '1 día', b2cF2: '2 días', b2cF3: '3 días', b2cF4: '4 días', b2cF5: '5+ días',
           b2cDiscLbl: '2. ¿Qué estilo prefieres?',
           b2cD2: 'Pádel', b2cD3: 'Boxeo', b2cD4: 'Fuerza', b2cD5: 'Recuperación',
           b2cRecEyebrow: 'MEMBRESÍA RECOMENDADA',
-          b2cHumanNote: 'Sin plazos forzosos · Tu saldo no caduca mientras tu cuenta esté activa.',
+          b2cHumanNote: 'Pruébalo sin ataduras y cancela cuando quieras · Incluye 1 Escudo de Racha gratis/mes.',
           instEyebrow: 'IDENTIDAD KINETIC',
           instTitle: '<span class="tone-bright">Propósito y</span> <span class="tone-titanium">reglas claras.</span>',
           instMTitle: '<span class="tone-bright">Nuestra</span> <span class="tone-titanium">Misión.</span>',
@@ -1289,14 +1299,14 @@
           instVShort: 'El ecosistema referente en deporte y longevidad nacido en México.',
           instPTitle: '<span class="tone-bright">Cinco</span> <span class="tone-titanium">Principios.</span>',
           instPShort: 'Libertad, trato justo a sedes, claridad 1:1 y privacidad total.',
-          instRTitle: '<span class="tone-bright">Reglas Claras</span> <span class="tone-titanium">v3.0.</span>',
+          instRTitle: '<span class="tone-bright">Reglas</span> <span class="tone-titanium">Claras.</span>',
           instRShort: '1 KC = $1 MXN, $0/mes fijo a sedes y cero contratos forzosos.',
           navCta: 'Acceso Anticipado', dHome: 'Inicio', dExp: 'Experiencia', dDisc: 'Disciplinas', dInvite: 'Acceso Anticipado', dConcierge: 'Concierge 24/7',
           ctaAthlete: 'Soy Atleta', ctaClub: 'Tengo un Club o Consultorio',
           qRadar: 'Radar', qSpace: 'Espacio 3D', qEvo: 'Evolución', qComm: 'Comunidad', qVenues: 'Sedes',
           scrollHead: '<span class="tone-bright">Diseñado para moverte</span> <span class="tone-titanium">sin límites.</span>',
           scrollSub: 'Toca + en cualquier tarjeta para descubrir más detalles.',
-          heroFoundingPill: '⚡ FASE FUNDADORA • LOS CABOS, B.C.S.',
+          heroFoundingPill: 'FASE FUNDADORA · ACCESO ANTICIPADO',
           card1Title: '<span class="tone-bright">Radar</span> <span class="tone-titanium">en vivo.</span>',
           card2Title: '<span class="tone-bright">Mapa espacial</span> <span class="tone-titanium">sin filas.</span>',
           card3Title: '<span class="tone-bright">Evolución y</span> <span class="tone-titanium">cofres con premios.</span>',
@@ -1313,16 +1323,16 @@
           wlTitle: '<span class="tone-bright">Solicita tu</span> <span class="tone-titanium">invitación.</span>',
           wlSub: 'Acceso prioritario por invitación.',
           roleAthlete: 'Atleta', roleClub: 'Club', roleSpec: 'Especialista',
-          nameAtletaPh: 'Tu nombre completo', bizClubPh: 'Nombre del club o estudio', bizSpecPh: 'Nombre del consultorio o especialidad',
+          nameAtletaPh: 'Tu nombre completo', bizClubPh: 'Nombre del club o estudio', bizSpecPh: 'Consultorio o especialidad',
           emailPh: 'Correo electrónico', waPh: 'WhatsApp (10 dígitos)', wlSubmit: 'Solicitar Invitación',
           okTitle: 'Invitación en lista prioritaria', okDesc: 'Sigue las pistas oficiales y revelaciones progresivas en Instagram.',
           fEco: 'El Ecosistema', fEcoBody: 'Un pase digital flexible con recargas desde 100 KC que conecta más de 230 disciplinas deportivas, estudios boutique, canchas y recuperación física en un solo lugar.',
           fAth: 'Experiencia Atleta', fAthBody: 'Elige tu lugar exacto en 3D antes de salir, comparte historias de 24h, eleva tus cuatro pilares, protege tu constancia con 1 Escudo de Racha gratis al mes y desbloquea cofres con premios.',
-          fB2B: 'Clubes y Especialistas', fB2BBody: '$0.00 MXN fijos al mes para clubes, estudios y especialistas: garantía 40% Escrow, llave QR 60s, Tarifa Oficial de Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 + Programa 12×12 y Promo Bienvenida 3m 80/20 (Art. 32 LFPC / PROFECO).',
+          fB2B: 'Clubes y Especialistas', fB2BBody: '$0.00 MXN fijos al mes para clubes, estudios y especialistas: garantía 40% Escrow, llave QR 60s, Tarifa Oficial de Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 + Programa 12×12 y Promo Bienvenida 3m 80/20.',
           fFaq: 'Preguntas Frecuentes', fFaqBody: 'El acceso se habilita mediante oleadas controladas sin costo al registrarte. Top-Up flexible desde 100 KC y 1 Escudo de Racha gratis al mes en tus entrenamientos.',
-          fLeg: 'Legal y Privacidad', fPrivLink: 'Aviso de Privacidad', fTermsLink: 'Términos de Uso',
+          fLeg: 'Legal y Privacidad', fPriv: 'Privacidad', fTerms: 'Términos', fPrivLink: 'Aviso de Privacidad', fTermsLink: 'Términos de Uso',
           fLegNote: 'Operado por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • RFC Persona Moral activo — RESICO PM) • Los Cabos, B.C.S., México • LFPDPPP (DOF 20 marzo 2025) ante la SABG.',
-          conciergeBtn: 'Concierge',
+          conciergeBtn: 'Concierge', ariaConcierge: 'Abrir asistente Concierge 24/7',
           revokeFounder: 'Cerrar Pase Privado',
           fgTag: 'ACCESO PRIVADO POR INVITACIÓN',
           fgTitle: '<span class="tone-bright">Ingresar código</span> <span class="tone-titanium">activo.</span>',
@@ -1347,7 +1357,7 @@
         },
         en: {
           docTitle: 'KINETIC — Fitness, Sports & Wellness',
-          navAth: 'Athletes', navSoc: 'Clubs & Specialists', navCorp: 'Corporate', navCorpLink: 'Companies & Hotels',
+          navAth: 'Athletes', navSoc: 'Clubs & Specialists', navCorp: 'Corporate', navCorpLink: 'Corporate',
           dDemo3d: '3D Spatial Demo', dSimB2c: 'Build Your Month', dManifesto: 'Purpose & Rules',
           demoEyebrow: '3D SPATIAL MINI-DEMO',
           demoTitle: '<span class="tone-bright">Pick your spot</span> <span class="tone-titanium">before leaving.</span>',
@@ -1356,14 +1366,14 @@
           demoEscrowLbl: 'Today 40%', demoRecLbl: 'At venue 60%',
           demoCta: 'Lock spot on Early Access ›',
           b2cEyebrow: 'YOUR IDEAL PLAN IN 2 STEPS',
-          b2cTitle: '<span class="tone-bright">Design your pace</span> <span class="tone-titanium">in Los Cabos.</span>',
+          b2cTitle: '<span class="tone-bright">Design your</span> <span class="tone-titanium">training rhythm.</span>',
           b2cSub: 'Pick how many days you train and the styles you enjoy. We match the tier that fits best.',
           b2cFreqLbl: '1. How many days per week do you train?',
-          b2cF2: '2 days', b2cF3: '3 days', b2cF4: '4 days', b2cF5: '5+ days',
+          b2cF1: '1 day', b2cF2: '2 days', b2cF3: '3 days', b2cF4: '4 days', b2cF5: '5+ days',
           b2cDiscLbl: '2. Which style do you prefer?',
           b2cD2: 'Padel', b2cD3: 'Boxing', b2cD4: 'Strength', b2cD5: 'Recovery',
           b2cRecEyebrow: 'RECOMMENDED MEMBERSHIP',
-          b2cHumanNote: 'Zero lock-in contracts · Your balance never expires while your account stays active.',
+          b2cHumanNote: 'Try with zero lock-ins and cancel anytime · Includes 1 free Streak Shield/mo.',
           instEyebrow: 'KINETIC IDENTITY',
           instTitle: '<span class="tone-bright">Purpose and</span> <span class="tone-titanium">clear rules.</span>',
           instMTitle: '<span class="tone-bright">Our</span> <span class="tone-titanium">Mission.</span>',
@@ -1372,14 +1382,14 @@
           instVShort: 'The benchmark sport and longevity ecosystem born in Mexico.',
           instPTitle: '<span class="tone-bright">Five</span> <span class="tone-titanium">Principles.</span>',
           instPShort: 'Freedom, fair venue payouts, 1:1 clarity and strict privacy.',
-          instRTitle: '<span class="tone-bright">Clear Rules</span> <span class="tone-titanium">v3.0.</span>',
+          instRTitle: '<span class="tone-bright">Clear</span> <span class="tone-titanium">Rules.</span>',
           instRShort: '1 KC = $1 MXN, $0/mo fixed venue fee and zero lock-in terms.',
           navCta: 'Early Access', dHome: 'Home', dExp: 'Experience', dDisc: 'Disciplines', dInvite: 'Early Access', dConcierge: '24/7 Concierge',
           ctaAthlete: "I'm an Athlete", ctaClub: 'I Own a Club or Clinic',
           qRadar: 'Radar', qSpace: '3D Space', qEvo: 'Evolution', qComm: 'Community', qVenues: 'Venues',
           scrollHead: '<span class="tone-bright">Engineered to move</span> <span class="tone-titanium">without limits.</span>',
           scrollSub: 'Tap + on any card to uncover more.',
-          heroFoundingPill: '⚡ FOUNDING PHASE • LOS CABOS, B.C.S.',
+          heroFoundingPill: 'FOUNDING PHASE · EARLY ACCESS',
           card1Title: '<span class="tone-bright">Live</span> <span class="tone-titanium">radar.</span>',
           card2Title: '<span class="tone-bright">Spatial 3D</span> <span class="tone-titanium">selection.</span>',
           card3Title: '<span class="tone-bright">Evolution and</span> <span class="tone-titanium">reward chests.</span>',
@@ -1396,16 +1406,16 @@
           wlTitle: '<span class="tone-bright">Request your</span> <span class="tone-titanium">invitation.</span>',
           wlSub: 'Priority access by invitation.',
           roleAthlete: 'Athlete', roleClub: 'Club', roleSpec: 'Specialist',
-          nameAtletaPh: 'Your full name', bizClubPh: 'Club or studio name', bizSpecPh: 'Clinic name or specialty',
+          nameAtletaPh: 'Your full name', bizClubPh: 'Club or studio name', bizSpecPh: 'Clinic or specialty',
           emailPh: 'Email address', waPh: 'WhatsApp (10 digits)', wlSubmit: 'Request Invitation',
           okTitle: 'Invitation queued', okDesc: 'Follow official clues and progressive drops on Instagram.',
           fEco: 'The Ecosystem', fEcoBody: 'One flexible digital pass starting from 100 KC Top-Ups uniting 230+ sports disciplines, boutique studios, courts and recovery care.',
           fAth: 'Athlete Experience', fAthBody: 'Pick your exact 3D spot before leaving home, share 24h stories, elevate four pillars, protect streaks with 1 free Streak Shield per month and unlock reward chests.',
-          fB2B: 'Clubs & Specialists', fB2BBody: '$0.00 MXN fixed monthly fee for clubs, studios and specialists: 40% Escrow guard, 60s QR key, 75% Partner / 25% Kinetic List Rate (VAT incl., gateway absorbed), 12 Founding Venues 80/20 + 12×12 Program & 3-mo Promo 80/20 (Art. 32 LFPC / PROFECO).',
+          fB2B: 'Clubs & Specialists', fB2BBody: '$0.00 MXN fixed monthly fee for clubs, studios and specialists: 40% Escrow guard, 60s QR key, 75% Partner / 25% Kinetic List Rate (VAT incl., gateway absorbed), 12 Founding Venues 80/20 + 12×12 Program & 3-mo Promo 80/20.',
           fFaq: 'FAQ', fFaqBody: 'Access opens via controlled waves at zero cost to join. Flexible Top-Ups starting from 100 KC and 1 free Streak Shield per month.',
-          fLeg: 'Legal & Privacy', fPrivLink: 'Privacy Notice', fTermsLink: 'Terms of Use',
+          fLeg: 'Legal & Privacy', fPriv: 'Privacy', fTerms: 'Terms', fPrivLink: 'Privacy Notice', fTermsLink: 'Terms of Use',
           fLegNote: 'Operated by Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 • Active Corporate RFC — RESICO PM) • Los Cabos, B.C.S., Mexico • LFPDPPP (DOF March 20, 2025) / SABG.',
-          conciergeBtn: 'Concierge',
+          conciergeBtn: 'Concierge', ariaConcierge: 'Open 24/7 Concierge assistant',
           revokeFounder: 'Close Private Pass',
           fgTag: 'INVITE-ONLY ACCESS',
           fgTitle: '<span class="tone-bright">Enter active</span> <span class="tone-titanium">code.</span>',
@@ -1451,8 +1461,8 @@
       var DETAILS = {
         radar: {
           tag: 'RADAR',
-          es: { t: '<span class="tone-bright">Radar</span> <span class="tone-titanium">activo.</span>', b: ['Más de 230 disciplinas deportivas y terapias en un solo pase.', 'Estudios boutique, canchas y especialistas conectados al instante.', 'Cobertura inicial: Cabo San Lucas y San José del Cabo.'] },
-          en: { t: '<span class="tone-bright">Active</span> <span class="tone-titanium">radar.</span>', b: ['Over 230 fitness, court and recovery disciplines on one pass.', 'Boutique studios, courts and clinics connected in real time.', 'Initial coverage: Cabo San Lucas and San José del Cabo.'] }
+          es: { t: '<span class="tone-bright">Radar</span> <span class="tone-titanium">activo.</span>', b: ['Más de 230 disciplinas deportivas y terapias en un solo pase.', 'Estudios boutique, canchas y especialistas conectados al instante.', 'Cobertura en expansión ciudad por ciudad con sedes verificadas.'] },
+          en: { t: '<span class="tone-bright">Active</span> <span class="tone-titanium">radar.</span>', b: ['Over 230 fitness, court and recovery disciplines on one pass.', 'Boutique studios, courts and clinics connected in real time.', 'City-by-city verified coverage built to scale cleanly.'] }
         },
         space3d: {
           tag: 'ESPACIO 3D',
@@ -1471,8 +1481,8 @@
         },
         venues: {
           tag: 'ALIANZA SEDES',
-          es: { t: '<span class="tone-bright">Alianza para</span> <span class="tone-titanium">sedes y especialistas.</span>', b: ['$0.00 MXN fijos al mes (cero rentas fijas ni costos ocultos).', 'Garantía 40% Escrow anti-inasistencias + llave QR dinámica de 60s en recepción.', 'Dispersión semanal SPEI: Tarifa Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 (4 candados + 12×12) y Promo Bienvenida 3m 80/20 (Art. 32 LFPC / PROFECO).'] },
-          en: { t: '<span class="tone-bright">Built for</span> <span class="tone-titanium">venues &amp; specialists.</span>', b: ['$0.00 MXN fixed monthly fee (zero fixed subscription cost).', '40% Escrow no-show protection guarantee + 60s dynamic QR check-in key.', 'Weekly SPEI payout: 75% Partner / 25% Kinetic List Rate (VAT incl., gateway absorbed), 12 Founding Venues 80/20 (4 locks + 12×12) & 3-mo Promo 80/20 (Art. 32 LFPC / PROFECO).'] }
+          es: { t: '<span class="tone-bright">Alianza para</span> <span class="tone-titanium">sedes y especialistas.</span>', b: ['$0.00 MXN fijos al mes (cero rentas fijas ni costos ocultos).', 'Garantía 40% Escrow anti-inasistencias + llave QR dinámica de 60s en recepción.', 'Dispersión semanal SPEI: Tarifa Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida), Cupo 12 Sedes Fundadoras 80/20 (Programa 12×12) y Promo Bienvenida 3m 80/20.'] },
+          en: { t: '<span class="tone-bright">Built for</span> <span class="tone-titanium">venues &amp; specialists.</span>', b: ['$0.00 MXN fixed monthly fee (zero fixed subscription cost).', '40% Escrow no-show protection guarantee + 60s dynamic QR check-in key.', 'Weekly SPEI payout: 75% Partner / 25% Kinetic List Rate (VAT incl., gateway absorbed), 12 Founding Venues 80/20 (12×12) & 3-mo Promo 80/20.'] }
         },
         'disc-fuerza': { tag: 'FUERZA', es: { t: '<span class="tone-bright">Fuerza y</span> <span class="tone-titanium">Alto Rendimiento</span>', b: ['Racks olímpicos y fuerza funcional en toda la ciudad.', 'Reserva tu plataforma exacta en 3D.', 'Eleva el pilar Fuerza en cada entrenamiento.'] }, en: { t: '<span class="tone-bright">Strength &amp;</span> <span class="tone-titanium">Peak Output</span>', b: ['Olympic racks and functional strength citywide.', 'Reserve your exact 3D training platform.', 'Level up your Strength pillar every workout.'] } },
         'disc-padel': { tag: 'PÁDEL', es: { t: '<span class="tone-bright">Pádel y</span> <span class="tone-titanium">Canchas</span>', b: ['Canchas panorámicas de pádel y tenis.', 'Organiza partidos en grupo y comparte en Historias 24h.', 'Acceso inmediato sin filas en recepción.'] }, en: { t: '<span class="tone-bright">Padel &amp;</span> <span class="tone-titanium">Courts</span>', b: ['Panoramic padel and tennis courts.', 'Organize group matches and share via 24h Stories.', 'Instant check-in with zero lobby lines.'] } },
@@ -1485,9 +1495,9 @@
           en: { t: '<span class="tone-bright">How your</span> <span class="tone-titanium">booking works.</span>', b: ['Direct parity 1 KC = $1.00 MXN in exact 10 KC multiples.', 'Reserve your exact spot with 40% today; the remaining 60% unlocks at check-in via your 60s dynamic QR Key (up to 24h offline resilience).', 'Free cancellation up to 72h before class plus a 5-minute grace window after booking.'] }
         },
         'b2c-breakdown': {
-          tag: 'DESGLOSE 1 KC = $1 MXN',
-          es: { t: '<span class="tone-bright">Tu saldo claro,</span> <span class="tone-titanium">sin letras chiquitas.</span>', b: ['1 KC = $1.00 MXN en múltiplos de 10 KC; recargas desde 100 KC o Exacto Faltante al reservar.', 'Sin caducidad engañosa: tu saldo conserva rollover permanente mientras tu cuenta esté activa.', 'Silver (1 cancelación flexible/mes, hasta 10% en último momento), Gold (2/mes, hasta 15%) y Platinum (3/mes, hasta 20%), más 1 Escudo de Racha gratis al mes.'] },
-          en: { t: '<span class="tone-bright">Clear balance,</span> <span class="tone-titanium">zero fine print.</span>', b: ['1 KC = $1.00 MXN in 10 KC multiples; load from 100 KC or Exact Deficit when booking.', 'No tricky expiration: your balance carries permanent rollover while your account stays active.', 'Silver (1 flexible cancel/mo, up to 10% last-minute), Gold (2/mo, up to 15%) & Platinum (3/mo, up to 20%), plus 1 free Streak Shield per month.'] }
+          tag: 'PLANES OFICIALES 1 KC = $1 MXN',
+          es: { t: '<span class="tone-bright">Mensualidades claras,</span> <span class="tone-titanium">sin letras chiquitas.</span>', b: ['Bronze $699 MXN (600 KC · 5% Flash), Silver $1,549 MXN (1,500 KC · 1 Perdón), Gold $2,529 MXN (2,500 KC · 2 Perdones) y Platinum $3,600 MXN (3,600 KC · 3 Perdones).', 'Acceso Base $0: pruébalo sin ataduras y cancela cuando quieras; en planes activos el Top-Up opcional opera 1:1 (0% comisión) con rollover permanente.', 'Incluye 1 Escudo de Racha gratis al mes y múltiplos exactos de 10 KC en cada sesión.'] },
+          en: { t: '<span class="tone-bright">Clear plans,</span> <span class="tone-titanium">zero fine print.</span>', b: ['Bronze $699 MXN (600 KC · 5% Flash), Silver $1,549 MXN (1,500 KC · 1 Forgiveness), Gold $2,529 MXN (2,500 KC · 2 Forgiveness) & Platinum $3,600 MXN (3,600 KC · 3 Forgiveness).', 'Base Access $0: try with zero lock-ins and cancel anytime; active tiers unlock optional 1:1 Top-Ups (0% fee) with permanent rollover.', 'Includes 1 free Streak Shield per month and exact 10 KC multiples on every session.'] }
         },
         'inst-mission': {
           tag: 'MISIÓN OFICIAL',
@@ -1501,13 +1511,13 @@
         },
         'inst-principles': {
           tag: '5 PRINCIPIOS RECTORES',
-          es: { t: '<span class="tone-bright">Cinco</span> <span class="tone-titanium">Principios.</span>', b: ['1. Libertad sin ataduras: recargas flexibles desde 100 KC y rollover mientras tu cuenta siga activa.', '2. Alineación radical: $0/mes fijo para sedes y Cero Descuento al Afiliado sobre su tarifa (Lista 75/25 o Fundadoras 80/20).', '3. Claridad matemática: 1 KC = $1 MXN en múltiplos de 10 KC, apartado 40% y QR 60s al llegar.', '4. Privacidad por diseño: cumplimiento LFPDPPP 2025 / SABG, 0 historiales médicos y reportes RH anónimos.', '5. Hiperlocal y escalable: nacido en Los Cabos, B.C.S. para crecer ciudad por ciudad.'] },
-          en: { t: '<span class="tone-bright">Five</span> <span class="tone-titanium">Principles.</span>', b: ['1. Freedom without lock-ins: flexible Top-Ups from 100 KC and permanent rollover while active.', '2. Radical alignment: $0/mo fixed venue fee and Zero Partner Discount on published rates (75/25 List or 80/20 Founding).', '3. Mathematical clarity: 1 KC = $1 MXN in 10 KC multiples, 40% booking hold & 60s QR check-in.', '4. Privacy by design: LFPDPPP 2025 / SABG aligned, zero medical records, anonymous corporate reports.', '5. Hyperlocal, global scale: born in Los Cabos, B.C.S. built to scale city by city.'] }
+          es: { t: '<span class="tone-bright">Cinco</span> <span class="tone-titanium">Principios.</span>', b: ['1. Libertad sin ataduras: recargas flexibles desde 100 KC y rollover mientras tu cuenta siga activa.', '2. Alineación radical: $0/mes fijo para sedes y Cero Descuento al Afiliado sobre su tarifa (Lista 75/25 o Fundadoras 80/20).', '3. Claridad matemática: 1 KC = $1 MXN en múltiplos de 10 KC, apartado 40% y QR 60s al llegar.', '4. Privacidad por diseño: cumplimiento LFPDPPP 2025 / SABG, 0 historiales médicos y reportes RH anónimos.', '5. Hiperlocal y escalable: nacido en México para crecer ciudad por ciudad.'] },
+          en: { t: '<span class="tone-bright">Five</span> <span class="tone-titanium">Principles.</span>', b: ['1. Freedom without lock-ins: flexible Top-Ups from 100 KC and permanent rollover while active.', '2. Radical alignment: $0/mo fixed venue fee and Zero Partner Discount on published rates (75/25 List or 80/20 Founding).', '3. Mathematical clarity: 1 KC = $1 MXN in 10 KC multiples, 40% booking hold & 60s QR check-in.', '4. Privacy by design: LFPDPPP 2025 / SABG aligned, zero medical records, anonymous corporate reports.', '5. Hyperlocal, global scale: born in Mexico to grow city by city.'] }
         },
         'inst-rules': {
-          tag: 'REGLAS CLARAS v3.0',
-          es: { t: '<span class="tone-bright">Reglas Claras</span> <span class="tone-titanium">v3.0.</span>', b: ['Paridad 1 KC = $1.00 MXN en múltiplos de 10 KC, sin comisiones ocultas ni rentas forzosas.', 'Sedes y especialistas: $0.00 MXN fijo al mes, Tarifa Lista 75/25, Programa 12×12 Fundadoras 80/20 y Promo Bienvenida 3 meses 80/20.', 'Protección mutua: apartado 40%, liquidación 60% con Llave QR 60s (24h offline) y dispersión semanal SPEI.', 'Privacidad verificable: LFPDPPP 2025 ante la SABG, cero datos médicos y portabilidad del atleta.'] },
-          en: { t: '<span class="tone-bright">Clear Rules</span> <span class="tone-titanium">v3.0.</span>', b: ['1 KC = $1.00 MXN parity in 10 KC multiples, with zero hidden fees or lock-in subscriptions.', 'Venues & specialists: $0.00 MXN monthly fixed fee, 75/25 List Rate, 12×12 Founding 80/20 Program & 3-mo 80/20 Promo.', 'Mutual protection: 40% hold, 60% check-in settlement via 60s QR Key (24h offline) & weekly SPEI payouts.', 'Verifiable privacy: LFPDPPP 2025 (SABG), zero medical files and permanent athlete portability.'] }
+          tag: 'REGLAS CLARAS',
+          es: { t: '<span class="tone-bright">Reglas</span> <span class="tone-titanium">Claras.</span>', b: ['Paridad 1 KC = $1.00 MXN en múltiplos de 10 KC, sin comisiones ocultas ni rentas forzosas.', 'Sedes y especialistas: $0.00 MXN fijo al mes, Tarifa Lista 75/25, Programa 12×12 Fundadoras 80/20 y Promo Bienvenida 3 meses 80/20.', 'Protección mutua: apartado 40%, liquidación 60% con Llave QR 60s (24h offline) y dispersión semanal SPEI.', 'Privacidad verificable: LFPDPPP 2025 ante la SABG, cero datos médicos y portabilidad del atleta.'] },
+          en: { t: '<span class="tone-bright">Clear</span> <span class="tone-titanium">Rules.</span>', b: ['1 KC = $1.00 MXN parity in 10 KC multiples, with zero hidden fees or lock-in subscriptions.', 'Venues & specialists: $0.00 MXN monthly fixed fee, 75/25 List Rate, 12×12 Founding 80/20 Program & 3-mo 80/20 Promo.', 'Mutual protection: 40% hold, 60% check-in settlement via 60s QR Key (24h offline) & weekly SPEI payouts.', 'Verifiable privacy: LFPDPPP 2025 (SABG), zero medical files and permanent athlete portability.'] }
         }
       };
 
@@ -1557,7 +1567,8 @@
         });
         var mOpen = document.getElementById('menuOpenBtn'); if (mOpen) mOpen.setAttribute('aria-label', dict.ariaMenuOpen);
         var mClose = document.getElementById('menuCloseBtn'); if (mClose) mClose.setAttribute('aria-label', dict.ariaMenuClose);
-        var lBtn = document.getElementById('langBtn'); if (lBtn) lBtn.setAttribute('aria-label', dict.ariaLang);
+        var lBtn = document.getElementById('langBtn'); if (lBtn) { lBtn.setAttribute('aria-label', dict.ariaLang); lBtn.textContent = state.lang === 'en' ? 'ES | [EN]' : '[ES] | EN'; }
+        var hcBtn = document.getElementById('headerConciergeBtn'); if (hcBtn && dict.ariaConcierge) hcBtn.setAttribute('aria-label', dict.ariaConcierge);
         var sPrev = document.getElementById('snapPrev'); if (sPrev) sPrev.setAttribute('aria-label', dict.ariaPrev);
         var sNext = document.getElementById('snapNext'); if (sNext) sNext.setAttribute('aria-label', dict.ariaNext);
         var sTrack = document.getElementById('snapTrack'); if (sTrack) sTrack.setAttribute('aria-label', dict.ariaTrack);
@@ -1567,17 +1578,33 @@
         if (state.conciergeTyping) { clearTimeout(state.conciergeTyping); state.conciergeTyping = null; }
         state.conciergeSeq = (state.conciergeSeq || 0) + 1;
         state.chat = [];
+        if (typeof window.__kineticResetConciergeWebLog === 'function') window.__kineticResetConciergeWebLog();
         renderScene(state.scene);
         try { window.dispatchEvent(new CustomEvent('kinetic:lang-changed', { detail: { lang: state.lang } })); } catch (err) { void err; }
       }
 
+      var _bgLoadSeq = 0;
       function renderScene(idx) {
         state.scene = (idx + SCENES.length) % SCENES.length;
         var s = SCENES[state.scene];
         var bg = document.getElementById('heroBgLayer');
         var hl = document.getElementById('heroHeadline');
         var sub = document.getElementById('heroSub');
-        if (bg) bg.style.backgroundImage = "url('" + s.bg + "')";
+        if (bg) {
+          var myLoad = ++_bgLoadSeq;
+          bg.classList.remove('is-loaded');
+          var loader = new Image();
+          loader.onload = function () {
+            if (myLoad !== _bgLoadSeq) return;
+            bg.style.backgroundImage = "url('" + s.bg + "')";
+            bg.classList.add('is-loaded');
+          };
+          loader.onerror = function () {
+            if (myLoad !== _bgLoadSeq) return;
+            bg.classList.remove('is-loaded');
+          };
+          loader.src = s.bg;
+        }
         if (hl) hl.innerHTML = s[state.lang].h;
         if (sub) sub.textContent = s[state.lang].s;
         document.querySelectorAll('#sceneDots .scene-dot').forEach(function (dot, i) {
@@ -1586,6 +1613,11 @@
           dot.setAttribute('aria-pressed', act ? 'true' : 'false');
         });
       }
+      document.querySelectorAll('.snap-img').forEach(function (img) {
+        if (img.complete && img.naturalWidth > 0) { img.classList.add('is-loaded'); return; }
+        img.addEventListener('load', function () { img.classList.add('is-loaded'); }, { once: true });
+        img.addEventListener('error', function () { img.style.display = 'none'; img.classList.remove('is-loaded'); }, { once: true });
+      });
 
       // Query params (?ref= y ?sede=) con persistencia segura en sessionStorage
       var WAITLIST_REF_STORAGE_KEY = '@kinetic_waitlist_ref_v1';
@@ -1929,226 +1961,48 @@
         }
       }
 
-      var STEALTH_RIVAL_HASHES = [1507459749, 1800830082, 79832761, 2447318640, 2016519120];
-      function hasStealthRivalToken(q) {
-        return q.split(/[^a-z0-9]+/).some(function (tok) {
-          if (!tok) return false;
-          var h = 2166136261 >>> 0;
-          for (var i = 0; i < tok.length; i++) { h = Math.imul(h ^ tok.charCodeAt(i), 16777619) >>> 0; }
-          return STEALTH_RIVAL_HASHES.indexOf(h) !== -1;
-        });
-      }
-
       function resolveConciergeAI(rawQ, lang) {
-        var q = String(rawQ || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        var en = lang === 'en';
-        var wantsClub = /\b(club|gym|gimnasio|estudio|studio|sede|cancha|venue|partner|socio|b2b)\b/.test(q);
-        var wantsSpec = /\b(especialista|consultorio|fisio|fisioterapia|recovery|specialist|clinic)\b/.test(q);
-        var roleHint = wantsSpec ? 'especialista' : wantsClub ? 'club' : 'atleta';
-
-        if (hasStealthRivalToken(q) || /\b(precio|precios|costo|costos|cuanto|cuesta|mensualidad|tarifa|comision|porcentaje|split|divide|pago|pagos|moneda|coin|competencia|rival|alternativa|membresia|plan|vs|versus|price|pricing|cost|fee|monthly|commission|percent|how much|membership)\b/.test(q)) {
-          return {
-            ctaRole: roleHint,
-            text: en
-              ? 'Exclusive opening conditions and access perks are revealed privately when your invitation activates. Leave your details in the priority list to receive private onboarding details.'
-              : 'Las condiciones exclusivas y beneficios de apertura se comparten de forma privada al activar tu invitación. Solicita tu invitación para recibir tu acceso directo en cuanto abra tu ola.'
-          };
-        }
-        if (/\b(donde|ciudad|ciudades|ubicacion|zona|cobertura|cabo|san lucas|san jose|where|city|cities|location|coverage)\b/.test(q)) {
-          return {
-            ctaRole: 'atleta',
-            text: en
-              ? 'Initial coverage opens across Cabo San Lucas and San José del Cabo, engineered to expand progressively into new cities by curated invitation.'
-              : 'La cobertura inicial arranca entre Cabo San Lucas y San José del Cabo, con una red diseñada para expandirse progresivamente a nuevas ciudades.'
-          };
-        }
-        if (/\b(3d|espacio|lugar|estacion|cama|reformer|bici|bicicleta|camilla|fila|filas|mapa|spot|station|bed|bike|court|line|queue)\b/.test(q)) {
-          return {
-            text: en
-              ? 'Preview the venue in 3D before stepping out and lock your exact bike, Pilates reformer, training rack, padel court or recovery bed — arriving straight in with zero queues.'
-              : 'Antes de salir abres el mapa espacial 3D de la sede para apartar tu bicicleta, cama de Pilates, estación, cancha o camilla exacta y llegar directo sin hacer fila.'
-          };
-        }
-        if (/\b(nivel|pilar|pilares|fuerza|zen|resistencia|agilidad|racha|rachas|cofre|cofres|premio|premios|trofeo|level|pillar|strength|endurance|agility|streak|chest|reward|trophy)\b/.test(q)) {
-          return {
-            text: en
-              ? 'Real workouts elevate Strength, Zen, Endurance and Agility. Keeping active streaks unlocks reward chests and trophies tied directly to your real consistency.'
-              : 'Tus sesiones reales elevan tu nivel en Fuerza, Zen, Resistencia y Agilidad. Mantener rachas activas desbloquea cofres con premios y trofeos ligados a tu constancia.'
-          };
-        }
-        if (/\b(comunidad|historia|historias|equipo|equipos|amigo|social|community|story|stories|squad|team)\b/.test(q)) {
-          return {
-            text: en
-              ? 'Connect with local athletes, organize training groups for courts or group classes, and share real sessions via 24-hour venue stories.'
-              : 'Conecta con atletas de tu ciudad, organiza equipos para canchas o sesiones y comparte entrenamientos mediante historias efímeras de 24h desde cada sede.'
-          };
-        }
-        if (wantsClub || wantsSpec) {
-          return {
-            ctaRole: roleHint,
-            text: en
-              ? 'Kinetic delivers smart occupancy and verified scheduling for clubs, studios, courts and recovery clinics. Submit your venue details to apply for founding priority.'
-              : 'Kinetic impulsa a clubes, estudios, canchas y especialistas con ocupación inteligente y agenda verificada. Registra tu sede para evaluar tu ingreso fundador.'
-          };
-        }
-        if (/\b(app|ios|android|iphone|web|dispositivo|celular|device|mobile|download)\b/.test(q)) {
-          return {
-            text: en
-              ? 'Kinetic runs seamlessly across iOS, Android and mobile web browsers with live sync across reservations, 3D maps and progression.'
-              : 'Kinetic opera de forma nativa en iOS, Android y web móvil manteniendo tus reservas 3D, accesos y progreso sincronizados en tiempo real.'
-          };
-        }
-        if (/\b(privacidad|dato|datos|seguridad|privacy|data|security)\b/.test(q)) {
-          return {
-            text: en
-              ? 'Your details remain safeguarded by Promotora de Bienestar Kinetic, S.A.S. exclusively to coordinate your early-access wave.'
-              : 'Tu información se resguarda bajo control exclusivo de Promotora de Bienestar Kinetic, S.A.S. únicamente para coordinar tu invitación y avisos de apertura.'
-          };
-        }
-        if (/\b(invitacion|acceso|registro|espera|lista|invite|invitation|access|waitlist|join)\b/.test(q)) {
-          return {
-            ctaRole: 'atleta',
-            text: en
-              ? 'Invitations open in controlled waves. Add your name, email and 10-digit WhatsApp in the invitation card and we will notify you directly.'
-              : 'Las invitaciones se liberan por oleadas controladas. Deja tu nombre, correo y WhatsApp de 10 dígitos en la tarjeta de invitación para recibir tu turno.'
-          };
+        if (typeof window.__kineticResolveConciergeWebReply === 'function') {
+          return window.__kineticResolveConciergeWebReply(rawQ, lang, 'landing');
         }
         return {
           ctaRole: 'atleta',
-          text: en
+          text: lang === 'en'
             ? 'Kinetic unites 230+ fitness, court and recovery disciplines on one pass — with 3D spot selection before leaving home, four progression pillars, reward chests and community.'
             : 'Kinetic conecta más de 230 disciplinas deportivas y de recuperación bajo un solo pase digital: reserva tu lugar exacto en 3D, sube de nivel en cuatro pilares y desbloquea cofres con premios.'
         };
       }
 
-      function renderConciergeStream(streamEl, isTyping) {
-        if (!streamEl) return;
-        streamEl.textContent = '';
-        state.chat.forEach(function (msg) {
-          var b = document.createElement('div');
-          b.className = 'c-msg ' + (msg.from === 'user' ? 'user' : 'ai');
-          var p = document.createElement('div');
-          p.textContent = msg.text;
-          b.appendChild(p);
-          if (msg.ctaRole) {
-            var cta = document.createElement('button');
-            cta.type = 'button';
-            cta.className = 'btn-pill btn-cyan';
-            cta.style.cssText = 'margin-top:10px;padding:9px 16px;font-size:12px;';
-            cta.textContent = I18N[state.lang].wlSubmit;
-            cta.addEventListener('click', function () {
-              closeSheet();
-              selectRole(msg.ctaRole);
-              document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
-            });
-            b.appendChild(cta);
-          }
-          streamEl.appendChild(b);
-        });
-        if (isTyping) {
-          var tw = document.createElement('div');
-          tw.className = 'c-msg ai';
-          tw.innerHTML = '<div class="c-typing"><span></span><span></span><span></span></div>';
-          streamEl.appendChild(tw);
+      function openConciergeSheet(focusOrigin) {
+        if (typeof window.__kineticOpenUnifiedConcierge === 'function') {
+          window.__kineticOpenUnifiedConcierge({
+            overlayId: 'sheetOverlay', tagId: 'sheetTag', titleId: 'sheetTitle', bodyId: 'sheetBody',
+            lang: state.lang, ctx: 'landing', ctaClass: 'btn-pill btn-cyan', focusOrigin: focusOrigin,
+            onOpen: function (origin) { if (origin) lastFocusedEl = origin; updateFabVisibility(); },
+            onCta: function (role) { closeSheet(); selectRole(role); document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' }); }
+          });
+          return;
         }
-        streamEl.scrollTop = streamEl.scrollHeight;
-      }
-
-      function openConciergeSheet() {
         var isEn = state.lang === 'en';
         sheetTag.textContent = isEn ? 'SMART CONCIERGE 24/7' : 'CONCIERGE INTELIGENTE 24/7';
         sheetTitle.innerHTML = isEn ? '<span class="tone-bright">Ask</span> <span class="tone-titanium">Kinetic.</span>' : '<span class="tone-bright">Pregunta a</span> <span class="tone-titanium">Kinetic.</span>';
-        if (state.chat.length === 0) {
-          state.chat.push({
-            from: 'ai',
-            text: isEn
-              ? 'Welcome to Kinetic Concierge. Ask about +230 disciplines, 3D spot selection, levels & reward chests, or how founding clubs join.'
-              : 'Bienvenido al Concierge de Kinetic. Pregúntame sobre las +230 disciplinas, cómo elegir tu lugar en 3D, niveles y cofres con premios o cómo sumar tu sede.'
-          });
-        }
-        var chips = isEn
-          ? [['What is Kinetic?', 'What is Kinetic?'], ['3D Selection', 'How does 3D spot selection work?'], ['Level & Chests', 'How do levels and reward chests work?'], ['I Own a Club or Clinic', 'I own a club or clinic']]
-          : [['¿Qué es Kinetic?', '¿Qué es Kinetic?'], ['Selección 3D', '¿Cómo funciona la selección 3D?'], ['Nivel y Cofres', '¿Cómo funcionan los niveles y cofres con premios?'], ['Tengo un Club o Consultorio', 'Tengo un club o consultorio']];
-
         sheetBody.textContent = '';
-        var chipsRow = document.createElement('div');
-        chipsRow.className = 'concierge-chips';
-        var streamEl = document.createElement('div');
-        streamEl.className = 'concierge-stream';
-        var formEl = document.createElement('form');
-        formEl.className = 'concierge-form';
-        var inputEl = document.createElement('input');
-        inputEl.type = 'text';
-        inputEl.className = 'concierge-input';
-        inputEl.placeholder = isEn ? 'Ask anything...' : 'Escribe tu pregunta...';
-        var sendBtn = document.createElement('button');
-        sendBtn.type = 'submit';
-        sendBtn.className = 'concierge-send';
-        sendBtn.setAttribute('aria-label', isEn ? 'Send' : 'Enviar');
-        sendBtn.textContent = '↑';
-        formEl.appendChild(inputEl);
-        formEl.appendChild(sendBtn);
-
-        function sendQuery(rawTxt) {
-          var q = String(rawTxt || '').trim();
-          if (!q || state.conciergeTyping) return;
-          var reqSeq = (state.conciergeSeq || 0) + 1;
-          state.conciergeSeq = reqSeq;
-          state.chat.push({ from: 'user', text: q });
-          inputEl.value = '';
-          renderConciergeStream(streamEl, true);
-          var reply = resolveConciergeAI(q, state.lang);
-          var finished = false;
-          var done = function (textOut) {
-            if (finished) return;
-            finished = true;
-            state.conciergeTyping = null;
-            if (reqSeq !== state.conciergeSeq) return;
-            state.chat.push({ from: 'ai', text: textOut || reply.text, ctaRole: reply.ctaRole });
-            renderConciergeStream(streamEl, false);
-          };
-          state.conciergeTyping = setTimeout(function () { done(reply.text); }, 6400);
-          if (typeof window.__kineticAskConciergeCloud === 'function') {
-            window.__kineticAskConciergeCloud(q, state.lang).then(function (cloudTxt) {
-              if (reqSeq !== state.conciergeSeq) return;
-              if (state.conciergeTyping) clearTimeout(state.conciergeTyping);
-              done(cloudTxt || reply.text);
-            }).catch(function () {
-              if (reqSeq !== state.conciergeSeq) return;
-              if (state.conciergeTyping) clearTimeout(state.conciergeTyping);
-              done(reply.text);
-            });
-          } else {
-            clearTimeout(state.conciergeTyping);
-            state.conciergeTyping = setTimeout(function () { done(reply.text); }, 320);
-          }
-        }
-
-        chips.forEach(function (c) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'concierge-chip';
-          btn.textContent = c[0];
-          btn.addEventListener('click', function () { sendQuery(c[1]); });
-          chipsRow.appendChild(btn);
-        });
-        formEl.addEventListener('submit', function (ev) { ev.preventDefault(); sendQuery(inputEl.value); });
-
-        sheetBody.appendChild(chipsRow);
-        sheetBody.appendChild(streamEl);
-        sheetBody.appendChild(formEl);
-        renderConciergeStream(streamEl, false);
+        var p = document.createElement('p');
+        p.style.cssText = 'font-size:14px;color:var(--text-sec);line-height:1.6;margin:12px 0;';
+        p.textContent = resolveConciergeAI('', state.lang).text;
+        sheetBody.appendChild(p);
         if (document.activeElement) lastFocusedEl = document.activeElement;
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
         updateFabVisibility();
-        requestAnimationFrame(function () { inputEl.focus(); });
       }
       document.querySelectorAll('[data-detail]').forEach(function (el) {
         el.addEventListener('click', function () { openDetailSheet(el.getAttribute('data-detail')); });
       });
-      document.getElementById('conciergeFab').addEventListener('click', openConciergeSheet);
-      document.getElementById('drawerConciergeBtn').addEventListener('click', function () { setDrawer(false); openConciergeSheet(); });
+      var hConc = document.getElementById('headerConciergeBtn');
+      if (hConc) hConc.addEventListener('click', function () { openConciergeSheet(hConc); });
+      document.getElementById('conciergeFab').addEventListener('click', function () { openConciergeSheet(document.getElementById('conciergeFab')); });
+      document.getElementById('drawerConciergeBtn').addEventListener('click', function () { setDrawer(false); openConciergeSheet(menuOpenBtnEl); });
       document.getElementById('sheetCloseBtn').addEventListener('click', closeSheet);
       overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSheet(); });
       document.addEventListener('keydown', function (e) {
@@ -2212,8 +2066,13 @@
         document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
       });
       document.getElementById('heroBtnClub').addEventListener('click', function () {
-        selectRole('club');
-        document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+        try {
+          if (window.top && window.top !== window && window.top.location.origin === window.location.origin) {
+            window.top.location.href = '/socios';
+            return;
+          }
+        } catch (_) {}
+        window.location.href = '/socios';
       });
 
       // Envío Real a Supabase (public.fundadores_waitlist con opt-in verificable LFPDPPP/TCPA)
@@ -2240,6 +2099,15 @@
         consentEl.addEventListener('change', syncConsentUi);
         syncConsentUi();
       }
+      ['regName', 'regBizDetail', 'regEmail', 'regWhatsapp'].forEach(function (fid) {
+        var fEl = document.getElementById(fid);
+        if (fEl) {
+          fEl.addEventListener('input', function () {
+            var eEl = document.getElementById('formErr');
+            if (eEl && eEl.style.display !== 'none') { eEl.style.display = 'none'; eEl.textContent = ''; }
+          });
+        }
+      });
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (state.busy) return;
@@ -2498,6 +2366,7 @@
       });
     })();
   </script>
+  <script src="/kinetic-concierge-web.js" defer></script>
   <script src="/kinetic-landing-v286-ola6.js" defer></script>
   <script src="/kinetic-landing-v297-ola2b.js" defer></script>
 </body>
