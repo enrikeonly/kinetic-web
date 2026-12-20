@@ -9,19 +9,19 @@
     stEl.textContent =
       '.sf-dial-wrap{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12)}' +
       '.sf-dial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}' +
-      '.sf-dial-card{background:#0B0E16;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:12px;text-align:center}' +
+      '.sf-dial-card{background:var(--surface,#0B0E16);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:12px;text-align:center}' +
       '.sf-dial-card svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}' +
       '.sf-needle{transition:transform 520ms cubic-bezier(0.22,1,0.36,1)}' +
-      '.sf-dial-title{font-size:13px;font-weight:700;color:#CBD5E1;margin-bottom:4px}' +
-      '.sf-dial-val{font-size:20px;font-weight:800;color:#00F0FF;font-variant-numeric:tabular-nums}' +
-      '.sf-dial-sub{font-size:12px;color:#94A3B8;margin-top:2px}' +
+      '.sf-dial-title{font-size:13px;font-weight:700;color:var(--text-sec,#CBD5E1);margin-bottom:4px}' +
+      '.sf-dial-val{font-size:20px;font-weight:800;color:var(--cyan,#00F0FF);font-variant-numeric:tabular-nums}' +
+      '.sf-dial-sub{font-size:12px;color:var(--text-muted,#94A3B8);margin-top:2px}' +
       '.sf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}' +
-      '.sf-step-btn{padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:#121726;color:#E2E8F0;font-weight:700;font-size:14px;text-align:left;min-height:44px}' +
-      '.sf-step-btn[aria-pressed="true"]{background:#24113E;color:#E9D5FF;border-color:#A855F7;box-shadow:0 0 0 1px rgba(168,85,247,0.35)}' +
-      '.sf-story-box{background:#121726;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:14px}' +
+      '.sf-step-btn{padding:11px 12px;border-radius:12px;border:1px solid var(--border,rgba(255,255,255,0.16));background:var(--surface-2,#121726);color:var(--text-sec,#E2E8F0);font-weight:700;font-size:14px;text-align:left;min-height:44px}' +
+      '.sf-step-btn[aria-pressed="true"]{background:rgba(168,85,247,0.18);color:var(--purple-aaa,#E9D5FF);border-color:var(--purple,#A855F7);box-shadow:0 0 0 1px rgba(168,85,247,0.35)}' +
+      '.sf-story-box{background:var(--surface-2,#121726);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:14px}' +
       '.sf-story-box svg{width:100%;height:auto;display:block}' +
       '.sf-bar{transition:width 420ms cubic-bezier(0.22,1,0.36,1),opacity 300ms ease}' +
-      '.sf-story-cap{margin-top:10px;font-size:14px;color:#E2E8F0}' +
+      '.sf-story-cap{margin-top:10px;font-size:14px;color:var(--text-sec,#E2E8F0)}' +
       '@media (max-width:720px){.sf-dial-grid,.sf-steps{grid-template-columns:1fr}}' +
       '@media (prefers-reduced-motion:reduce){.sf-needle,.sf-bar{transition:none!important}}';
     document.head.appendChild(stEl);
@@ -40,8 +40,8 @@
       s2Btn: '2. Apartado 40/60 + QR 60s',
       s3Btn: '3. Dispersión SPEI Miércoles',
       s1Cap: 'Paso 1: Publicas únicamente lugares vacíos a $0.00 MXN de renta fija mensual y paridad exacta 1 KC = $1.00 MXN.',
-      s2Cap: 'Paso 2: El atleta asegura 40% en Escrow al reservar y libera 60% al escanear su pase QR dinámico de 60s en recepción.',
-      s3Cap: 'Paso 3: Cada domingo 23:59 cierra el corte y el miércoles recibes tu neto vía SPEI (75/25 Lista · 80/20* Fundadoras/Promo 3m).',
+      s2Cap: 'Paso 2: El atleta asegura 40% al reservar y libera 60% al escanear su Llave QR dinámica de 60s (hasta 24h offline).',
+      s3Cap: 'Paso 3: Cada domingo 23:59 cierra el corte y el miércoles recibes tu neto vía SPEI (Programa 12×12 Fundadoras 80/20 · Lista 75/25).',
       clubLbl: '75/25 Lista · 80% Fundadoras',
       feeLbl: '25% Lista · 20% Fundadoras',
       escLbl: '40% Escrow Reserva',
@@ -59,8 +59,8 @@
       s2Btn: '2. 40/60 Escrow + 60s QR',
       s3Btn: '3. Wednesday SPEI Payout',
       s1Cap: 'Step 1: List only fillable off-peak spots at $0.00 MXN monthly subscription and direct 1 KC = $1.00 MXN parity.',
-      s2Cap: 'Step 2: Athletes lock 40% in Escrow upon booking and unlock 60% on arrival by scanning a 60s dynamic QR pass.',
-      s3Cap: 'Step 3: Weekly cutoff runs Sunday 23:59 and your net settles via SPEI every Wednesday (75/25 List · 80/20* Founding/3m Promo).',
+      s2Cap: 'Step 2: Athletes lock 40% upon booking and unlock 60% on arrival via a 60s dynamic QR pass (up to 24h offline).',
+      s3Cap: 'Step 3: Weekly cutoff runs Sunday 23:59 and net settles via SPEI every Wednesday (12×12 Founding 80/20 · 75/25 List).',
       clubLbl: '75/25 List · 80% Founding',
       feeLbl: '25% List · 20% Founding',
       escLbl: '40% Booking Escrow',
@@ -100,8 +100,8 @@
       '<text x="110" y="22" fill="#94A3B8" font-size="9.5" font-weight="700" text-anchor="middle">50%</text>' +
       '<text x="194" y="118" fill="#94A3B8" font-size="9.5" font-weight="700" text-anchor="end">100%</text>' +
       '<g id="sfNeedle' + idx + '" class="sf-needle" style="transform:rotate(-90deg);transform-origin:110px 106px;">' +
-      '<polygon points="107,106 113,106 110,44" fill="#FFFFFF" />' +
-      '<circle cx="110" cy="106" r="7" fill="#00F0FF" stroke="#050505" stroke-width="2" />' +
+      '<polygon points="107,106 113,106 110,44" fill="var(--text,#FFFFFF)" />' +
+      '<circle cx="110" cy="106" r="7" fill="var(--cyan,#00F0FF)" stroke="var(--bg,#050505)" stroke-width="2" />' +
       '</g></svg>' +
       '<div class="sf-dial-val" id="' + valId + '">$0 MXN</div>' +
       '<div class="sf-dial-sub" data-sf-txt="d' + idx + 'Sub">' + sub + '</div>' +
@@ -136,12 +136,12 @@
       '<button type="button" class="sf-step-btn" data-sf-step="3" aria-pressed="false" data-sf-txt="s3Btn">' + c.s3Btn + '</button>' +
       '</div>' +
       '<div class="sf-story-box"><svg viewBox="0 0 640 148" role="img" aria-label="Flujo unitario 100 a 75/25 y 80/20">' +
-      '<text x="20" y="22" fill="#CBD5E1" font-size="11.5" font-weight="700" data-sf-svg="topLbl">' + c.escLbl + ' + ' + c.doorLbl + '</text>' +
+      '<text x="20" y="22" fill="var(--text-sec,#CBD5E1)" font-size="11.5" font-weight="700" data-sf-svg="topLbl">' + c.escLbl + ' + ' + c.doorLbl + '</text>' +
       '<rect id="sfBarEsc" class="sf-bar" x="20" y="32" width="240" height="28" rx="6" fill="#A855F7" />' +
       '<rect id="sfBarDoor" class="sf-bar" x="266" y="32" width="354" height="28" rx="6" fill="#00F0FF" />' +
       '<text x="140" y="50" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">40% Escrow</text>' +
       '<text x="443" y="50" fill="#050505" font-size="11.5" font-weight="800" text-anchor="middle">60% QR 60s</text>' +
-      '<text x="20" y="88" fill="#CBD5E1" font-size="11.5" font-weight="700" data-sf-svg="botLbl">100% → ' + c.clubLbl + ' / ' + c.feeLbl + '</text>' +
+      '<text x="20" y="88" fill="var(--text-sec,#CBD5E1)" font-size="11.5" font-weight="700" data-sf-svg="botLbl">100% → ' + c.clubLbl + ' / ' + c.feeLbl + '</text>' +
       '<rect id="sfBarClub" class="sf-bar" x="20" y="98" width="480" height="30" rx="6" fill="#4ADE80" />' +
       '<rect id="sfBarFee" class="sf-bar" x="506" y="98" width="114" height="30" rx="6" fill="#F59E0B" />' +
       '<text x="260" y="117" fill="#050505" font-size="12" font-weight="800" text-anchor="middle">75%–80% SPEI Club</text>' +
