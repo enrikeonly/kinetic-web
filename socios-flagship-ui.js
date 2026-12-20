@@ -14,8 +14,11 @@
       bullets: { es: ['Doble Ventana justa: cancelar >=72h (o en 5 min tras reservar) devuelve 100%; entre 72h y 4h aplican Perdones VIP; <4h o No-Show retiene 40% Escrow para tu sede.', '60% restante liberado al instante al escanear la Llave QR dinámica de 60s en recepción.', 'Respaldo con cola offline hasta 24h por si falla el Wi-Fi de tu sede.'],
         en: ['Fair Dual-Window rule: >=72h (or 5-min grace) cancels refund 100%; 72h–4h use VIP Forgiveness; <4h or No-Show retains 40% Escrow for your venue.', 'Remaining 60% unlocked instantly upon scanning the 60s dynamic QR Key at reception.', 'Built-in offline queue resilience up to 24h if venue Wi-Fi drops.'] } },
     'spei-weekly': { tag: { es: 'DISPERSIÓN SEMANAL SPEI', en: 'WEEKLY SPEI PAYOUTS' }, title: { es: 'Flujo bancario semanal trazable', en: 'Traceable weekly bank payouts' },
-      bullets: { es: ['Corte automático cada domingo 23:59 y depósito SPEI directo cada miércoles a tu CLABE verificada.', 'Estado de cuenta por sesión en PDF A4 sin cargos ocultos de pasarela.', 'Si tu sede ya cuenta con invitación activa, ingresa directo en /partner.'],
-        en: ['Automated Sunday 23:59 cutoff and direct Wednesday SPEI transfer to your verified CLABE.', 'Per-session A4 PDF statement with zero hidden gateway fees.', 'Venues with an active invitation sign in directly at /partner.'] } },
+      bullets: { es: ['Corte automático cada domingo 23:59 y depósito SPEI directo cada miércoles a tu CLABE verificada.', 'Estado de cuenta por sesión en PDF A4 sin cargos ocultos de pasarela.', 'Si tu sede ya cuenta con invitación activa, ingresa directo desde tu Portal de Socios.'],
+        en: ['Automated Sunday 23:59 cutoff and direct Wednesday SPEI transfer to your verified CLABE.', 'Per-session A4 PDF statement with zero hidden gateway fees.', 'Venues with an active invitation sign in directly from your Partner Portal.'] } },
+    'qr-offline': { tag: { es: 'LLAVE QR 60S + OFFLINE 24H', en: '60S QR KEY + 24H OFFLINE' }, title: { es: 'Check-in instantáneo sin filas ni hardware', en: 'Instant check-in with zero hardware' },
+      bullets: { es: ['La Llave QR dinámica rota cada 60 segundos y libera al instante el 60% pendiente al escanear en recepción.', 'Cola de respaldo offline hasta 24h por si cae la señal o Wi-Fi de tu sede.', 'Opera desde cualquier navegador móvil o tablet dentro del Portal de Socios.'],
+        en: ['Dynamic QR Keys rotate every 60 seconds and immediately unlock the remaining 60% at reception check-in.', 'Built-in 24h offline queue resilience if venue Wi-Fi or cellular signal drops.', 'Runs on any mobile browser or tablet inside your Partner Portal.'] } },
     'sim-detail': { tag: { es: 'DESGLOSE DEL SIMULADOR', en: 'SIMULATOR BREAKDOWN' }, title: { es: 'Cómo calculamos tu ingreso en horas valle', en: 'How off-peak recovered revenue works' },
       bullets: { es: ['Bruto semanal = (lugares valle × tarifa) + (inasistencias <4h × 40% Garantía No-Show).', 'Neto SPEI semanal y mensual = Bruto × 80% (Fundadoras 12×12 / Promo 3m) o 75% (Tarifa Lista), sin decimales ocultos.', 'La tarjeta Garantía 40% muestra el monto bruto reservado por inasistencias antes del reparto SPEI.'],
         en: ['Weekly gross = (off-peak spots × rate) + (no-shows <4h × 40% No-Show Shield).', 'Weekly & monthly net SPEI = Gross × 80% (12×12 Founding / 3-mo Promo) or 75% (List Rate).', 'The 40% Shield metric shows gross protected booking deposits prior to SPEI split.'] } },
@@ -174,6 +177,14 @@
     });
   }
 
+  function syncQuickLabels() {
+    var en = state.lang === 'en';
+    var qMap = { qZero: en ? '$0 Fixed' : '$0 Fijo', qEscrow: en ? '40/60 Escrow' : 'Escrow 40/60', qQr: en ? '60s QR' : 'QR 60s', qSpei: en ? '80/20 SPEI' : 'SPEI 80/20', qFound: en ? '12×12 Founding' : '12×12 Fundadoras' };
+    document.querySelectorAll('[data-sq-key]').forEach(function (node) {
+      var k = node.getAttribute('data-sq-key'); if (k && qMap[k]) node.textContent = qMap[k];
+    });
+  }
+
   function init() {
     var saved = 'dark';
     try {
@@ -182,7 +193,10 @@
       else if (st === 'system') saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       if (window.localStorage.getItem('@kinetic_language_v25') === 'en') state.lang = 'en';
     } catch (e) { void e; }
-    applyTheme(saved);
+    applyTheme(saved); syncQuickLabels();
+    if (typeof window.__kineticInitHeroCarousel === 'function') {
+      window.__kineticInitHeroCarousel({ imgId: 'sociosHeroImg', canvasId: 'sociosHeroCanvas', dotsId: 'sociosHeroDots', pauseId: 'sociosHeroPauseBtn', scenes: ['/hero/socios-1.jpg', '/hero/socios-2.jpg', '/hero/socios-3.jpg'] });
+    }
     var on = function (id, fn) { var el = byId(id); if (el) el.addEventListener('click', fn); };
     on('themeBtn', function () { applyTheme(state.theme === 'light' ? 'dark' : 'light'); });
     on('menuOpenBtn', function () { setDrawer(true); }); on('menuCloseBtn', function () { setDrawer(false); });
@@ -227,6 +241,7 @@
       state.lang = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
       if (typeof window.__kineticResetConciergeWebLog === 'function') window.__kineticResetConciergeWebLog();
       applyTheme(state.theme);
+      syncQuickLabels();
     });
   }
 

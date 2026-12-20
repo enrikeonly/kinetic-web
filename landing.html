@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link id="kineticFontsCss" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" media="print" />
+  <link rel="stylesheet" href="/kinetic-public-shell.css" />
   <style>
     :root {
       --bg: #050505;
@@ -46,9 +47,10 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
-    body { background: var(--bg); color: var(--white); max-width: 100%; overflow-x: hidden; line-height: 1.5; }
+    body { background: var(--bg); color: var(--white); max-width: 100%; overflow-x: clip; line-height: 1.5; }
+    main { overflow-x: hidden; }
     input, select, textarea { font-size: 16px !important; font-family: inherit; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a { color: inherit; text-decoration: none; }
@@ -66,72 +68,9 @@
     .font-display { font-family: 'Space Grotesk', 'Inter', -apple-system, sans-serif; }
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    /* Liquid Glass Topbar */
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 90; height: 64px;
-      background: rgba(5, 5, 5, 0.68);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; align-items: center;
-    }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .menu-btn {
-      width: 38px; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 16px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .menu-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 32px; height: 32px; border-radius: 9px; background: #050505;
-      border: 1px solid rgba(0, 240, 255, 0.28); overflow: hidden;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
-    }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-word { font-size: 15px; font-weight: 800; letter-spacing: 3.2px; color: var(--white); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .lang-pill {
-      padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-sec);
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .lang-pill:hover { border-color: var(--cyan); color: var(--white); }
-    .cta-mag {
-      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: var(--cyan); color: #050505;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-    .cta-mag:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(0, 240, 255, 0.45); }
-
-    /* Drawer Lateral estilo about.google */
-    .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 110; background: rgba(5, 5, 5, 0.72);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
-    }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 120;
-      background: rgba(9, 12, 18, 0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border-right: 1px solid var(--border); padding: 22px;
-      transform: translate3d(-104%, 0, 0); visibility: hidden; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .drawer.open { transform: translate3d(0, 0, 0); visibility: visible; }
-    .drawer-links { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; }
-    .drawer-link {
-      padding: 13px 14px; border-radius: 14px; font-size: 15px; font-weight: 600; color: var(--text-sec);
-      display: flex; align-items: center; justify-content: space-between;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .drawer-link:hover { background: rgba(255, 255, 255, 0.06); color: var(--white); }
-
     /* Hero Full-Bleed (Google + Xbox) */
     .hero {
-      position: relative; min-height: min(76vh, 690px); padding: 96px 0 38px;
+      position: relative; min-height: min(76vh, 690px); padding: 42px 0 38px;
       display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06); touch-action: pan-y; user-select: none;
     }
@@ -501,11 +440,6 @@
       --titanium: #475569;
       --text-sec: #334155;
     }
-    html[data-theme="light"] .topbar { background: rgba(244, 247, 251, 0.9); border-bottom-color: rgba(15, 23, 42, 0.12); }
-    html[data-theme="light"] .menu-btn,
-    html[data-theme="light"] .lang-pill,
-    html[data-theme="light"] .topbar-nav-link { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.14); color: #0F172A; }
-    html[data-theme="light"] .drawer,
     html[data-theme="light"] .sheet-box,
     html[data-theme="light"] .waitlist-card,
     html[data-theme="light"] .concierge-fab { background: #FFFFFF; color: #0F172A; border-color: rgba(15, 23, 42, 0.16); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }
@@ -529,8 +463,7 @@
     html[data-theme="light"] .sculpture-stage {
       background: radial-gradient(circle at 50% 45%, rgba(0, 107, 130, 0.12), rgba(109, 40, 217, 0.06) 45%, #EAF0F8 78%);
     }
-    html[data-theme="light"] .btn-cyan,
-    html[data-theme="light"] .cta-mag { background: #006B82; color: #FFFFFF; }
+    html[data-theme="light"] .btn-cyan { background: #006B82; color: #FFFFFF; }
     html[data-theme="light"] .btn-purple { background: rgba(109, 40, 217, 0.12); color: #4C1D95; border-color: rgba(109, 40, 217, 0.42); }
     html[data-theme="light"] .field-input,
     html[data-theme="light"] .concierge-input { background: #F8FAFC; color: #0F172A; border-color: rgba(15, 23, 42, 0.2); }
@@ -543,14 +476,6 @@
     html[data-theme="light"] .inst-card,
     html[data-theme="light"] .demo-result-card,
     html[data-theme="light"] .b2c-result-card { background: #FFFFFF; border-color: rgba(15, 23, 42, 0.14); }
-
-    .topbar-links { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
-    .topbar-nav-link {
-      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      color: var(--text-sec); border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: border-color 0.2s ease, color 0.2s ease; white-space: nowrap;
-    }
-    .topbar-nav-link.active, .topbar-nav-link:hover { border-color: var(--cyan); color: var(--white); }
 
     /* Secciones Flagship: Mini-Demo 3D + Simulador B2C 2 Pasos + Tarjetas + Institucional */
     .showcase-section { padding: 54px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
@@ -636,7 +561,6 @@
     .inst-card-desc { font-size: 13.5px; color: var(--text-sec); line-height: 1.48; }
 
     @media (max-width: 960px) {
-      .topbar-links { display: none; }
       .demo-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 840px) {
@@ -644,15 +568,23 @@
       .sculpture-card.card-wide { grid-column: auto; min-height: 380px; }
       .quick-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
       .quick-label { font-size: 10.5px; }
-      .cta-mag { padding: 8px 12px; font-size: 11px; }
     }
     @media (max-width: 767px) {
       .waitlist-section { padding: 36px 0 84px; }
       .concierge-fab { display: none !important; }
-      .hc-lbl { display: none; }
+      .b2c-compact-card { padding: 14px; }
+      .b2c-compact-card .section-title { font-size: 22px; margin-bottom: 4px; }
+      .b2c-compact-card .section-sub { font-size: 12.5px; margin-bottom: 8px; }
+      .b2c-compact-card .demo-layout { gap: 10px; margin-top: 8px; }
+      .b2c-panel { padding: 12px; gap: 8px; }
+      .b2c-result-card { padding: 12px 14px; gap: 7px; }
+      .b2c-compact-card .btn-pill { padding: 11px 16px; width: 100%; }
+    }
+    @media (max-width: 580px) {
+      .hero-sub { font-size: 15px; margin-bottom: 22px; }
     }
     @media (max-width: 520px) {
-      .showcase-card { padding: 18px 16px; }
+      .showcase-card { padding: 16px 14px; }
       .demo-stage-wrap { padding: 14px 10px; }
       .demo-grid-3d { transform: perspective(820px) rotateX(12deg) rotateZ(-2deg); gap: 8px; padding: 8px 2px; }
       .demo-st-lbl { font-size: 11.5px; }
@@ -662,90 +594,19 @@
     @media (max-width: 720px) {
       #navPartnersBtn, #navLoginBtn { display: none !important; }
     }
-    @media (max-width: 580px) {
-      .topbar-inner { padding: 0 12px; gap: 10px; }
-      .topbar-left { gap: 8px; min-width: 0; }
-      .menu-btn { width: 32px; height: 32px; font-size: 14px; flex-shrink: 0; }
-      .brand { gap: 7px; min-width: 0; }
-      .brand-mark { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; }
-      .brand-word { font-size: 12px; letter-spacing: 1.5px; margin-right: 4px; }
-      .topbar-right { gap: 6px; flex-shrink: 0; }
-      .lang-pill { padding: 6px 8px; font-size: 10px; letter-spacing: 0.3px; white-space: nowrap; flex-shrink: 0; }
-      .cta-mag { padding: 6px 10px; font-size: 10px; letter-spacing: 0; white-space: nowrap; flex-shrink: 0; }
-    }
     @media (max-width: 480px) {
       .seg-row { grid-template-columns: 1fr; }
       .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (max-width: 400px) {
-      .topbar-inner { padding: 0 10px; gap: 6px; }
-      .brand-word { font-size: 11px; letter-spacing: 1.2px; margin-right: 2px; }
-      .topbar-right { gap: 5px; }
-      .lang-pill { padding: 5px 6px; font-size: 9.5px; }
-      .cta-mag { padding: 5px 8px; font-size: 9.5px; }
-    }
     @media (max-width: 360px) {
-      .topbar-inner { padding: 0 8px; gap: 5px; }
-      .brand-word { font-size: 10.5px; letter-spacing: 1px; margin-right: 1px; }
-      .cta-mag { padding: 5px 7px; font-size: 9px; }
+      .hero-title { font-size: 32px; }
     }
   </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link" data-i18n="skipMain">Saltar al contenido principal</a>
-  <!-- BARRA SUPERIOR LIQUID GLASS -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-left">
-        <button type="button" id="menuOpenBtn" class="menu-btn" aria-label="Abrir menú de navegación" aria-controls="navDrawer" aria-expanded="false">☰</button>
-        <a href="#hero" class="brand" aria-label="Kinetic — Inicio">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="/kinetic-mark.png" alt="" aria-hidden="true" width="32" height="32" />
-          </span>
-          <span class="brand-word font-display">KINETIC</span>
-        </a>
-        <nav class="topbar-links" aria-label="Rutas públicas Kinetic">
-          <a href="/" target="_top" class="topbar-nav-link active" data-i18n="navAth">Atletas</a>
-          <a href="/socios" target="_top" class="topbar-nav-link" data-i18n="navSoc">Clubes y Especialistas</a>
-          <a href="/corporativo" target="_top" class="topbar-nav-link" data-i18n="navCorp">Corporativo</a>
-        </nav>
-      </div>
-      <div class="topbar-right">
-        <button type="button" id="headerConciergeBtn" class="lang-pill" aria-label="Abrir asistente Concierge 24/7">✦ <span class="hc-lbl" data-i18n="conciergeBtn">Concierge</span></button>
-        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-        <button type="button" id="langBtn" class="lang-pill" aria-label="Cambiar idioma a inglés">ES | EN</button>
-        <a href="#waitlist" id="navCtaBtn" class="cta-mag" style="white-space:nowrap;" data-i18n="navCta">Acceso Anticipado</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- DRAWER LATERAL ESTILO ABOUT.GOOGLE -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="navDrawer" class="drawer" aria-label="Navegación principal" aria-hidden="true">
-    <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <span class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="/kinetic-mark.png" alt="" aria-hidden="true" width="32" height="32" />
-          </span>
-          <span class="brand-word font-display">KINETIC</span>
-        </span>
-        <button type="button" id="menuCloseBtn" class="menu-btn" aria-label="Cerrar menú">✕</button>
-      </div>
-      <nav class="drawer-links" aria-label="Enlaces de sección">
-        <a href="#hero" class="drawer-link" data-close-drawer><span data-i18n="dHome">Inicio</span><span aria-hidden="true">›</span></a>
-        <a href="#demo3d" class="drawer-link" data-close-drawer><span data-i18n="dDemo3d">Demo Espacial 3D</span><span aria-hidden="true">›</span></a>
-        <a href="#simulador-b2c" class="drawer-link" data-close-drawer><span data-i18n="dSimB2c">Arma tu Mes</span><span aria-hidden="true">›</span></a>
-        <a href="#institucional" class="drawer-link" data-close-drawer><span data-i18n="dManifesto">Misión y Principios</span><span aria-hidden="true">›</span></a>
-        <a href="#disciplines" class="drawer-link" data-close-drawer><span data-i18n="dDisc">Disciplinas</span><span aria-hidden="true">›</span></a>
-        <a href="#waitlist" class="drawer-link" data-close-drawer><span data-i18n="dInvite">Acceso Anticipado</span><span aria-hidden="true">›</span></a>
-        <a href="/socios" target="_top" class="drawer-link"><span data-i18n="navSoc">Clubes y Especialistas</span><span aria-hidden="true">↗</span></a>
-        <a href="/corporativo" target="_top" class="drawer-link"><span data-i18n="navCorp">Corporativo</span><span aria-hidden="true">↗</span></a>
-        <button type="button" id="drawerConciergeBtn" class="drawer-link"><span data-i18n="dConcierge">Concierge 24/7</span><span aria-hidden="true">✦</span></button>
-      </nav>
-    </div>
-    <div style="font-size:12px;color:var(--titanium);">@kinetic.mex • KINETIC</div>
-  </aside>
+  <div id="kineticShellMount" data-route="landing"></div>
+  <script src="/kinetic-public-shell.js"></script>
 
   <main id="mainContent">
     <!-- HERO CINEMATOGRÁFICO FULL-BLEED -->
@@ -1031,42 +892,46 @@
     <!-- SIMULADOR B2C EN 2 PASOS -->
     <section id="simulador-b2c" class="showcase-section">
       <div class="container">
-        <div class="showcase-card">
+        <div class="showcase-card b2c-compact-card">
           <span class="showcase-eyebrow" data-i18n="b2cEyebrow">TU PLAN IDEAL EN 2 PASOS</span>
-          <h2 class="section-title font-display" style="margin-bottom:6px" data-i18n-html="b2cTitle">
+          <h2 class="section-title font-display" style="margin-bottom:4px" data-i18n-html="b2cTitle">
             <span class="tone-bright">Diseña tu ritmo</span> <span class="tone-titanium">de entrenamiento.</span>
           </h2>
           <p class="section-sub" data-i18n="b2cSub">Elige cuántos días entrenas y qué disciplinas prefieres. Recomendamos el nivel que más te conviene.</p>
           <div class="demo-layout">
             <div class="b2c-panel">
-              <div class="b2c-step-lbl" data-i18n="b2cFreqLbl">1. ¿Cuántos días entrenas por semana?</div>
-              <div class="chip-wrap">
-                <button type="button" class="chip-btn" data-b2c-freq="1" aria-pressed="false" data-i18n="b2cF1">1 día</button>
-                <button type="button" class="chip-btn" data-b2c-freq="2" aria-pressed="false" data-i18n="b2cF2">2 días</button>
-                <button type="button" class="chip-btn active" data-b2c-freq="3" aria-pressed="true" data-i18n="b2cF3">3 días</button>
-                <button type="button" class="chip-btn" data-b2c-freq="4" aria-pressed="false" data-i18n="b2cF4">4 días</button>
-                <button type="button" class="chip-btn" data-b2c-freq="5" aria-pressed="false" data-i18n="b2cF5">5+ días</button>
-              </div>
-              <div class="b2c-step-lbl" data-i18n="b2cDiscLbl">2. ¿Qué estilo prefieres?</div>
-              <div class="chip-wrap">
-                <button type="button" class="chip-btn active" data-b2c-disc="pilates" aria-pressed="true">Pilates</button>
-                <button type="button" class="chip-btn active" data-b2c-disc="padel" aria-pressed="true" data-i18n="b2cD2">Pádel</button>
-                <button type="button" class="chip-btn" data-b2c-disc="boxeo" aria-pressed="false" data-i18n="b2cD3">Boxeo</button>
-                <button type="button" class="chip-btn" data-b2c-disc="fuerza" aria-pressed="false" data-i18n="b2cD4">Fuerza</button>
-                <button type="button" class="chip-btn" data-b2c-disc="recovery" aria-pressed="false" data-i18n="b2cD5">Recuperación</button>
+              <div class="b2c-select-grid">
+                <div class="b2c-select-col">
+                  <label id="b2cDiscLblEl" for="b2cDiscSelect" class="b2c-step-lbl">1. Disciplina</label>
+                  <select id="b2cDiscSelect" class="k-select" aria-labelledby="b2cDiscLblEl">
+                    <option value="pilates">Pilates Reformer</option>
+                  </select>
+                </div>
+                <div class="b2c-select-col">
+                  <label id="b2cFreqLblEl" for="b2cFreqSelect" class="b2c-step-lbl">2. Días / sem</label>
+                  <select id="b2cFreqSelect" class="k-select" aria-labelledby="b2cFreqLblEl">
+                    <option value="1">1 día</option>
+                    <option value="2" selected>2 días</option>
+                    <option value="3">3 días</option>
+                    <option value="4">4 días</option>
+                    <option value="5">5 días</option>
+                    <option value="6">6 días</option>
+                    <option value="7">7 días</option>
+                  </select>
+                </div>
               </div>
             </div>
             <div class="b2c-result-card">
               <div class="demo-res-head">
                 <div>
-                  <span class="showcase-eyebrow" style="margin-bottom:4px" data-i18n="b2cRecEyebrow">MEMBRESÍA RECOMENDADA</span>
-                  <div id="b2cRecTier" class="demo-res-title font-display" style="font-size:24px;">Platinum · Leyenda VIP</div>
+                  <span class="showcase-eyebrow" style="margin-bottom:2px" data-i18n="b2cRecEyebrow">MEMBRESÍA RECOMENDADA</span>
+                  <div id="b2cRecTier" class="demo-res-title font-display" style="font-size:21px;">Silver · Atleta Frecuente</div>
                 </div>
                 <button type="button" class="plus-circle" data-detail="b2c-breakdown" aria-label="Ver planes oficiales y desglose 1 KC = $1 MXN" aria-haspopup="dialog">+</button>
               </div>
-              <div id="b2cMonthlyTotal" class="font-display" style="font-size:26px;font-weight:800;color:var(--cyan);">$3,600 MXN / mes · 3,600 KC</div>
-              <p id="b2cMetaLine" class="demo-res-sub">12 sesiones al mes · ~4,800 KC ritmo est. · Top-Up opcional 1:1 (0% comisión): +1,200 KC</p>
-              <p id="b2cVipSummary" class="b2c-perk-line">3,600 KC íntegros · 3 Perdones flexibles (72h–4h) · 20% Flash · 1 Escudo de Racha gratis/mes.</p>
+              <div id="b2cMonthlyTotal" class="font-display" style="font-size:22px;font-weight:800;color:var(--cyan);">$1,549 MXN / mes · 1,500 KC</div>
+              <p id="b2cMetaLine" class="demo-res-sub">8 sesiones al mes · ~2,000 KC ritmo est. · Top-Up opcional 1:1 (0% comisión): +500 KC</p>
+              <p id="b2cVipSummary" class="b2c-perk-line">1,500 KC al mes · 1 Perdón flexible (72h–4h) · 10% Flash · 1 Escudo de Racha gratis/mes.</p>
               <p class="b2c-human-note" data-i18n="b2cHumanNote">Pruébalo sin ataduras y cancela cuando quieras · Incluye 1 Escudo de Racha gratis/mes.</p>
               <button type="button" id="b2cWaitlistBtn" class="btn-pill btn-cyan" data-i18n="demoCta">Apartar lugar en Acceso Anticipado ›</button>
             </div>

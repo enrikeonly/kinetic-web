@@ -11,11 +11,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=298" />
+  <link rel="stylesheet" href="/kinetic-public-shell.css" />
   <style>
     :root { --bg: #050505; --surface: #090C12; --surface-2: #121726; --border: rgba(255, 255, 255, 0.14); --border-hi: rgba(255, 255, 255, 0.24); --purple: #A855F7; --purple-aaa: #E9D5FF; --cyan: #00F0FF; --green: #00FF66; --text: #FFFFFF; --text-sec: #CBD5E1; --text-muted: #8E9BB0; --danger-bg: #2A0D14; --danger-fg: #FCA5A5; --radius: 24px; }
     html[data-theme="light"] { --bg: #F4F7FB; --surface: #FFFFFF; --surface-2: #F1F5F9; --border: rgba(15, 23, 42, 0.16); --border-hi: rgba(15, 23, 42, 0.26); --purple: #6D28D9; --purple-aaa: #4C1D95; --cyan: #005A6E; --green: #047857; --text: #0F172A; --text-sec: #334155; --text-muted: #475569; --danger-bg: #FEF2F2; --danger-fg: #991B1B; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--bg); color: var(--text); max-width: 100%; overflow-x: hidden; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html, body { background: var(--bg); color: var(--text); max-width: 100%; overflow-x: clip; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    main { overflow-x: hidden; }
     input, button, select { font-family: inherit; font-size: 16px; }
     button { border: none; background: none; color: inherit; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
@@ -26,35 +28,13 @@
     .spotlight { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.85; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 18%), rgba(168, 85, 247, 0.14), rgba(0, 240, 255, 0.05) 36%, transparent 68%); }
     @media (prefers-reduced-motion: reduce) { .spotlight { display: none; } }
     .wrap { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
-    .topbar { position: sticky; top: 0; z-index: 90; height: 64px; background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); display: flex; align-items: center; }
-    html[data-theme="light"] .topbar { background: rgba(244, 247, 251, 0.92); }
-    .topbar-in { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; gap: 8px; }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .topbar-right { flex-shrink: 0; }
-    .menu-btn { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); font-size: 16px; flex-shrink: 0; }
-    html[data-theme="light"] .menu-btn, html[data-theme="light"] .lang-pill { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.16); color: #0F172A; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: #050505; border: 1px solid rgba(0, 240, 255, 0.3); overflow: hidden; flex-shrink: 0; }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-word { font-size: 14px; font-weight: 800; letter-spacing: 2.8px; }
-    .topbar-links { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
-    .topbar-nav-link { padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--text-sec); border: 1px solid var(--border); white-space: nowrap; }
-    .topbar-nav-link.active, .topbar-nav-link:hover { border-color: var(--cyan); color: var(--text); }
-    .lang-pill { padding: 7px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sec); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
-    .cta-mag { padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--cyan); color: #050505; white-space: nowrap; }
-    html[data-theme="light"] .cta-mag, html[data-theme="light"] .btn-cyan { background: #005A6E; color: #FFFFFF; border-bottom-color: #003E4D; }
-    .drawer-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(5, 5, 5, 0.72); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); z-index: 120; background: var(--surface); border-right: 1px solid var(--border); padding: 22px; transform: translate3d(-104%, 0, 0); visibility: hidden; transition: transform 0.28s ease, visibility 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; }
-    .drawer.open { transform: translate3d(0, 0, 0); visibility: visible; }
-    .drawer-links { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; }
-    .drawer-link { padding: 13px 14px; border-radius: 14px; font-size: 15px; font-weight: 600; color: var(--text-sec); display: flex; align-items: center; justify-content: space-between; }
-    .drawer-link:hover { background: var(--surface-2); color: var(--text); }
-    main { padding: 26px 0 40px; display: flex; flex-direction: column; gap: 24px; }
-    .hero { background: radial-gradient(circle at 80% 15%, rgba(0, 240, 255, 0.14), transparent 45%), var(--surface); border: 1px solid var(--border); border-top-color: var(--border-hi); border-radius: 28px; padding: 28px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 54px rgba(0, 0, 0, 0.42); }
+    html[data-theme="light"] .btn-cyan { background: #005A6E; color: #FFFFFF; border-bottom-color: #003E4D; }
+    main { padding: 18px 0 40px; display: flex; flex-direction: column; gap: 18px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-top-color: var(--border-hi); border-radius: 28px; padding: 24px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 54px rgba(0, 0, 0, 0.42); }
     html[data-theme="light"] .hero, html[data-theme="light"] .card { box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border-bottom-color: rgba(15, 23, 42, 0.18); }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
-    .hero-viz { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center; }
+    .hero-viz { background: rgba(18, 23, 38, 0.84); backdrop-filter: blur(12px); border: 1px solid var(--border-hi); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    html[data-theme="light"] .hero-viz { background: rgba(255, 255, 255, 0.92); }
     .hero-viz-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .hero-viz-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
     .hero-viz-bar { display: flex; height: 28px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); padding: 2px; gap: 3px; }
@@ -79,24 +59,25 @@
     html[data-theme="light"] .plus-pill:hover { background: #005A6E; color: #FFFFFF; border-color: #005A6E; }
     .card h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
     .card p.sub { color: var(--text-sec); font-size: 14px; margin-bottom: 14px; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 20px; align-items: start; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .range-row { display: flex; align-items: center; gap: 10px; }
-    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 28px; cursor: pointer; }
-    .field input[type="number"], .field input[type="text"], .field input[type="email"], .field input[type="tel"] { width: 100%; padding: 11px 13px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 44px; font-size: 16px; }
-    .range-num { width: 96px !important; flex-shrink: 0; text-align: center; font-weight: 800; }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip-btn { padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-sec); min-height: 38px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 16px; align-items: start; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .range-row { display: flex; align-items: center; gap: 8px; }
+    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 24px; cursor: pointer; }
+    .field input[type="number"], .field input[type="text"], .field input[type="email"], .field input[type="tel"] { width: 100%; padding: 9px 11px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 40px; font-size: 16px; }
+    .range-num { width: 82px !important; flex-shrink: 0; text-align: center; font-weight: 800; min-height: 36px !important; padding: 6px 8px !important; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .scheme-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .chip-btn { padding: 8px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-sec); min-height: 36px; text-align: center; }
     .chip-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
     html[data-theme="light"] .chip-btn.active, html[data-theme="light"] .seg-btn.active { background: rgba(0, 90, 110, 0.1); }
-    .kpi-panel { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
-    .kpi-label { font-size: 12.5px; color: var(--text-sec); font-weight: 700; }
-    .kpi-num { font-size: clamp(26px, 3.8vw, 36px); font-weight: 800; color: var(--green); }
-    .kpi-subgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .mini-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-width: 0; }
-    .mini-v { display: block; font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .kpi-panel { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .kpi-label { font-size: 11.5px; color: var(--text-sec); font-weight: 700; }
+    .kpi-num { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; color: var(--green); }
+    .kpi-subgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .mini-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px; min-width: 0; }
+    .mini-v { display: block; font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
     .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .seg-btn { padding: 11px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; min-height: 44px; background: var(--surface-2); color: var(--text-sec); border: 1px solid var(--border); }
     .seg-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
@@ -117,70 +98,59 @@
     .sheet-list li { font-size: 14px; color: var(--text-sec); display: flex; gap: 9px; align-items: flex-start; line-height: 1.5; }
     .concierge-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 80; height: 38px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--cyan); display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: opacity 0.12s ease; }
     .concierge-fab.fab-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
-    @media (max-width: 960px) { .topbar-links { display: none; } .hero-grid, .calc-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 767px) { .grid-2, .kpi-subgrid, .hero-viz-row { grid-template-columns: 1fr; } .concierge-fab { display: none !important; } .hc-lbl { display: none; } }
-    @media (max-width: 580px) { .topbar-in { padding: 0 10px; gap: 6px; } .topbar-left { gap: 7px; } .menu-btn { width: 32px; height: 32px; font-size: 14px; } .brand-mark { width: 26px; height: 26px; } .brand-word { font-size: 12px; letter-spacing: 1.4px; } .topbar-right { gap: 5px; } .lang-pill { padding: 6px 8px; font-size: 10.5px; } .cta-mag { padding: 7px 10px; font-size: 10.5px; } }
+    @media (max-width: 960px) { .hero-grid, .calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .grid-2, .hero-viz-row { grid-template-columns: 1fr; } .concierge-fab { display: none !important; } .hero { padding: 18px; } #diagnostico { padding: 14px; } #diagnostico h2 { font-size: 19px; margin-bottom: 3px; } #diagnostico p.sub { font-size: 12.5px; margin-bottom: 8px; } .mini-kpi { padding: 7px 6px; } .mini-kpi .kpi-label { font-size: 10.5px; line-height: 1.25; display: block; } .mini-v { font-size: 12.5px; } }
   </style>
 </head>
 <body>
   <a href="#diagnostico" class="skip-link" id="skipLink">Saltar al simulador de sede</a>
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-  <header class="topbar">
-    <div class="topbar-in">
-      <div class="topbar-left">
-        <button type="button" id="menuOpenBtn" class="menu-btn" aria-label="Abrir menú" aria-controls="navDrawer" aria-expanded="false">☰</button>
-        <a href="/" class="brand"><span class="brand-mark"><img src="/kinetic-mark.png" alt="" width="30" height="30" /></span><span class="brand-word">KINETIC</span></a>
-        <nav class="topbar-links" aria-label="Rutas públicas">
-          <a href="/" class="topbar-nav-link" data-i18n="navAth">Atletas</a>
-          <a href="/socios" class="topbar-nav-link active" data-i18n="navSoc">Clubes y Especialistas</a>
-          <a href="/corporativo" class="topbar-nav-link" data-i18n="navCorp">Corporativo</a>
-        </nav>
-      </div>
-      <div class="topbar-right">
-        <button type="button" id="headerConciergeBtn" class="lang-pill" aria-label="Abrir asistente Concierge 24/7">✦ <span class="hc-lbl" data-i18n="conciergeBtn">Concierge</span></button>
-        <button type="button" id="themeBtn" class="lang-pill" aria-label="Cambiar a modo claro" aria-pressed="false"></button>
-        <button type="button" id="langBtn" class="lang-pill" aria-label="Cambiar idioma a inglés">[ES] | EN</button>
-        <a href="#triaje" class="cta-mag" data-i18n="navCta">Solicitar Alta</a>
-      </div>
-    </div>
-  </header>
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="navDrawer" class="drawer" aria-label="Menú socios" aria-hidden="true">
-    <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;"><span class="brand"><span class="brand-mark"><img src="/kinetic-mark.png" alt="" width="30" height="30" /></span><span class="brand-word">KINETIC</span></span><button type="button" id="menuCloseBtn" class="menu-btn" aria-label="Cerrar menú">✕</button></div>
-      <nav class="drawer-links">
-        <a href="/" class="drawer-link" data-close-drawer><span data-i18n="navAth">Atletas</span><span>↗</span></a>
-        <a href="#diagnostico" class="drawer-link" data-close-drawer><span data-i18n="diagTitle">Simulador de Sede</span><span>›</span></a>
-        <a href="#triaje" class="drawer-link" data-close-drawer><span data-i18n="navCta">Solicitar Alta</span><span>›</span></a>
-        <a href="/corporativo" class="drawer-link" data-close-drawer><span data-i18n="navCorp">Corporativo</span><span>↗</span></a>
-        <a href="/partner" class="drawer-link" data-close-drawer><span data-i18n="navPartner">Acceso Socios (con Invitación)</span><span>↗</span></a>
-        <button type="button" id="drawerConciergeBtn" class="drawer-link"><span>Concierge 24/7</span><span>✦</span></button>
-      </nav>
-    </div>
-    <div style="font-size:12px;color:var(--text-muted);">@kinetic.mex • KINETIC</div>
-  </aside>
+  <div id="kineticShellMount" data-route="socios"></div>
+  <script src="/kinetic-public-shell.js"></script>
   <main class="wrap">
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow" data-i18n="heroTag">ALIANZA PARA SEDES · $0/MES FIJO</div>
-          <h1 id="heroTitle">Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span></h1>
-          <p class="lead" data-i18n="heroLead">Cero renta fija mensual y 100% de tu tarifa publicada: llena tus horarios libres con atletas verificados y cobra cada miércoles vía SPEI.</p>
-          <div class="cta-row">
-            <a href="#diagnostico" class="btn-cyan" data-i18n="ctaDiag">Simular ingreso valle ›</a>
-            <a href="#triaje" class="btn-violet" data-i18n="ctaTriage">Solicitar Alta Fundadora</a>
+    <section id="heroSocios" class="hero k-hero-stage">
+      <img id="sociosHeroImg" class="k-hero-img" src="/hero/socios-1.jpg" alt="" aria-hidden="true" />
+      <div class="k-hero-vignette" aria-hidden="true"></div>
+      <canvas id="sociosHeroCanvas" class="k-hero-canvas" aria-hidden="true"></canvas>
+      <div class="k-hero-fg">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="heroTag">ALIANZA PARA SEDES · $0/MES FIJO</div>
+            <h1 id="heroTitle">Monetiza tus horas valle y <span class="tone-cyan">blinda tus inasistencias.</span></h1>
+            <p class="lead" data-i18n="heroLead">Cero renta fija mensual y 100% de tu tarifa publicada: llena tus horarios libres con atletas verificados y cobra cada miércoles vía SPEI.</p>
+            <div class="cta-row">
+              <a href="#diagnostico" class="btn-cyan" data-i18n="ctaDiag">Simular ingreso valle ›</a>
+              <a href="#triaje" class="btn-violet" data-i18n="ctaTriage">Solicitar Alta Fundadora</a>
+            </div>
           </div>
+          <aside class="hero-viz" aria-label="Resumen de liquidación SPEI">
+            <div class="eyebrow" style="margin:0" id="heroVizEyebrow" data-i18n="hvEyebrow">ARQUITECTURA DE COBRO EN VIVO</div>
+            <div style="font-size:18px;font-weight:800;" id="heroVizTitle">Programa 12×12 Fundadoras (80/20)</div>
+            <div class="hero-viz-bar"><div id="hvBarClub" class="hv-seg" style="width:80%;background:var(--green);">80% Sede SPEI</div><div id="hvBarFee" class="hv-seg" style="width:20%;background:var(--purple);">20%</div></div>
+            <div class="hero-viz-row">
+              <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat1L">Renta fija</div><strong class="mini-v">$0/mes</strong></div>
+              <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat2L">No-Show &lt;4h</div><strong class="mini-v tone-cyan">40% Escrow</strong></div>
+              <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat3L">Liquidación</div><strong class="mini-v" data-i18n="hvStat3V">Miércoles</strong></div>
+            </div>
+          </aside>
         </div>
-        <aside class="hero-viz" aria-label="Resumen de liquidación SPEI">
-          <div class="eyebrow" style="margin:0" id="heroVizEyebrow" data-i18n="hvEyebrow">ARQUITECTURA DE COBRO EN VIVO</div>
-          <div style="font-size:18px;font-weight:800;" id="heroVizTitle">Programa 12×12 Fundadoras (80/20)</div>
-          <div class="hero-viz-bar"><div id="hvBarClub" class="hv-seg" style="width:80%;background:var(--green);">80% Sede SPEI</div><div id="hvBarFee" class="hv-seg" style="width:20%;background:var(--purple);">20%</div></div>
-          <div class="hero-viz-row">
-            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat1L">Renta fija</div><strong class="mini-v">$0/mes</strong></div>
-            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat2L">No-Show &lt;4h</div><strong class="mini-v tone-cyan">40% Escrow</strong></div>
-            <div class="hero-viz-stat"><div class="kpi-label" data-i18n="hvStat3L">Liquidación</div><strong class="mini-v" data-i18n="hvStat3V">Miércoles</strong></div>
+        <div class="k-hero-controls">
+          <div id="sociosHeroDots" class="scene-dots">
+            <button type="button" class="scene-dot active" data-scene="0" aria-label="Escena 1" aria-pressed="true"></button>
+            <button type="button" class="scene-dot" data-scene="1" aria-label="Escena 2" aria-pressed="false"></button>
+            <button type="button" class="scene-dot" data-scene="2" aria-label="Escena 3" aria-pressed="false"></button>
           </div>
-        </aside>
+          <button type="button" id="sociosHeroPauseBtn" class="media-toggle" aria-label="Pausar o reproducir carrusel" aria-pressed="false">⏸</button>
+        </div>
+      </div>
+    </section>
+    <section class="k-quick-strip" aria-label="Accesos rápidos para sedes">
+      <div class="k-quick-grid">
+        <button type="button" class="k-quick-item" data-sdetail="zero-fee" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5" stroke-linecap="round"/></svg><span class="k-quick-label" data-sq-key="qZero">$0 Fijo</span></button>
+        <button type="button" class="k-quick-item" data-sdetail="escrow-qr" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg><span class="k-quick-label" data-sq-key="qEscrow">Escrow 40/60</span></button>
+        <button type="button" class="k-quick-item" data-sdetail="qr-offline" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h2v2H8zm6 0h2v2h-2zm-6 4h2v2H8zm4 0h4v2h-4z" fill="currentColor" stroke="none"/></svg><span class="k-quick-label" data-sq-key="qQr">QR 60s</span></button>
+        <button type="button" class="k-quick-item" data-sdetail="spei-weekly" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="k-quick-label" data-sq-key="qSpei">SPEI 80/20</span></button>
+        <button type="button" class="k-quick-item" data-sdetail="commercial-model" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><path d="M12 2l2.6 5.4L20 8.2l-4 3.9.9 5.5L12 15l-4.9 2.6.9-5.5-4-3.9 5.4-.8z"/></svg><span class="k-quick-label" data-sq-key="qFound">12×12 Fundadoras</span></button>
       </div>
     </section>
     <section class="grid-2" aria-label="Beneficios clave para sedes">
@@ -202,31 +172,33 @@
       </article>
     </section>
     <section id="diagnostico" class="card" aria-labelledby="diagTitle">
-      <h2 id="diagTitle" data-i18n="diagTitle">Simulador de Ingreso en Horas Valle</h2>
-      <p class="sub" data-i18n="diagSub">Calcula tu ingreso neto SPEI mensual y semanal con $0/mes fijo y protección No-Show.</p>
-      <div class="chip-wrap" role="group" aria-label="Esquema comercial">
-        <button type="button" class="chip-btn active" data-scheme="fundadora" aria-pressed="true" data-i18n="schFound">12 Sedes Fundadoras 80/20</button>
-        <button type="button" class="chip-btn" data-scheme="lista" aria-pressed="false" data-i18n="schList">Tarifa Lista 75/25</button>
-      </div>
-      <div class="calc-grid">
-        <div>
-          <div class="field"><label for="inpTariff" data-i18n="lblTariff">Tarifa promedio por sesión (MXN)</label><div class="range-row"><input id="rngTariff" type="range" min="100" max="1500" step="10" value="300" aria-label="Ajustar tarifa" /><input id="inpTariff" class="range-num" type="number" min="100" max="50000" step="10" value="300" inputmode="numeric" /></div></div>
-          <div class="field"><label for="inpEmpty" data-i18n="lblEmpty">Lugares en horas valle / semana</label><div class="range-row"><input id="rngEmpty" type="range" min="0" max="80" step="1" value="12" aria-label="Ajustar lugares valle" /><input id="inpEmpty" class="range-num" type="number" min="0" max="5000" step="1" value="12" inputmode="numeric" /></div></div>
-          <div class="field"><label for="inpNoShow" data-i18n="lblNoShow">Inasistencias &lt;4h / semana (72h–4h: Perdón VIP)</label><div class="range-row"><input id="rngNoShow" type="range" min="0" max="30" step="1" value="4" aria-label="Ajustar inasistencias" /><input id="inpNoShow" class="range-num" type="number" min="0" max="5000" step="1" value="4" inputmode="numeric" /></div></div>
+      <div id="sociosSimCore">
+        <h2 id="diagTitle" data-i18n="diagTitle">Simulador de Ingreso en Horas Valle</h2>
+        <p class="sub" data-i18n="diagSub">Calcula tu ingreso neto SPEI mensual y semanal con $0/mes fijo y protección No-Show.</p>
+        <div class="scheme-row" role="group" aria-label="Esquema comercial">
+          <button type="button" class="chip-btn active" data-scheme="fundadora" aria-pressed="true" data-i18n="schFound">12 Sedes Fundadoras 80/20</button>
+          <button type="button" class="chip-btn" data-scheme="lista" aria-pressed="false" data-i18n="schList">Tarifa Lista 75/25</button>
         </div>
-        <div class="kpi-panel" aria-live="polite">
-          <div class="kpi-top">
-            <div><div class="kpi-label" id="kpiMonthLbl">Neto Mensual SPEI (80% Fundadora)</div><div class="kpi-num" id="outNetMonth">$13,056 MXN</div><div class="kpi-label" id="outGrossNote" style="margin-top:2px">Bruto semanal: $4,080 MXN · Neto sede: 80%</div></div>
-            <button type="button" class="plus-pill" data-sdetail="sim-detail" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeFormula">Ver fórmula</span></button>
+        <div class="calc-grid">
+          <div>
+            <div class="field"><label for="inpTariff" data-i18n="lblTariff">Tarifa promedio por sesión (MXN)</label><div class="range-row"><input id="rngTariff" type="range" min="100" max="1500" step="10" value="300" aria-label="Ajustar tarifa" /><input id="inpTariff" class="range-num" type="number" min="100" max="50000" step="10" value="300" inputmode="numeric" /></div></div>
+            <div class="field"><label for="inpEmpty" data-i18n="lblEmpty">Lugares en horas valle / semana</label><div class="range-row"><input id="rngEmpty" type="range" min="0" max="80" step="1" value="12" aria-label="Ajustar lugares valle" /><input id="inpEmpty" class="range-num" type="number" min="0" max="5000" step="1" value="12" inputmode="numeric" /></div></div>
+            <div class="field"><label for="inpNoShow" data-i18n="lblNoShow">Inasistencias &lt;4h / semana (72h–4h: Perdón VIP)</label><div class="range-row"><input id="rngNoShow" type="range" min="0" max="30" step="1" value="4" aria-label="Ajustar inasistencias" /><input id="inpNoShow" class="range-num" type="number" min="0" max="5000" step="1" value="4" inputmode="numeric" /></div></div>
           </div>
-          <div class="kpi-subgrid">
-            <div class="mini-kpi"><span class="kpi-label" id="kpiWeekLbl">Neto Semanal SPEI (80%)</span><span class="mini-v tone-cyan" id="outNetWeek">$3,264 MXN</span></div>
-            <div class="mini-kpi"><span class="kpi-label" id="kpiNoShowLbl">Garantía 40% / sem (Bruto)</span><span class="mini-v" id="outNoShow">$480 MXN</span></div>
-            <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiFixedLbl">Cuota fija</span><span class="mini-v" id="outFixed">$0/mes</span></div>
+          <div class="kpi-panel" aria-live="polite">
+            <div class="kpi-top">
+              <div><div class="kpi-label" id="kpiMonthLbl">Neto Mensual SPEI (80% Fundadora)</div><div class="kpi-num" id="outNetMonth">$13,056 MXN</div><div class="kpi-label" id="outGrossNote" style="margin-top:2px">Bruto semanal: $4,080 MXN · Neto sede: 80%</div></div>
+              <button type="button" class="plus-pill" data-sdetail="sim-detail" aria-haspopup="dialog"><span>+</span> <span data-i18n="seeFormula">Ver fórmula</span></button>
+            </div>
+            <div class="kpi-subgrid">
+              <div class="mini-kpi"><span class="kpi-label" id="kpiWeekLbl">Neto Semanal SPEI (80%)</span><span class="mini-v tone-cyan" id="outNetWeek">$3,264 MXN</span></div>
+              <div class="mini-kpi"><span class="kpi-label" id="kpiNoShowLbl">Garantía 40% / sem (Bruto)</span><span class="mini-v" id="outNoShow">$480 MXN</span></div>
+              <div class="mini-kpi"><span class="kpi-label" data-i18n="kpiFixedLbl">Cuota fija</span><span class="mini-v" id="outFixed">$0/mes</span></div>
+            </div>
           </div>
-          <div id="sociosDialMount" aria-live="polite"></div>
         </div>
       </div>
+      <div id="sociosDialMount" aria-live="polite"></div>
     </section>
     <section id="flujoUnitario" class="card" aria-label="Flujo unitario Kinetic"></section>
     <section id="sociosStoryMount" class="card" aria-label="Recorrido operativo Kinetic"></section>

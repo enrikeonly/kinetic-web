@@ -1,7 +1,7 @@
 // public/kinetic-landing-v297-ola2b.js — Mini-Demo 3D + Simulador B2C Oficial + Tema + Imagenes
 (function () {
   var THEME_KEY = '@kinetic_user_theme_pref';
-  var state = { lang: 'es', theme: 'dark', scenario: 'pilates', stationId: 'R2', freq: 3, disciplines: ['pilates', 'padel'] };
+  var state = { lang: 'es', theme: 'dark', scenario: 'pilates', stationId: 'R2', freq: 2, discipline: 'pilates' };
 
   var SCENARIOS = {
     pilates: {
@@ -40,7 +40,28 @@
     },
   };
 
-  var DISC_PRICES = { pilates: 300, padel: 500, boxeo: 250, fuerza: 200, recovery: 450 };
+  var DISC_CATALOG = [
+    { id: 'pilates', es: 'Pilates Reformer', en: 'Pilates Reformer', kc: 250 },
+    { id: 'fuerza', es: 'Fuerza / Gym', en: 'Strength / Gym', kc: 150 },
+    { id: 'yoga', es: 'Yoga / Movilidad', en: 'Yoga / Mobility', kc: 160 },
+    { id: 'pilates_mat', es: 'Pilates Mat', en: 'Mat Pilates', kc: 160 },
+    { id: 'running', es: 'Running / Atletismo', en: 'Running / Track', kc: 130 },
+    { id: 'calistenia', es: 'Calistenia', en: 'Calisthenics', kc: 150 },
+    { id: 'natacion', es: 'Natación', en: 'Swimming', kc: 170 },
+    { id: 'funcional', es: 'Funcional / HIIT', en: 'Functional / HIIT', kc: 180 },
+    { id: 'spinning', es: 'Indoor Cycling', en: 'Indoor Cycling', kc: 190 },
+    { id: 'barre', es: 'Barre', en: 'Barre', kc: 200 },
+    { id: 'boxeo', es: 'Boxeo', en: 'Boxing', kc: 200 },
+    { id: 'crossfit', es: 'CrossFit', en: 'CrossFit', kc: 210 },
+    { id: 'artes_marciales', es: 'Artes Marciales', en: 'Martial Arts', kc: 220 },
+    { id: 'escalada', es: 'Escalada / Boulder', en: 'Climbing / Bouldering', kc: 230 },
+    { id: 'crioterapia', es: 'Crioterapia / Sauna', en: 'Cryo / Contrast', kc: 240 },
+    { id: 'tenis', es: 'Tenis', en: 'Tennis', kc: 300 },
+    { id: 'padel', es: 'Pádel / Canchas', en: 'Padel / Courts', kc: 350 },
+    { id: 'recovery', es: 'Fisioterapia / Recovery', en: 'Physio / Recovery', kc: 350 },
+  ];
+  var DISC_PRICES = {};
+  DISC_CATALOG.forEach(function (d) { DISC_PRICES[d.id] = d.kc; });
   var VIP_META = {
     bronze: {
       priceMxn: 699, kcIncluded: 600,
@@ -183,27 +204,45 @@
     setText('demoQrBadge', isEn ? '60s Dynamic QR Key · Up to 24h offline' : 'Llave QR dinámica 60s · Hasta 24h sin internet');
   }
 
+  function populateB2cSelects() {
+    var isEn = state.lang === 'en';
+    setText('b2cDiscLblEl', isEn ? '1. Discipline' : '1. Disciplina');
+    setText('b2cFreqLblEl', isEn ? '2. Days / wk' : '2. Días / sem');
+    var discEl = byId('b2cDiscSelect');
+    if (discEl) {
+      var curD = state.discipline || discEl.value || 'pilates';
+      discEl.textContent = '';
+      DISC_CATALOG.forEach(function (item) {
+        var opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = (isEn ? item.en : item.es) + ' (' + item.kc + ' KC)';
+        discEl.appendChild(opt);
+      });
+      discEl.value = DISC_PRICES[curD] ? curD : 'pilates';
+      state.discipline = discEl.value;
+    }
+    var freqEl = byId('b2cFreqSelect');
+    if (freqEl) {
+      var curF = Math.min(7, Math.max(1, Number(state.freq || freqEl.value || 2)));
+      freqEl.textContent = '';
+      for (var d = 1; d <= 7; d += 1) {
+        var fOpt = document.createElement('option');
+        fOpt.value = String(d);
+        fOpt.textContent = d + ' ' + (d === 1 ? (isEn ? 'day' : 'día') : (isEn ? 'days' : 'días'));
+        freqEl.appendChild(fOpt);
+      }
+      freqEl.value = String(curF);
+      state.freq = curF;
+    }
+  }
+
   function renderB2cSimulator() {
     var isEn = state.lang === 'en';
     var loc = isEn ? 'en-US' : 'es-MX';
-    document.querySelectorAll('[data-b2c-freq]').forEach(function (btn) {
-      var act = Number(btn.getAttribute('data-b2c-freq')) === state.freq;
-      btn.classList.toggle('active', act);
-      btn.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-b2c-disc]').forEach(function (btn) {
-      var id = btn.getAttribute('data-b2c-disc');
-      var act = state.disciplines.indexOf(id) !== -1;
-      btn.classList.toggle('active', act);
-      btn.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
-
-    var picked = state.disciplines.length > 0 ? state.disciplines : ['pilates'];
-    var sum = picked.reduce(function (acc, id) { return acc + (DISC_PRICES[id] || 300); }, 0);
-    var avgKc = Math.max(10, Math.round((sum / picked.length) / 10) * 10);
+    var avgKc = Math.max(10, Math.round((DISC_PRICES[state.discipline] || 250) / 10) * 10);
     var sessionsMonth = state.freq * 4;
     var monthlyKc = sessionsMonth * avgKc;
-    var tierKey = monthlyKc <= 900 ? 'bronze' : monthlyKc <= 1850 ? 'silver' : monthlyKc <= 2950 ? 'gold' : 'platinum';
+    var tierKey = monthlyKc <= 1050 ? 'bronze' : monthlyKc <= 2000 ? 'silver' : monthlyKc <= 3050 ? 'gold' : 'platinum';
     var tier = VIP_META[tierKey];
     var topUpDeficit = monthlyKc > tier.kcIncluded ? Math.round((monthlyKc - tier.kcIncluded) / 10) * 10 : 0;
     var topUpTxt = topUpDeficit > 0
@@ -273,34 +312,33 @@
       }
     });
 
-    document.querySelectorAll('[data-b2c-freq]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = Number(btn.getAttribute('data-b2c-freq'));
+    var discEl = byId('b2cDiscSelect');
+    if (discEl) {
+      discEl.addEventListener('change', function () {
+        if (DISC_PRICES[discEl.value]) state.discipline = discEl.value;
+        renderB2cSimulator();
+      });
+    }
+    var freqEl = byId('b2cFreqSelect');
+    if (freqEl) {
+      freqEl.addEventListener('change', function () {
+        var val = Number(freqEl.value);
         if (val >= 1 && val <= 7) state.freq = val;
         renderB2cSimulator();
       });
-    });
-
-    document.querySelectorAll('[data-b2c-disc]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-b2c-disc');
-        if (!id) return;
-        var idx = state.disciplines.indexOf(id);
-        if (idx >= 0) { if (state.disciplines.length > 1) state.disciplines.splice(idx, 1); }
-        else state.disciplines.push(id);
-        renderB2cSimulator();
-      });
-    });
+    }
 
     window.addEventListener('kinetic:lang-changed', function (ev) {
       var nextLang = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
       state.lang = nextLang;
       applyTheme(state.theme);
       renderDemo3d();
+      populateB2cSelects();
       renderB2cSimulator();
     });
 
     renderDemo3d();
+    populateB2cSelects();
     renderB2cSimulator();
   }
 

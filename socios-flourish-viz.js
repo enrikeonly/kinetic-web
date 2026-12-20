@@ -7,10 +7,10 @@
     var stEl = document.createElement('style');
     stEl.id = STYLE_ID;
     stEl.textContent =
-      '.sf-dial-wrap{margin-top:14px;padding-top:14px;border-top:1px solid var(--border,rgba(255,255,255,0.12))}' +
-      '.sf-dial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}' +
-      '.sf-dial-card{background:var(--surface,#0B0E16);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:12px;text-align:center}' +
-      '.sf-dial-card svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}' +
+      '.sf-dial-wrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--border,rgba(255,255,255,0.12))}' +
+      '.sf-dial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}' +
+      '.sf-dial-card{background:var(--surface,#0B0E16);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:10px;text-align:center}' +
+      '.sf-dial-card svg{width:100%;max-width:165px;height:auto;display:block;margin:0 auto}' +
       '.sf-needle{transition:transform 520ms cubic-bezier(0.22,1,0.36,1)}' +
       '.sf-dial-title{font-size:13px;font-weight:700;color:var(--text-sec,#CBD5E1);margin-bottom:4px}' +
       '.sf-dial-val{font-size:20px;font-weight:800;color:var(--cyan,#00F0FF);font-variant-numeric:tabular-nums}' +
@@ -26,7 +26,7 @@
       '.sf-seg-esc{background:#6D28D9;color:#FFFFFF}.sf-seg-qr{background:#006B82;color:#FFFFFF}' +
       '.sf-seg-club{background:#047857;color:#FFFFFF}.sf-seg-fee{background:#B45309;color:#FFFFFF}' +
       '.sf-story-cap{margin-top:2px;font-size:14px;color:var(--text-sec,#E2E8F0);line-height:1.5}' +
-      '@media (max-width:720px){.sf-dial-grid,.sf-steps{grid-template-columns:1fr}}' +
+      '@media (max-width:720px){.sf-steps{grid-template-columns:1fr}.sf-dial-val{font-size:16px}.sf-dial-title{font-size:11.5px}.sf-dial-sub{font-size:10.5px}}' +
       '@media (prefers-reduced-motion:reduce){.sf-needle,.sf-seg{transition:none!important}}';
     document.head.appendChild(stEl);
   }
