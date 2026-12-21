@@ -15,38 +15,182 @@
   var COPY = {
     es: {
       title: 'Recorrido Operativo en 4 Estaciones',
-      sub: 'Cómo un lugar vacío se convierte en ingreso líquido garantizado sin equipo extra en recepción.',
+      sub: 'Toca + en cualquier estación o herramienta del stack para abrir el detalle completo.',
       stations: [
-        { code: '01', tag: 'HORA VALLE VACÍA', head: 'Publicas lugares ociosos sin cuota fija', body: 'Activas horarios valle en tu ficha oficial con paridad directa 1 KC = $1.00 MXN y $0.00 MXN de suscripción mensual.' },
-        { code: '02', tag: 'RESERVA 40% ESCROW', head: 'El atleta bloquea su lugar con anticipo', body: 'Cada apartado retiene 40% en custodia. Cancelar >=72h (o en 5 min) devuelve 100%; entre 72h y 4h aplican Perdones VIP; <4h o No-Show conserva el 40% para tu sede.' },
-        { code: '03', tag: 'CHECK-IN QR 60s', head: 'Recepción valida en 2 segundos (online/offline 24h)', body: 'Escaneas la Llave QR dinámica de 60s desde cualquier celular o tablet y liberas el 60% restante en tiempo real, con cola offline hasta 24h.' },
-        { code: '04', tag: 'SPEI MIÉRCOLES (12×12 · 75/25)', head: 'Dispersión semanal directa a tu CLABE', body: 'Corte automático cada domingo 23:59 y depósito bancario SPEI cada miércoles (Programa 12×12 Fundadoras 80/20 · Lista 75/25) a tu CLABE verificada.' },
+        {
+          code: '01', tag: 'HORA VALLE VACÍA',
+          head: 'Publicas lugares ociosos sin cuota fija',
+          body: 'Activas horarios libres con paridad 1 KC = $1.00 MXN y $0/mes.',
+          bullets: [
+            'Activas horarios valle en tu ficha oficial con paridad directa 1 KC = $1.00 MXN.',
+            'Cero suscripciones mensuales ($0.00 MXN/mes) ni descuentos sobre tu tarifa publicada.',
+            'Control total de cupos, disciplinas y estaciones o consultorios desde tu Portal B2B.',
+          ],
+        },
+        {
+          code: '02', tag: 'RESERVA 40% ESCROW',
+          head: 'El atleta bloquea su lugar con anticipo',
+          body: 'Retención 40% Escrow; falta <4h o No-Show conserva el 40% para tu sede.',
+          bullets: [
+            'Cada apartado retiene 40% en custodia al instante de reservar.',
+            'Doble Ventana justa: >=72h (o en 5 min tras reservar) devuelve 100%; 72h–4h usa Perdón VIP.',
+            'Cancelación <4h o inasistencia conserva el 40% Escrow acreditado a tu sede.',
+          ],
+        },
+        {
+          code: '03', tag: 'CHECK-IN QR 60s',
+          head: 'Recepción valida en 2 segundos (24h offline)',
+          body: 'Escaneas la Llave QR dinámica de 60s y liberas el 60% restante.',
+          bullets: [
+            'La Llave QR dinámica rota cada 60 segundos desde el pase móvil del atleta.',
+            'Validación óptica en 2 segundos desde cualquier celular o tablet en recepción.',
+            'Cola de respaldo offline hasta 24h por si cae la señal o Wi-Fi de tu sede.',
+          ],
+        },
+        {
+          code: '04', tag: 'SPEI MIÉRCOLES (12×12 · 75/25)',
+          head: 'Dispersión semanal directa a tu CLABE',
+          body: 'Corte domingo 23:59 y depósito SPEI cada miércoles.',
+          bullets: [
+            'Corte automático cada domingo 23:59 y depósito bancario SPEI cada miércoles a tu CLABE verificada.',
+            'Programa 12×12 Fundadoras (80% Sede / 20% Kinetic) o Tarifa Oficial de Lista (75% Sede / 25% Kinetic).',
+            'Estado de cuenta por sesión en PDF A4 con retenciones fiscales LIF 2026/2027 según tu CSF.',
+          ],
+        },
       ],
       stackBadge: 'INCLUIDO A $0 MXN/MES',
       stackTitle: 'Stack Automatizado Incluido ($0.00 MXN de Renta Fija)',
       stackItems: [
-        { k: 'Terminal Óptica QR 60s', v: 'Opera online y con cola offline en iOS, Android o navegador web sin lectores extra.' },
-        { k: 'Portal Web B2B Propio', v: 'Gestión de clases, horarios valle, multimedia Storage y estado de cuenta fiscal.' },
-        { k: 'Dispersión SPEI 75/25 · 80/20*', v: 'Conciliación semanal transparente con retenciones LIF 2026/2027 automatizadas según RFC/CSF.' },
-        { k: 'Concierge IA 24/7 + Bóveda', v: 'Atención bilingüe ES/EN que responde dudas reales de tus sedes, cupos y reglas Kinetic.' },
+        {
+          code: 'QR', tag: 'RECEPCIÓN SIN HARDWARE',
+          k: 'Terminal Óptica QR 60s',
+          v: 'Opera online y offline 24h en iOS, Android o navegador.',
+          bullets: [
+            'Escaneo directo de llaves dinámicas cada 60s sin lectores biométricos ni terminales costosas.',
+            'Cola offline automática hasta 24h para garantizar check-ins continuos sin internet.',
+            'Confirmación instantánea de liberación del 60% restante en recepción.',
+          ],
+        },
+        {
+          code: 'B2B', tag: 'AUTOGESTIÓN TOTAL',
+          k: 'Portal Web B2B Propio',
+          v: 'Horarios valle, estaciones, fotos y estado de cuenta fiscal.',
+          bullets: [
+            'Publica o pausa horarios valle, disciplinas y tarifas por sesión en segundos.',
+            'Sube fotografía oficial de tus instalaciones y configura tu CLABE verificada.',
+            'Descarga estados de cuenta PDF A4 y seguimiento CFDI desde el mismo panel.',
+          ],
+        },
+        {
+          code: 'SPEI', tag: 'CONCILIACIÓN AUTOMÁTICA',
+          k: 'Dispersión SPEI 75/25 · 80/20*',
+          v: 'Corte dominical y cumplimiento LIF 2026/2027 por RFC/CSF.',
+          bullets: [
+            'Pasarela bancaria absorbida íntegramente por Kinetic dentro de la comisión oficial.',
+            'Cálculo fiscal automático alineado a LIF 2026/2027 según constancia fiscal vigente.',
+            'Depósito cada miércoles con trazabilidad por reserva y garantías No-Show.',
+          ],
+        },
+        {
+          code: '24/7', tag: 'ASISTENTE BILINGÜE',
+          k: 'Concierge IA 24/7 + Bóveda',
+          v: 'Resuelve dudas de sedes, cupos y reglas oficiales ES/EN.',
+          bullets: [
+            'Asistente bilingüe ES/EN disponible 24/7 para atletas y equipos de recepción.',
+            'Protección de datos bajo LFPDPPP 2025 / SABG sin registros médicos.',
+            'Escalamiento directo a soporte comercial cuando tu sede lo requiera.',
+          ],
+        },
       ],
     },
     en: {
       title: '4-Station Operational Walkthrough',
-      sub: 'How an empty off-peak spot turns into verified bank payout with zero extra front-desk hardware.',
+      sub: 'Tap + on any station or stack module to inspect full operational details.',
       stations: [
-        { code: '01', tag: 'EMPTY OFF-PEAK', head: 'Publish idle capacity at $0 fixed fee', body: 'Open off-peak classes or slots with direct 1 KC = $1.00 MXN parity and $0.00 MXN monthly subscription cost.' },
-        { code: '02', tag: '40% ESCROW LOCK', head: 'Athletes commit upfront upon booking', body: 'Every reservation holds 40% in escrow. >=72h (or 5-min) cancels refund 100%; 72h–4h use VIP Forgiveness; <4h or No-Show preserves 40% for your venue.' },
-        { code: '03', tag: '60s DYNAMIC QR', head: '2-second check-in (24h offline)', body: 'Scan the rotating 60s athlete pass from any phone or tablet to release the remaining 60%, with up to 24h offline resilience.' },
-        { code: '04', tag: 'SPEI WEDNESDAY (12×12 · 75/25)', head: 'Weekly bank payout to verified CLABE', body: 'Sunday 23:59 cutoff and Wednesday SPEI bank settlement (12×12 Founding 80/20 • 75/25 List) to your verified CLABE.' },
+        {
+          code: '01', tag: 'EMPTY OFF-PEAK',
+          head: 'Publish idle capacity at $0 fixed fee',
+          body: 'Open off-peak slots with 1 KC = $1.00 MXN parity and $0/mo.',
+          bullets: [
+            'Publish off-peak schedules with direct 1 KC = $1.00 MXN parity.',
+            'Zero monthly rent ($0.00 MXN/mo) and zero discounts off your published rate.',
+            'Full control over spots, classes and rooms from your B2B Portal.',
+          ],
+        },
+        {
+          code: '02', tag: '40% ESCROW LOCK',
+          head: 'Athletes commit upfront upon booking',
+          body: '40% Escrow hold; <4h cancel or No-Show keeps 40% for your venue.',
+          bullets: [
+            'Every booking secures 40% in Escrow upon confirmation.',
+            'Fair Dual-Window rule: >=72h (or 5-min grace) refunds 100%; 72h–4h uses VIP Forgiveness.',
+            'Late cancels (<4h) or no-shows keep the 40% Escrow credited to your venue.',
+          ],
+        },
+        {
+          code: '03', tag: '60s DYNAMIC QR',
+          head: '2-second check-in (24h offline)',
+          body: 'Scan the rotating 60s QR pass to unlock the remaining 60%.',
+          bullets: [
+            'Dynamic QR passes rotate every 60 seconds in the athlete app.',
+            '2-second optical scan from any front-desk phone or tablet.',
+            'Built-in 24h offline queue resilience if venue Wi-Fi drops.',
+          ],
+        },
+        {
+          code: '04', tag: 'SPEI WEDNESDAY (12×12 · 75/25)',
+          head: 'Weekly bank payout to verified CLABE',
+          body: 'Sunday 23:59 cutoff and Wednesday SPEI transfer.',
+          bullets: [
+            'Automated Sunday 23:59 cutoff and Wednesday SPEI transfer to your verified CLABE.',
+            '12×12 Founding Program (80/20) or Official List Rate (75% Partner / 25% Kinetic).',
+            'Per-session A4 PDF statements with automated Mexican LIF 2026/2027 tax rules.',
+          ],
+        },
       ],
       stackBadge: 'INCLUDED AT $0 MXN/MO',
       stackTitle: 'Included Automated Stack ($0.00 MXN Monthly Fixed Fee)',
       stackItems: [
-        { k: '60s Optical QR Terminal', v: 'Runs online and offline-resilient on any smartphone, tablet or desktop browser.' },
-        { k: 'Self-Service B2B Portal', v: 'Manage schedules, off-peak spots, verified media and fiscal billing profiles.' },
-        { k: 'Weekly 75/25 · 80/20* SPEI Payouts', v: 'Transparent weekly settlement with automated Mexican LIF 2026/2027 tax handling by RFC/CSF.' },
-        { k: '24/7 Bilingual Concierge', v: 'ES/EN assistant grounded on live venue schedules, seats and official Kinetic rules.' },
+        {
+          code: 'QR', tag: 'ZERO HARDWARE',
+          k: '60s Optical QR Terminal',
+          v: 'Runs online and 24h offline on iOS, Android or browser.',
+          bullets: [
+            'Scan rotating 60s dynamic passes without buying proprietary readers.',
+            'Automatic 24h offline queue keeps check-ins flowing without Wi-Fi.',
+            'Instant check-in confirmation releasing the remaining 60%.',
+          ],
+        },
+        {
+          code: 'B2B', tag: 'FULL SELF-SERVICE',
+          k: 'Self-Service B2B Portal',
+          v: 'Off-peak slots, stations, media & fiscal statements.',
+          bullets: [
+            'Publish or pause off-peak hours, classes and per-session rates anytime.',
+            'Upload official venue photography and verify your CLABE payout account.',
+            'Download per-session A4 PDF statements and CFDI fiscal summaries.',
+          ],
+        },
+        {
+          code: 'SPEI', tag: 'AUTO SETTLEMENT',
+          k: 'Weekly 75/25 · 80/20* SPEI Payouts',
+          v: 'Sunday cutoff and LIF 2026/2027 handling by RFC/CSF.',
+          bullets: [
+            'Card gateway fees absorbed cleanly by Kinetic inside the published split.',
+            'Automated Mexican SAT LIF 2026/2027 handling matched to your valid CSF.',
+            'Every Wednesday deposit itemized by check-in and No-Show protection.',
+          ],
+        },
+        {
+          code: '24/7', tag: 'BILINGUAL ASSISTANT',
+          k: '24/7 Bilingual Concierge',
+          v: 'Instant ES/EN answers grounded on live Kinetic rules.',
+          bullets: [
+            'Bilingual ES/EN assistant ready 24/7 for athletes and venue front desks.',
+            'LFPDPPP 2025 / SABG compliant data protection with zero medical files.',
+            'Direct escalation to commercial support whenever needed.',
+          ],
+        },
       ],
     },
   };
@@ -56,27 +200,15 @@
     var st = document.createElement('style');
     st.id = STYLE_ID;
     st.textContent =
-      '.ks-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}' +
-      '.ks-station{background:var(--surface-2,#121726);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:14px;text-align:left;color:var(--text-sec,#E2E8F0);cursor:pointer;transition:border-color 220ms ease,transform 220ms ease}' +
-      '.ks-station[data-active="true"]{border-color:var(--cyan,#00F0FF);box-shadow:0 0 0 1px rgba(0,240,255,0.35);background:rgba(0,240,255,0.08)}' +
-      'html[data-theme="light"] .ks-station[data-active="true"]{background:rgba(0,90,110,0.08);box-shadow:0 0 0 1px rgba(0,90,110,0.3)}' +
-      '.ks-st-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}' +
-      '.ks-code{font-size:12px;font-weight:900;padding:2px 8px;border-radius:999px;background:rgba(0,240,255,0.14);color:var(--cyan,#00F0FF);border:1px solid rgba(0,240,255,0.35)}' +
-      'html[data-theme="light"] .ks-code{background:rgba(0,90,110,0.1);border-color:rgba(0,90,110,0.36)}' +
-      '.ks-tag{font-size:11px;font-weight:800;letter-spacing:0.6px;color:var(--purple,#A855F7)}' +
-      '.ks-head{font-size:15px;font-weight:800;color:var(--text,#F8FAFC);margin-bottom:4px}' +
-      '.ks-body{font-size:13px;line-height:1.45;color:var(--text-sec,#CBD5E1)}' +
-      '.ks-stack-box{margin-top:16px;padding:14px;border-radius:14px;background:var(--surface,#0B0E16);border:1px solid rgba(74,222,128,0.35)}' +
-      'html[data-theme="light"] .ks-stack-box{border-color:rgba(4,120,87,0.35)}' +
-      '.ks-stack-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}' +
-      '.ks-stack-badge{font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;background:rgba(74,222,128,0.14);color:var(--green,#4ADE80);border:1px solid rgba(74,222,128,0.4)}' +
-      'html[data-theme="light"] .ks-stack-badge{background:rgba(4,120,87,0.1);border-color:rgba(4,120,87,0.38)}' +
-      '.ks-stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}' +
-      '.ks-stack-item{background:var(--surface-2,#121726);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:12px;padding:10px}' +
-      '.ks-stack-k{font-size:13px;font-weight:800;color:var(--cyan,#00F0FF);margin-bottom:3px}' +
-      '.ks-stack-v{font-size:12.5px;line-height:1.4;color:var(--text-sec,#CBD5E1)}' +
-      '@media (max-width:720px){.ks-story-grid,.ks-stack-grid{grid-template-columns:1fr}}' +
-      '@media (prefers-reduced-motion:reduce){.ks-station{transition:none!important}}';
+      '.ks-story-grid{margin-top:14px}' +
+      '.ks-station[data-active="true"]{border-color:var(--cyan,#00F0FF);box-shadow:0 0 0 1px rgba(0,240,255,0.35),0 18px 44px rgba(0,0,0,0.38)}' +
+      'html[data-theme="light"] .ks-station[data-active="true"]{border-color:#006B82;box-shadow:0 0 0 1px rgba(0,107,130,0.32),0 10px 28px rgba(15,23,42,0.08)}' +
+      '.ks-code{font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(0,240,255,0.14);color:var(--cyan,#00F0FF);border:1px solid rgba(0,240,255,0.35)}' +
+      'html[data-theme="light"] .ks-code{background:rgba(0,107,130,0.1);border-color:rgba(0,107,130,0.36);color:#006B82}' +
+      '.ks-stack-wrap{margin-top:20px;padding-top:18px;border-top:1px solid var(--border,rgba(255,255,255,0.12))}' +
+      '.ks-stack-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}' +
+      '.ks-stack-badge{font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,0.14);color:var(--green,#4ADE80);border:1px solid rgba(74,222,128,0.4)}' +
+      'html[data-theme="light"] .ks-stack-badge{background:rgba(4,120,87,0.1);border-color:rgba(4,120,87,0.38);color:#047857}';
     document.head.appendChild(st);
   }
 
@@ -87,47 +219,78 @@
     return node;
   }
 
+  function openSpecModal(esItem, enItem, codeTxt, isStack, originBtn) {
+    if (typeof window.__kineticOpenSociosDetail !== 'function') return;
+    window.__kineticOpenSociosDetail(
+      {
+        tag: { es: (isStack ? 'STACK · ' : 'ESTACIÓN ' + codeTxt + ' · ') + esItem.tag, en: (isStack ? 'STACK · ' : 'STATION ' + codeTxt + ' · ') + enItem.tag },
+        title: { es: isStack ? esItem.k : esItem.head, en: isStack ? enItem.k : enItem.head },
+        bullets: { es: esItem.bullets, en: enItem.bullets },
+      },
+      originBtn
+    );
+  }
+
+  function buildPlusCard(codeTxt, tagTxt, titleTxt, descTxt, extraClass) {
+    var btn = el('button', 'k-plus-card' + (extraClass ? ' ' + extraClass : ''));
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    var head = el('div', 'k-plus-head');
+    head.appendChild(el('span', 'ks-code', codeTxt));
+    head.appendChild(el('span', 'k-plus-tag', tagTxt));
+    btn.appendChild(head);
+    var foot = el('div', 'k-plus-foot');
+    var copy = el('div');
+    copy.appendChild(el('div', 'k-plus-title', titleTxt));
+    copy.appendChild(el('div', 'k-plus-desc', descTxt));
+    var plus = el('span', 'k-plus-circle', '+');
+    plus.setAttribute('aria-hidden', 'true');
+    foot.appendChild(copy);
+    foot.appendChild(plus);
+    btn.appendChild(foot);
+    return btn;
+  }
+
   function renderStory() {
     var mount = document.getElementById('sociosStoryMount');
     if (!mount) return;
-    var c = COPY[langState === 'en' ? 'en' : 'es'];
+    var lang = langState === 'en' ? 'en' : 'es';
+    var c = COPY[lang], cEs = COPY.es, cEn = COPY.en;
     mount.textContent = '';
     mount.appendChild(el('h2', '', c.title));
     mount.appendChild(el('p', 'sub', c.sub));
 
-    var grid = el('div', 'ks-story-grid');
+    var grid = el('div', 'k-plus-grid ks-story-grid');
     c.stations.forEach(function (st, idx) {
-      var btn = el('button', 'ks-station');
-      btn.type = 'button';
+      var btn = buildPlusCard(st.code, st.tag, st.head, st.body, 'ks-station');
       btn.setAttribute('data-ks-station', String(idx));
       btn.setAttribute('data-active', idx === activeStation ? 'true' : 'false');
       btn.setAttribute('aria-pressed', idx === activeStation ? 'true' : 'false');
-      var top = el('div', 'ks-st-top');
-      top.appendChild(el('span', 'ks-code', st.code));
-      top.appendChild(el('span', 'ks-tag', st.tag));
-      btn.appendChild(top);
-      btn.appendChild(el('div', 'ks-head', st.head));
-      btn.appendChild(el('div', 'ks-body', st.body));
+      btn.setAttribute('aria-label', st.code + ' ' + st.head);
       btn.addEventListener('click', function () {
         activeStation = idx;
         manualLockUntil = Date.now() + 2500;
         syncStationAttrs();
+        openSpecModal(cEs.stations[idx], cEn.stations[idx], st.code, false, btn);
       });
       grid.appendChild(btn);
     });
     mount.appendChild(grid);
 
-    var stack = el('div', 'ks-stack-box');
+    var stack = el('div', 'ks-stack-wrap');
     var sh = el('div', 'ks-stack-head');
     sh.appendChild(el('strong', '', c.stackTitle));
     sh.appendChild(el('span', 'ks-stack-badge', c.stackBadge));
     stack.appendChild(sh);
 
-    var sgrid = el('div', 'ks-stack-grid');
-    c.stackItems.forEach(function (it) {
-      var card = el('div', 'ks-stack-item');
-      card.appendChild(el('div', 'ks-stack-k', it.k));
-      card.appendChild(el('div', 'ks-stack-v', it.v));
+    var sgrid = el('div', 'k-plus-grid');
+    c.stackItems.forEach(function (it, idx) {
+      var card = buildPlusCard(it.code, it.tag, it.k, it.v, 'ks-stack-card');
+      card.setAttribute('data-ks-stack', String(idx));
+      card.setAttribute('aria-label', it.k);
+      card.addEventListener('click', function () {
+        openSpecModal(cEs.stackItems[idx], cEn.stackItems[idx], it.code, true, card);
+      });
       sgrid.appendChild(card);
     });
     stack.appendChild(sgrid);
@@ -170,5 +333,9 @@
   window.addEventListener('kinetic:socios:recalc', function (ev) {
     var d = ev && ev.detail ? ev.detail : {};
     if (d.lang) { langState = d.lang === 'en' ? 'en' : 'es'; if (mounted) renderStory(); }
+  });
+  window.addEventListener('kinetic:lang-changed', function (ev) {
+    var nl = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
+    if (nl !== langState) { langState = nl; if (mounted) renderStory(); }
   });
 })();

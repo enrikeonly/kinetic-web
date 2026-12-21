@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link id="kineticFontsCss" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" media="print" />
   <link rel="stylesheet" href="/kinetic-public-shell.css" />
+  <link rel="stylesheet" href="/kinetic-public-components.css" />
   <style>
     :root {
       --bg: #050505;
@@ -900,24 +901,28 @@
           <p class="section-sub" data-i18n="b2cSub">Elige cuántos días entrenas y qué disciplinas prefieres. Recomendamos el nivel que más te conviene.</p>
           <div class="demo-layout">
             <div class="b2c-panel">
-              <div class="b2c-select-grid">
-                <div class="b2c-select-col">
-                  <label id="b2cDiscLblEl" for="b2cDiscSelect" class="b2c-step-lbl">1. Disciplina</label>
-                  <select id="b2cDiscSelect" class="k-select" aria-labelledby="b2cDiscLblEl">
-                    <option value="pilates">Pilates Reformer</option>
-                  </select>
+              <div class="b2c-controls-stack">
+                <div class="b2c-control-group">
+                  <span id="b2cDiscLblEl" class="b2c-step-lbl">1. Disciplina</span>
+                  <button type="button" id="b2cDiscSelect" class="k-picker-btn" aria-labelledby="b2cDiscLblEl b2cDiscValue" aria-haspopup="dialog" aria-expanded="false">
+                    <span id="b2cDiscValue" class="k-picker-val">Pilates Reformer</span>
+                    <span class="k-picker-meta">
+                      <span id="b2cDiscKc" class="k-picker-kc">250 KC</span>
+                      <span class="k-picker-chev" aria-hidden="true">⌄</span>
+                    </span>
+                  </button>
                 </div>
-                <div class="b2c-select-col">
-                  <label id="b2cFreqLblEl" for="b2cFreqSelect" class="b2c-step-lbl">2. Días / sem</label>
-                  <select id="b2cFreqSelect" class="k-select" aria-labelledby="b2cFreqLblEl">
-                    <option value="1">1 día</option>
-                    <option value="2" selected>2 días</option>
-                    <option value="3">3 días</option>
-                    <option value="4">4 días</option>
-                    <option value="5">5 días</option>
-                    <option value="6">6 días</option>
-                    <option value="7">7 días</option>
-                  </select>
+                <div class="b2c-control-group">
+                  <span id="b2cFreqLblEl" class="b2c-step-lbl">2. Días / sem</span>
+                  <div id="b2cFreqSelect" class="k-freq-pills" role="radiogroup" aria-labelledby="b2cFreqLblEl">
+                    <button type="button" class="k-freq-pill" data-b2c-freq="1" role="radio" aria-checked="false" aria-label="1 día por semana">1</button>
+                    <button type="button" class="k-freq-pill active" data-b2c-freq="2" role="radio" aria-checked="true" aria-label="2 días por semana">2</button>
+                    <button type="button" class="k-freq-pill" data-b2c-freq="3" role="radio" aria-checked="false" aria-label="3 días por semana">3</button>
+                    <button type="button" class="k-freq-pill" data-b2c-freq="4" role="radio" aria-checked="false" aria-label="4 días por semana">4</button>
+                    <button type="button" class="k-freq-pill" data-b2c-freq="5" role="radio" aria-checked="false" aria-label="5 días por semana">5</button>
+                    <button type="button" class="k-freq-pill" data-b2c-freq="6" role="radio" aria-checked="false" aria-label="6 días por semana">6</button>
+                    <button type="button" class="k-freq-pill" data-b2c-freq="7" role="radio" aria-checked="false" aria-label="7 días por semana">7</button>
+                  </div>
                 </div>
               </div>
             </div>

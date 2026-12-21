@@ -48,8 +48,10 @@
     var q = String(rawQ || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     var en = lang === 'en';
     var isSoc = ctx === 'socios';
+    var isCorp = ctx === 'corporativo';
     var wantsClub = /\b(club|gym|gimnasio|estudio|studio|sede|cancha|venue|partner|socio|b2b|12x12|12×12|75\/25|80\/20|spei|sat|cfdi)\b/.test(q);
     var wantsSpec = /\b(especialista|consultorio|fisio|fisioterapia|recovery|specialist|clinic)\b/.test(q);
+    var wantsCorp = /\b(corporativo|corporate|empresa|empresas|hotel|hoteles|rh|hr|cfo|colaboradores|copago|co-pago|descuento|discount|lfpdppp|sabg|portabilidad|portability)\b/.test(q);
     var roleHint = wantsSpec ? 'especialista' : wantsClub ? 'club' : null;
 
     if (/\b(cancel|cancelo|cancelar|reembols|refund|devolucion|72\s*h|4\s*h|perdon|forgiv|tarde|late|no[\s-]?show|noshow)\b/.test(q)) {
@@ -85,12 +87,40 @@
           : 'Clubes, estudios y consultorios operan con $0/mes fijo y cobro íntegro sobre su tarifa: Tarifa Lista 75/25, Programa 12×12 (12 Sedes Fundadoras por ciudad con 80/20 vitalicio condicionado + 1 Mes Oficial/año) y Promo de lanzamiento 3 meses 80/20. Garantía 40% No-Show, QR 60s (24h offline) y pagos SPEI los miércoles.',
       };
     }
-    if (/\b(corporativo|corporate|empresa|empresas|hotel|hoteles|rh|colaboradores|copago|co-pago)\b/.test(q)) {
+    if (isCorp && /\b(descuento|discount|tarifa|rate|calidad|quality|horario|prime)\b/.test(q)) {
       return {
         matched: true,
+        ctaRole: 'corporativo',
         text: en
-          ? 'Kinetic Corporate offers 3 flexible plans (100% Company, Shared Co-Pay, or Network Benefit) with volume bonus KC, unrestricted club access, and strictly aggregated LFPDPPP 2025 / SABG reporting.'
-          : 'Kinetic Corporativo ofrece 3 modalidades (100% Empresa, Co-Pago Compartido o Beneficio Red) con bono por volumen en KC, acceso sin restricciones a clubes y especialistas, y reportes agregados bajo LFPDPPP 2025 / SABG.',
+          ? 'Zero Partner Discount: clubs and specialists always receive 100% of their published rate so your employees or guests get prime hours and priority care — never second-tier slots. Kinetic adds +5% to +10% extra volume power in KC.'
+          : 'Cero Descuento al Afiliado: cada club y especialista cobra el 100% de su tarifa publicada para asegurar horarios prime y trato prioritario a tu equipo o huéspedes. Además, Kinetic suma +5% a +10% de poder extra en KC por volumen.',
+      };
+    }
+    if (isCorp && /\b(privacidad|privacy|lfpdppp|sabg|medico|medical|reporte|report)\b/.test(q)) {
+      return {
+        matched: true,
+        ctaRole: 'corporativo',
+        text: en
+          ? 'Aggregated HR Privacy: Finance and HR see strictly aggregated adoption metrics under LFPDPPP 2025 / SABG with zero individual session logs or medical records. CFDI 4.0 corporate billing is available.'
+          : 'Privacidad RH Agregada: Dirección y RH consultan únicamente adopción agregada bajo LFPDPPP 2025 / SABG, sin exponer entrenamientos individuales ni historiales médicos. Incluye facturación corporativa CFDI 4.0.',
+      };
+    }
+    if (isCorp && /\b(hotel|hoteles|concierge|huesped|guest|viaje|travel)\b/.test(q)) {
+      return {
+        matched: true,
+        ctaRole: 'corporativo',
+        text: en
+          ? 'Hotels & Corporate Concierge: enable instant digital passes for executive travelers, loyalty guests and staff across 230+ disciplines with 1 KC = $1 MXN clarity and zero on-site gym expansion costs.'
+          : 'Hoteles y Concierge Corporativo: habilita pases digitales en +230 disciplinas para huéspedes VIP, viajeros ejecutivos y colaboradores con paridad 1 KC = $1 MXN y cero inversión en obra o equipo.',
+      };
+    }
+    if (wantsCorp || (isCorp && /\b(modalidad|modality|full|copago|co-pago|red|network|bono|bonus|portabilidad|portability)\b/.test(q))) {
+      return {
+        matched: true,
+        ctaRole: isCorp ? 'corporativo' : null,
+        text: en
+          ? 'Kinetic Corporate offers 3 flexible plans (100% Company, Shared Co-Pay, or $0 Network Benefit) with +5% to +10% volume bonus KC, zero partner discounts for prime quality, employee portability, and LFPDPPP 2025 / SABG aggregated privacy.'
+          : 'Kinetic Corporativo ofrece 3 modalidades (Full 100% Empresa, Co-Pago Compartido o Beneficio Red $0) con bono +5% a +10% en KC, Cero Descuento en sedes top, portabilidad permanente del colaborador y reportes agregados LFPDPPP 2025 / SABG.',
       };
     }
     if (hasRival(q) || /\b(precio|precios|costo|membresia|membresias|plan|planes|bronze|bronce|silver|plata|gold|oro|platinum|platino|topup|recarga|kc|kineticoin|pricing|membership)\b/.test(q)) {
@@ -105,22 +135,30 @@
     if (/\b(que es|what is|como funciona|how does|kinetic)\b/.test(q)) {
       return {
         matched: true,
-        ctaRole: isSoc ? 'club' : 'atleta',
-        text: isSoc
+        ctaRole: isCorp ? 'corporativo' : isSoc ? 'club' : 'atleta',
+        text: isCorp
           ? (en
-              ? 'Kinetic connects athletes with your club or clinic at $0/mo fixed fee: 40% Escrow No-Show protection, 60s dynamic QR check-in (24h offline), and Wednesday SPEI settlements.'
-              : 'Kinetic conecta atletas activos con tu club o consultorio a $0/mes fijo: Garantía 40% Escrow anti-inasistencias, check-in QR 60s (24h offline) y pagos SPEI cada miércoles.')
-          : (en
-              ? 'Kinetic is the all-in-one fitness, sports & wellness pass: choose your exact 3D spot before leaving home, book with 40/60 Escrow (1 KC = $1 MXN), enter via 60s QR, and level up across 4 athletic pillars.'
-              : 'Kinetic es el pase digital que conecta más de 230 disciplinas de fitness, deporte y recuperación: eliges tu lugar exacto en 3D antes de salir, apartas con 40% Escrow (1 KC = $1 MXN) y entrenas sin filas con QR de 60s.'),
+              ? 'Kinetic Corporate equips companies and hotels with one portable wellbeing pass across 230+ disciplines — 3 budget plans, +5% to +10% volume bonus, 100% partner rate quality and LFPDPPP 2025 / SABG privacy.'
+              : 'Kinetic Corporativo brinda a empresas y hoteles un pase portátil en +230 disciplinas con 3 modalidades, bono +5% a +10% en KC, tarifa íntegra para sedes top y reportes agregados bajo LFPDPPP 2025 / SABG.')
+          : isSoc
+            ? (en
+                ? 'Kinetic connects athletes with your club or clinic at $0/mo fixed fee: 40% Escrow No-Show protection, 60s dynamic QR check-in (24h offline), and Wednesday SPEI settlements.'
+                : 'Kinetic conecta atletas activos con tu club o consultorio a $0/mes fijo: Garantía 40% Escrow anti-inasistencias, check-in QR 60s (24h offline) y pagos SPEI cada miércoles.')
+            : (en
+                ? 'Kinetic is the all-in-one fitness, sports & wellness pass: choose your exact 3D spot before leaving home, book with 40/60 Escrow (1 KC = $1 MXN), enter via 60s QR, and level up across 4 athletic pillars.'
+                : 'Kinetic es el pase digital que conecta más de 230 disciplinas de fitness, deporte y recuperación: eliges tu lugar exacto en 3D antes de salir, apartas con 40% Escrow (1 KC = $1 MXN) y entrenas sin filas con QR de 60s.'),
       };
     }
     return {
       matched: false,
-      ctaRole: isSoc ? 'club' : 'atleta',
-      text: en
-        ? 'I can help with 3D spot selection, cancellation windows, memberships, corporate programs, or club & specialist onboarding. Support: soporte@kineticapp.com.mx.'
-        : 'Puedo ayudarte con Selección 3D, reglas de cancelación, planes, programas corporativos o afiliación de clubes y especialistas. Soporte: soporte@kineticapp.com.mx.',
+      ctaRole: isCorp ? 'corporativo' : isSoc ? 'club' : 'atleta',
+      text: isCorp
+        ? (en
+            ? 'Ask about our 3 corporate plans (Full, Co-Pay, Network $0), Zero Partner Discount quality, LFPDPPP 2025 / SABG privacy, or hotel partnerships. Support: soporte@kineticapp.com.mx.'
+            : 'Pregúntame sobre las 3 modalidades corporativas (Full, Co-Pago, Red $0), Cero Descuento en sedes, privacidad LFPDPPP 2025 / SABG o convenios para hoteles. Soporte: soporte@kineticapp.com.mx.')
+        : (en
+            ? 'I can help with 3D spot selection, cancellation windows, memberships, corporate programs, or club & specialist onboarding. Support: soporte@kineticapp.com.mx.'
+            : 'Puedo ayudarte con Selección 3D, reglas de cancelación, planes, programas corporativos o afiliación de clubes y especialistas. Soporte: soporte@kineticapp.com.mx.'),
     };
   }
 
@@ -164,7 +202,9 @@
         cta.type = 'button';
         cta.className = opts.ctaClass || 'btn-pill btn-cyan';
         cta.style.cssText = 'margin-top:10px;padding:9px 16px;font-size:12px;';
-        cta.textContent = lang === 'en' ? (opts.ctx === 'socios' ? 'Request Demo ›' : 'Request Invitation') : (opts.ctx === 'socios' ? 'Solicitar Demo ›' : 'Solicitar Invitación');
+        cta.textContent = lang === 'en'
+          ? (opts.ctx === 'corporativo' ? 'Request Proposal ›' : opts.ctx === 'socios' ? 'Request Demo ›' : 'Request Invitation')
+          : (opts.ctx === 'corporativo' ? 'Solicitar Propuesta ›' : opts.ctx === 'socios' ? 'Solicitar Demo ›' : 'Solicitar Invitación');
         cta.addEventListener('click', function () { opts.onCta(msg.ctaRole); });
         b.appendChild(cta);
       }
@@ -197,6 +237,7 @@
     if (!ov || !tag || !title || !body) return;
     var isEn = opts.lang === 'en';
     var isSoc = opts.ctx === 'socios';
+    var isCorp = opts.ctx === 'corporativo';
     if (typingTid) { clearTimeout(typingTid); typingTid = null; }
     activeSeq += 1;
 
@@ -211,17 +252,25 @@
         ctx: opts.ctx,
         lang: opts.lang,
         from: 'ai',
-        text: isSoc
+        text: isCorp
           ? (isEn
-              ? 'Welcome to Kinetic Concierge 24/7 for Clubs & Specialists. Ask about $0/mo fixed fee, the 12×12 program, 40% No-Show protection, or Wednesday SPEI payouts.'
-              : '¡Hola! Soy tu Concierge 24/7 de Kinetic para Clubes y Especialistas. Pregúntame sobre $0/mes fijo, el programa 12×12, Garantía 40% No-Show o pagos SPEI.')
-          : (isEn
-              ? 'Welcome to Kinetic Concierge 24/7. Ask about 3D spot selection, class cancellations, flexible plans, or training across verified clubs and studios.'
-              : '¡Hola! Soy tu Concierge 24/7 de Kinetic. Pregúntame sobre la selección 3D, cómo cancelar una clase, planes flexibles o cómo sumar tu club o consultorio.'),
+              ? 'Welcome to Kinetic Corporate Concierge 24/7. Ask about our 3 plans, Zero Partner Discount, LFPDPPP 2025 / SABG HR privacy, or hotel programs.'
+              : '¡Hola! Soy tu Concierge 24/7 de Kinetic Corporativo. Pregúntame sobre las 3 modalidades, Cero Descuento al Afiliado, privacidad RH o convenios para hoteles.')
+          : isSoc
+            ? (isEn
+                ? 'Welcome to Kinetic Concierge 24/7 for Clubs & Specialists. Ask about $0/mo fixed fee, the 12×12 program, 40% No-Show protection, or Wednesday SPEI payouts.'
+                : '¡Hola! Soy tu Concierge 24/7 de Kinetic para Clubes y Especialistas. Pregúntame sobre $0/mes fijo, el programa 12×12, Garantía 40% No-Show o pagos SPEI.')
+            : (isEn
+                ? 'Welcome to Kinetic Concierge 24/7. Ask about 3D spot selection, class cancellations, flexible plans, or training across verified clubs and studios.'
+                : '¡Hola! Soy tu Concierge 24/7 de Kinetic. Pregúntame sobre la selección 3D, cómo cancelar una clase, planes flexibles o cómo sumar tu club o consultorio.'),
       }];
     }
 
-    var chips = isSoc
+    var chips = isCorp
+      ? (isEn
+          ? [['3 Modalities', 'How do the 3 corporate modalities work?'], ['Zero Discount', 'Why Zero Partner Discount for prime quality?'], ['HR Privacy', 'How does LFPDPPP 2025 / SABG privacy work?'], ['Hotels & Concierge', 'How does Kinetic work for hotels and concierge?']]
+          : [['3 Modalidades', '¿Cómo funcionan las 3 modalidades corporativas?'], ['Cero Descuento', '¿Por qué Cero Descuento al Afiliado asegura calidad?'], ['Privacidad RH', '¿Cómo funciona la privacidad RH LFPDPPP 2025 / SABG?'], ['Hoteles & Concierge', '¿Cómo funciona para hoteles y concierge?']])
+      : isSoc
       ? (isEn
           ? [['12×12 & 75/25', 'How do 12x12 Founding and 75/25 List work?'], ['40% Shield & 60s QR', 'How does 40% no-show escrow work?'], ['Cancel Class Rule', 'How do I cancel a class?'], ['3D Selection', 'How does 3D spot selection work?']]
           : [['Programa 12×12 y 75/25', '¿Cómo funciona 12×12 y 75/25?'], ['Garantía 40% y QR 60s', '¿Cómo funciona la garantía 40% no-show y QR?'], ['¿Cómo cancelo una clase?', '¿Cómo cancelo una clase?'], ['Selección 3D', '¿Cómo funciona la selección 3D?']])

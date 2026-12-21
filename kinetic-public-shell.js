@@ -50,8 +50,11 @@
   function mountShell() {
     var mount = document.getElementById('kineticShellMount');
     if (!mount || !mount.parentNode) return;
-    var route = mount.getAttribute('data-route') === 'socios' ? 'socios' : 'landing';
+    var rawRoute = mount.getAttribute('data-route');
+    var route = rawRoute === 'socios' ? 'socios' : rawRoute === 'corporativo' ? 'corporativo' : 'landing';
     var isLanding = route === 'landing';
+    var isSocios = route === 'socios';
+    var isCorp = route === 'corporativo';
 
     var header = el('header', 'topbar');
     var inner = el('div', 'topbar-inner');
@@ -71,8 +74,8 @@
     var topLinks = el('nav', 'topbar-links', { 'aria-label': 'Rutas públicas Kinetic' });
     [
       { href: '/', key: 'navAth', label: 'Atletas', active: isLanding },
-      { href: '/socios', key: 'navSoc', label: 'Clubes y Especialistas', active: !isLanding },
-      { href: '/corporativo', key: 'navCorp', label: 'Corporativo', active: false },
+      { href: '/socios', key: 'navSoc', label: 'Clubes y Especialistas', active: isSocios },
+      { href: '/corporativo', key: 'navCorp', label: 'Corporativo', active: isCorp },
     ].forEach(function (item) {
       var attrs = { href: item.href, 'data-i18n': item.key };
       if (isLanding) attrs.target = '_top';
@@ -112,11 +115,11 @@
     langBtn.textContent = '[ES] | EN';
 
     var ctaBtn = el('a', 'cta-mag', {
-      href: isLanding ? '#waitlist' : '#triaje',
+      href: isLanding ? '#waitlist' : isCorp ? '#propuesta' : '#triaje',
       id: 'navCtaBtn',
       'data-i18n': 'navCta',
     });
-    ctaBtn.textContent = isLanding ? 'Acceso Anticipado' : 'Solicitar Alta';
+    ctaBtn.textContent = isLanding ? 'Acceso Anticipado' : isCorp ? 'Cotizar Plan' : 'Solicitar Alta';
 
     right.appendChild(concBtn);
     right.appendChild(themeBtn);
@@ -155,12 +158,20 @@
           { href: '#disciplines', i18n: 'dDisc', label: 'Disciplinas' },
           { href: '#waitlist', i18n: 'dInvite', label: 'Acceso Anticipado' },
         ]
-      : [
-          { href: '#heroSocios', shellKey: 'dHome', label: 'Inicio' },
-          { href: '#diagnostico', i18n: 'diagTitle', label: 'Simulador de Sede' },
-          { href: '#flujoUnitario', shellKey: 'dUnitFlow', label: 'Flujo Unitario' },
-          { href: '#triaje', i18n: 'navCta', label: 'Solicitar Alta' },
-        ];
+      : isCorp
+        ? [
+            { href: '#heroCorp', shellKey: 'dHome', label: 'Inicio' },
+            { href: '#ventajasCorp', shellKey: 'dCorpBenefits', label: 'Valor Corporativo' },
+            { href: '#simuladorCorp', shellKey: 'dCorpSim', label: 'Simulador RH / Finanzas' },
+            { href: '#propuesta', i18n: 'navCta', label: 'Cotizar Plan' },
+          ]
+        : [
+            { href: '#heroSocios', shellKey: 'dHome', label: 'Inicio' },
+            { href: '#diagnostico', i18n: 'diagTitle', label: 'Simulador de Sede' },
+            { href: '#flujoUnitario', shellKey: 'dUnitFlow', label: 'Flujo Unitario' },
+            { href: '#sociosStoryMount', shellKey: 'dOpsStack', label: 'Operación y Stack' },
+            { href: '#triaje', i18n: 'navCta', label: 'Solicitar Alta' },
+          ];
 
     sectionLinks.forEach(function (item) {
       var a = el('a', 'drawer-link', { href: item.href, 'data-close-drawer': '' });
@@ -180,10 +191,10 @@
 
     var routeLinks = [
       { href: '/', i18n: 'navAth', label: 'Atletas', active: isLanding },
-      { href: '/socios', i18n: 'navSoc', label: 'Clubes y Especialistas', active: !isLanding },
-      { href: '/corporativo', i18n: 'navCorp', label: 'Corporativo', active: false },
+      { href: '/socios', i18n: 'navSoc', label: 'Clubes y Especialistas', active: isSocios },
+      { href: '/corporativo', i18n: 'navCorp', label: 'Corporativo', active: isCorp },
     ];
-    if (!isLanding) {
+    if (isSocios) {
       routeLinks.push({ href: '/partner', i18n: 'navPartner', label: 'Acceso Socios (con Invitación)', active: false });
     }
     routeLinks.forEach(function (item) {
@@ -241,6 +252,9 @@
         var map = {
           dHome: en ? 'Home' : 'Inicio',
           dUnitFlow: en ? 'Unit Flow' : 'Flujo Unitario',
+          dOpsStack: en ? 'Ops & Stack' : 'Operación y Stack',
+          dCorpBenefits: en ? 'HR & CFO Value' : 'Valor Corporativo',
+          dCorpSim: en ? 'HR / CFO Simulator' : 'Simulador RH / Finanzas',
         };
         document.querySelectorAll('[data-shell-i18n]').forEach(function (node) {
           var k = node.getAttribute('data-shell-i18n');

@@ -1,397 +1,280 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#050505" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-Qcdi2iLPsX4SNy+aNASr4IcRbBvoRdbeBAp8/U71L+c=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="google" content="notranslate" />
-    <meta name="google" content="nopagereadaloud" />
-    <title>Kinetic — Red Élite de Entrenamiento</title>
-    <style id="kinetic-critical-boot">
-      html,
-      body,
-      #root {
-        background-color: #050505;
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        min-height: 100%;
-      }
-      html[data-kinetic-theme='light'],
-      html[data-kinetic-theme='light'] body,
-      html[data-kinetic-theme='light'] #root,
-      html[data-theme='light'],
-      html[data-theme='light'] body,
-      html[data-theme='light'] #root {
-        background-color: #ecf1f8;
-      }
-      body {
-        overflow: hidden;
-      }
-      #root {
-        display: flex;
-        flex: 1;
-      }
-      #kinetic-prepaint-landing {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        min-height: 100vh;
-        opacity: 1;
-        border: 0;
-        margin: 0;
-        padding: 0;
-        display: block;
-        background-color: #050505;
-        z-index: 2147483000;
-      }
-      html[data-kinetic-theme='light'] #kinetic-prepaint-landing,
-      html[data-theme='light'] #kinetic-prepaint-landing {
-        background-color: #ecf1f8;
-      }
-    </style>
-    <script>
-      (function () {
-        try {
-          if (window.location.hostname === 'www.kineticapp.com.mx') {
-            window.location.replace('https://kineticapp.com.mx' + window.location.pathname + window.location.search + window.location.hash);
-            return;
-          }
-          if (window.location.pathname.replace(/\/+$/, '') === '/oauth' && window.location.hash && window.location.hash.indexOf('id_token=') !== -1) {
-            var hp = new URLSearchParams(window.location.hash.slice(1));
-            var idTok = String(hp.get('id_token') || '').trim();
-            var st = String(hp.get('state') || '').trim();
-            if (/^knt1\.native\.(b2c|b2b)\.[0-9a-f]{32}$/.test(st) && /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/.test(idTok)) {
-              if (window.history && window.history.replaceState) {
-                window.history.replaceState(null, '', '/oauth');
-              }
-              window.location.replace('kinetic://login#id_token=' + encodeURIComponent(idTok) + '&state=' + encodeURIComponent(st));
-              return;
-            }
-          }
-          var cleanRootSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/')[0] || '';
-          var isAlwaysExempt = cleanRootSeg === '' || cleanRootSeg === 'index.html' || cleanRootSeg === 'privacidad' || cleanRootSeg === 'terminos' || cleanRootSeg === 'corporativo';
-          var isOauthRoute = cleanRootSeg === 'oauth';
-          var rawSearch = String(window.location.search || '');
-          var rawHash = String(window.location.hash || '');
-          var hasNativeNonce = /(?:^|[?&])nonce=[0-9a-f]{64}(?:&|$)/i.test(rawSearch);
-          var isNativeInit = /(?:^|[?&])platform=native(?:&|$)/i.test(rawSearch) && /(?:^|[?&])state=knt1\.native\.(?:b2c|b2b)\.[0-9a-f]{32}(?:&|$)/i.test(rawSearch) && hasNativeNonce;
-          var hasNativeCbTok = /(?:^|[?&#])(?:id_token|code|error)=/i.test(rawSearch + '&' + rawHash);
-          var isNativeOAuth = isNativeInit || (hasNativeCbTok && /(?:^|[?&#])state=knt1\.native\.(?:b2c|b2b)\.[0-9a-f]{32}(?:&|$)/i.test(rawSearch + '&' + rawHash));
-          var hasOauthReturn = /(?:^|[?&#])(?:code|access_token|id_token|error)=/i.test(rawSearch + '&' + rawHash);
-          var hasKpassQuery = /(?:^|[?&])kpass=[^&#]+/i.test(rawSearch);
-          var purgeLegacyKey = function (k, cName) {
-            try { window.localStorage && window.localStorage.removeItem(k); } catch (eA) {}
-            try { window.sessionStorage && window.sessionStorage.removeItem(k); } catch (eB) {}
-            if (cName) {
-              try {
-                var secP = window.location.protocol === 'https:' ? '; Secure' : '';
-                document.cookie = cName + '=; Path=/; Max-Age=0; SameSite=Lax' + secP;
-              } catch (eC) {}
-            }
-          };
-          try {
-            purgeLegacyKey('@kinetic_founder_web_device_v1', 'knt_fpass_v1');
-            purgeLegacyKey('@kinetic_web_invite_grant_v286', 'knt_wgrant_v1');
-          } catch (ePurge) {}
-          var fnvMix = function (inp, seed) {
-            var h = seed >>> 0;
-            for (var i = 0; i < inp.length; i++) h = Math.imul(h ^ inp.charCodeAt(i), 0x01000193) >>> 0;
-            h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-            return (Math.imul(h ^ (h >>> 13), 0xc2b2ae35) ^ (h >>> 16)) >>> 0;
-          };
-          var hasValidFounder = false;
-          try {
-            var readKStorage = function (k, cName) {
-              var val = null;
-              try { val = window.localStorage && window.localStorage.getItem(k); } catch (e0) {}
-              if (!val) { try { val = window.sessionStorage && window.sessionStorage.getItem(k); } catch (e1) {} }
-              if (!val && cName) {
-                try {
-                  var pref = cName + '=';
-                  var partsC = String(document.cookie || '').split(';');
-                  for (var ci = 0; ci < partsC.length; ci++) {
-                    var itemC = partsC[ci].trim();
-                    if (itemC.indexOf(pref) === 0) { val = decodeURIComponent(itemC.slice(pref.length)); break; }
-                  }
-                } catch (e3) {}
-              }
-              if (val) { try { window.localStorage && window.localStorage.setItem(k, val); } catch (e4) {} }
-              return val;
-            };
-            var salt = readKStorage('@kinetic_device_cipher_salt_v1', 'knt_salt_v1');
-            var rawPass = readKStorage('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
-            if (salt && rawPass && rawPass.indexOf('kenc_v2:') === 0) {
-              var v2Salt = salt + ':kenc_v2';
-              var parts = rawPass.slice(8).split(':');
-              if (parts.length === 3 && parts[0] && parts[1] && parts[2] && (parts[2].length & 1) === 0) {
-                var fnvStep = function (stVal, idx, kSeed) {
-                  var h = (stVal ^ kSeed ^ Math.imul((idx + 1) >>> 0, 0x9e3779b9)) >>> 0;
-                  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-                  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
-                  return (h ^ (h >>> 16)) >>> 0;
-                };
-                var navUa = (typeof navigator !== 'undefined' ? navigator.userAgent || '' : '').slice(0, 48);
-                var fp = fnvMix('knt25|web||' + navUa, 0x9e3779b9).toString(16).padStart(8, '0');
-                var macIn = v2Salt + '|' + fp + '|' + parts[0] + '|' + parts[2];
-                var expMac = fnvMix(macIn, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + macIn, 0x27d4eb2f).toString(16).padStart(8, '0');
-                if (parts[1] === expMac) {
-                  var bLen = parts[2].length >>> 1;
-                  var outB = new Uint8Array(bLen);
-                  var keyStr = v2Salt + '|' + fp + '|' + parts[0];
-                  var kSeed = fnvMix(keyStr, 0x27d4eb2f);
-                  var cSt = fnvMix(keyStr, 0x811c9dc5);
-                  for (var bi = 0; bi < bLen; bi++) {
-                    if ((bi & 3) === 0) cSt = fnvStep(cSt, bi >>> 2, kSeed);
-                    outB[bi] = parseInt(parts[2].slice(bi * 2, bi * 2 + 2), 16) ^ ((cSt >>> ((bi & 3) * 8)) & 0xff);
-                  }
-                  var decoded = JSON.parse(new TextDecoder().decode(outB));
-                  var nowMs = Date.now();
-                  var okIss = decoded && decoded.v === 1 && decoded.issuer === 'kinetic_web_invite_v286' && typeof decoded.grantToken === 'string' && decoded.grantToken.indexOf('kwg1_') === 0;
-                  if (okIss && decoded.expiresAtMs > nowMs && decoded.issuedAtMs <= nowMs + 60000) {
-                    hasValidFounder = true;
-                  }
-                }
-              }
-            }
-            if (rawPass && !hasValidFounder) {
-              purgeLegacyKey('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
-            }
-          } catch (e2) {}
-          var hasLiveAuthSession = false;
-          try {
-            var nowEpochSec = Math.floor(Date.now() / 1000);
-            var decodeJwt = function (tok) {
-              if (typeof tok !== 'string' || tok.length > 4096) return null;
-              var segs = tok.split('.');
-              if (segs.length !== 3 || !segs[1]) return null;
-              var b64 = segs[1].replace(/-/g, '+').replace(/_/g, '/');
-              b64 += '==='.slice((b64.length + 3) % 4);
-              return JSON.parse(atob(b64));
-            };
-            var ls = window.localStorage;
-            if (ls) {
-              var sbKeys = [];
-              for (var si = 0; si < ls.length; si++) {
-                var sk = ls.key(si);
-                if (sk && /^sb-.*-auth-token$/.test(sk)) sbKeys.push(sk);
-              }
-              for (var ki = 0; ki < sbKeys.length; ki++) {
-                var keyName = sbKeys[ki];
-                var rawAuth = ls.getItem(keyName);
-                var keepAuthKey = false;
-                var liveJwt = false;
-                try {
-                  var parsedA = JSON.parse(rawAuth || '');
-                  var sessA = (parsedA && parsedA.currentSession) || parsedA;
-                  var tokA = sessA && typeof sessA.access_token === 'string' ? sessA.access_token.trim() : '';
-                  var refA = sessA && typeof sessA.refresh_token === 'string' ? sessA.refresh_token.trim() : '';
-                  var expAtA = sessA && typeof sessA.expires_at === 'number' ? sessA.expires_at : NaN;
-                  var claimsA = tokA ? decodeJwt(tokA) : null;
-                  var jwtExp = claimsA && typeof claimsA.exp === 'number' && isFinite(claimsA.exp) ? claimsA.exp : NaN;
-                  var tokShapeOk = /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/.test(tokA);
-                  liveJwt = Boolean(tokShapeOk && !isNaN(jwtExp) && jwtExp > nowEpochSec && (isNaN(expAtA) || expAtA > nowEpochSec));
-                  var uMail = String((sessA && sessA.user && sessA.user.email) || (claimsA && claimsA.email) || '').trim().toLowerCase();
-                  if (hasValidFounder) {
-                    keepAuthKey = Boolean(sessA && (tokA || refA));
-                  } else {
-                    var uMailHash = uMail ? fnvMix(uMail, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + uMail, 0x27d4eb2f).toString(16).padStart(8, '0') : '';
-                    keepAuthKey = Boolean(liveJwt && (uMail === 'admin@kineticapp.com.mx' || uMailHash === '57db9b14c2d9741d'));
-                  }
-                } catch (eParseA) {
-                  keepAuthKey = false;
-                }
-                if (keepAuthKey) {
-                  if (liveJwt) hasLiveAuthSession = true;
-                } else {
-                  purgeLegacyKey(keyName);
-                }
-              }
-            }
-            if (!hasValidFounder && !hasLiveAuthSession) {
-              purgeLegacyKey('kinetic_persisted_session_v1');
-              purgeLegacyKey('@kinetic_pending_oauth_mode_v1');
-            }
-          } catch (eAuthPurge) {}
-          if (!isAlwaysExempt && !(isOauthRoute && isNativeOAuth)) {
-            if ((!hasValidFounder && !hasLiveAuthSession) || (isOauthRoute && !hasOauthReturn)) {
-              var kpassQ = hasKpassQuery ? window.location.search : '';
-              window.location.replace('/' + kpassQ);
-              return;
-            }
-          }
-          if ((cleanRootSeg === '' || cleanRootSeg === 'index.html') && !hasKpassQuery && !hasOauthReturn && !hasLiveAuthSession && typeof document !== 'undefined') {
-            var qPart = rawSearch && rawSearch.charAt(0) === '?' ? rawSearch : '';
-            var obsTimer = null;
-            var mountPrepaintLanding = function () {
-              if (!document.body) return false;
-              var curP = String(window.location.pathname || '/');
-              if (curP !== '/' && curP !== '/index.html') return true;
-              if (!document.getElementById('kinetic-prepaint-landing')) {
-                var ifr = document.createElement('iframe');
-                ifr.id = 'kinetic-prepaint-landing';
-                ifr.title = 'KINETIC — Fitness, Deporte & Wellness';
-                ifr.src = '/landing.html' + (qPart ? (qPart.indexOf('v=297p0') === -1 ? qPart + '&v=297p0' : qPart) : '?v=297p0');
-                document.body.appendChild(ifr);
-              }
-              if (obsTimer) { clearTimeout(obsTimer); obsTimer = null; }
-              return true;
-            };
-            if (!mountPrepaintLanding()) {
-              if (typeof MutationObserver === 'function' && document.documentElement) {
-                var obs = new MutationObserver(function () {
-                  if (mountPrepaintLanding()) obs.disconnect();
-                });
-                obs.observe(document.documentElement, { childList: true, subtree: true });
-                obsTimer = setTimeout(function () { obs.disconnect(); mountPrepaintLanding(); }, 4000);
-              } else if (document.addEventListener) {
-                document.addEventListener('DOMContentLoaded', mountPrepaintLanding, { once: true });
-              }
-            }
-          }
-          try {
-            if (typeof navigator !== 'undefined' && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
-              navigator.serviceWorker.getRegistrations().then(function (regs) {
-                for (var ri = 0; ri < regs.length; ri++) {
-                  try { regs[ri].unregister(); } catch (eSwU) {}
-                }
-              }).catch(function () {});
-            }
-            if (typeof window !== 'undefined' && 'caches' in window && window.caches && typeof window.caches.keys === 'function') {
-              window.caches.keys().then(function (cKeys) {
-                for (var ci = 0; ci < cKeys.length; ci++) {
-                  try { window.caches.delete(cKeys[ci]); } catch (eCaD) {}
-                }
-              }).catch(function () {});
-            }
-          } catch (eSw) {}
-          var BOOT_RELOAD_KEY = '__kinetic_boot_reload_v1';
-          var mountBootFallbackLink = function () {
-            try {
-              if (typeof document === 'undefined' || !document.body) return;
-              if (document.getElementById('kinetic-prepaint-landing') || document.getElementById('kinetic-boot-fallback')) return;
-              var box = document.createElement('div');
-              box.id = 'kinetic-boot-fallback';
-              box.setAttribute('style', 'position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#050505;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;z-index:2147482000');
-              var h = document.createElement('div');
-              h.setAttribute('style', 'font-size:20px;font-weight:800;letter-spacing:3px;color:#00F0FF');
-              h.textContent = 'KINETIC';
-              var p = document.createElement('p');
-              p.setAttribute('style', 'margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#CBD5E1');
-              p.textContent = 'Actualiza esta vista para cargar la versión más reciente.';
-              var row = document.createElement('div');
-              row.setAttribute('style', 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center');
-              var aLand = document.createElement('a');
-              aLand.href = '/landing.html?v=297p0';
-              aLand.textContent = 'Abrir Kinetic';
-              aLand.setAttribute('style', 'padding:12px 20px;border-radius:999px;background:#00F0FF;color:#050505;font-weight:800;font-size:14px;text-decoration:none');
-              var aRetry = document.createElement('a');
-              aRetry.href = '/';
-              aRetry.textContent = 'Reintentar';
-              aRetry.setAttribute('style', 'padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none');
-              row.appendChild(aLand);
-              row.appendChild(aRetry);
-              box.appendChild(h);
-              box.appendChild(p);
-              box.appendChild(row);
-              document.body.appendChild(box);
-            } catch (eFb) {}
-          };
-          var recoverDeadBoot = function () {
-            try {
-              var reloaded = String(window.location.search || '').indexOf('_kr=') !== -1;
-              try { reloaded = reloaded || Boolean(window.sessionStorage && window.sessionStorage.getItem(BOOT_RELOAD_KEY) === '1'); } catch (eRs) {}
-              if (!reloaded) {
-                try { window.sessionStorage && window.sessionStorage.setItem(BOOT_RELOAD_KEY, '1'); } catch (eWs) {}
-                var sep = window.location.search ? '&' : '?';
-                var safePath = '/' + String(window.location.pathname || '/').replace(/^\/+/, '');
-                window.location.replace(window.location.origin + safePath + (window.location.search || '') + sep + '_kr=' + Date.now() + (window.location.hash || ''));
-                return;
-              }
-            } catch (eRec) {}
-            mountBootFallbackLink();
-          };
-          if (typeof window !== 'undefined' && window.addEventListener) {
-            window.addEventListener('error', function (ev) {
-              try {
-                var tgt = ev && ev.target;
-                if (tgt && tgt.tagName === 'SCRIPT' && typeof tgt.src === 'string' && tgt.src.indexOf('/_expo/') !== -1) {
-                  recoverDeadBoot();
-                }
-              } catch (eErrEv) {}
-            }, true);
-            window.addEventListener('unhandledrejection', function (ev) {
-              try {
-                var rMsg = String((ev && ev.reason && (ev.reason.message || ev.reason)) || '');
-                if (/ChunkLoadError|Loading chunk/i.test(rMsg)) recoverDeadBoot();
-              } catch (eRej) {}
-            });
-            var armBootWatchdog = function () {
-              setTimeout(function () {
-                try {
-                  var rootEl = document.getElementById('root');
-                  var hasRoot = Boolean(rootEl && rootEl.children && rootEl.children.length > 0);
-                  if (hasRoot) {
-                    try { window.sessionStorage && window.sessionStorage.removeItem(BOOT_RELOAD_KEY); } catch (eCl) {}
-                    return;
-                  }
-                  if (!document.getElementById('kinetic-prepaint-landing')) recoverDeadBoot();
-                } catch (eWd) {}
-              }, 5500);
-            };
-            if (typeof document !== 'undefined' && document.readyState === 'loading') {
-              document.addEventListener('DOMContentLoaded', armBootWatchdog, { once: true });
-            } else {
-              armBootWatchdog();
-            }
-          }
-        } catch (e) {}
-        try {
-          var t =
-            window.localStorage &&
-            window.localStorage.getItem('@kinetic_user_theme_pref') === 'light'
-              ? 'light'
-              : 'dark';
-          var bg = t === 'light' ? '#ECF1F8' : '#050505';
-          var r = document.documentElement;
-          r.setAttribute('data-kinetic-theme', t);
-          r.dataset.theme = t;
-          r.style.backgroundColor = bg;
-          var l =
-            window.localStorage &&
-            (window.localStorage.getItem('@kinetic_language_v25') ||
-              window.localStorage.getItem('@kinetic_user_lang_pref'));
-          if (l === 'es' || l === 'en') r.lang = l;
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', bg);
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="preload" as="image" href="/logo.png" fetchpriority="high" />
-    <link rel="preload" as="image" href="/kinetic-mark.png" />
-    <link rel="manifest" href="/manifest.json?v=274" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=274" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=274" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=274" />
-    <link rel="shortcut icon" href="/favicon.png?v=274" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=274" />
-    <meta property="og:image" content="/icon-512.png?v=274" />
-  <meta name="theme-color" content="#00F0FF">
-<link rel="icon" href="/favicon.ico"/></head>
-  <body>
-    <noscript>Necesitas habilitar JavaScript para ejecutar Kinetic.</noscript>
-    <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-47f39f4891699e38b39cc3325c9c4f3a.js" defer></script><script src="/_expo/static/js/web/entry-d7cf5ac5e7916533a9b1cea82be5782c.js" defer></script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kinetic Corporativo — Bienestar para Empresas y Hoteles</title>
+  <meta name="description" content="Llave digital en +230 disciplinas para empresas y hoteles: 3 modalidades flexibles, +5% a +10% bono en KC, Cero Descuento al Afiliado y privacidad LFPDPPP 2025." />
+  <meta name="color-scheme" content="dark light" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2910" />
+  <link rel="stylesheet" href="/kinetic-public-shell.css" />
+  <link rel="stylesheet" href="/kinetic-public-components.css" />
+  <style>
+    :root { --bg: #050505; --surface: #090C12; --surface-2: #121726; --border: rgba(255, 255, 255, 0.14); --border-hi: rgba(255, 255, 255, 0.24); --purple: #A855F7; --purple-aaa: #E9D5FF; --cyan: #00F0FF; --green: #00FF66; --text: #FFFFFF; --text-sec: #CBD5E1; --text-muted: #8E9BB0; --danger-bg: #2A0D14; --danger-fg: #FCA5A5; --radius: 24px; }
+    html[data-theme="light"] { --bg: #F4F7FB; --surface: #FFFFFF; --surface-2: #F1F5F9; --border: rgba(15, 23, 42, 0.16); --border-hi: rgba(15, 23, 42, 0.26); --purple: #6D28D9; --purple-aaa: #4C1D95; --cyan: #005A6E; --green: #047857; --text: #0F172A; --text-sec: #334155; --text-muted: #475569; --danger-bg: #FEF2F2; --danger-fg: #991B1B; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); max-width: 100%; overflow-x: clip; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    main { overflow-x: hidden; padding: 18px 0 40px; display: flex; flex-direction: column; gap: 18px; }
+    input, button { font-family: inherit; font-size: 16px; }
+    button { border: none; background: none; color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2.5px solid var(--cyan); outline-offset: 3px; box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.25); }
+    .skip-link { position: fixed; left: -9999px; top: 10px; z-index: 200; padding: 10px 16px; border-radius: 10px; background: #050505; color: #00F0FF; border: 2px solid #00F0FF; font-weight: 800; font-size: 14px; }
+    .skip-link:focus, .skip-link:focus-visible { left: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .spotlight { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.85; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 18%), rgba(168, 85, 247, 0.14), rgba(0, 240, 255, 0.05) 36%, transparent 68%); }
+    @media (prefers-reduced-motion: reduce) { .spotlight { display: none; } }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    .hero, .card { background: var(--surface); border: 1px solid var(--border); border-top-color: var(--border-hi); border-bottom: 3.5px solid #020617; border-radius: 26px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 50px rgba(0, 0, 0, 0.38); }
+    .card { padding: 22px; min-width: 0; }
+    html[data-theme="light"] .hero, html[data-theme="light"] .card { box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border-bottom-color: rgba(15, 23, 42, 0.18); }
+    h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.07; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.9px; }
+    .tone-cyan { color: var(--cyan); }
+    .lead { color: var(--text-sec); font-size: 16.5px; max-width: 58ch; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-cyan { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 14px; background: var(--cyan); color: #050505; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.45); border-bottom: 3px solid #020617; }
+    html[data-theme="light"] .btn-cyan { background: #005A6E; color: #FFFFFF; border-bottom-color: #003E4D; }
+    .btn-violet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; background: rgba(168, 85, 247, 0.16); color: var(--purple-aaa); border: 1px solid var(--purple); min-height: 44px; }
+    html[data-theme="light"] .btn-violet { background: rgba(109, 40, 217, 0.1); }
+    .eyebrow { color: var(--cyan); font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+    .card h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .card p.sub { color: var(--text-sec); font-size: 14px; margin-bottom: 14px; }
+    .corp-calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
+    .corp-controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .step-lbl { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.7px; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn { padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-sec); min-height: 38px; text-align: center; }
+    .chip-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+    html[data-theme="light"] .chip-btn.active { background: rgba(0, 90, 110, 0.1); }
+    .range-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 24px; cursor: pointer; }
+    .num-inp { width: 98px; flex-shrink: 0; text-align: center; font-weight: 800; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 40px; font-size: 16px !important; }
+    .kpi-panel { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .kpi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .kpi-label { font-size: 11.5px; color: var(--text-sec); font-weight: 700; }
+    .kpi-num { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; color: var(--green); line-height: 1.1; margin: 4px 0; }
+    .kpi-subgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mini-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; min-width: 0; }
+    .mini-v { display: block; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 3px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .field input { width: 100%; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 44px; font-size: 16px !important; }
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; font-size: 13px; color: var(--text-sec); }
+    .consent-row input { width: 20px; height: 20px; min-width: 20px; margin-top: 2px; accent-color: var(--cyan); cursor: pointer; }
+    .err { display: none; padding: 10px 14px; border-radius: 10px; background: var(--danger-bg); color: var(--danger-fg); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+    .ack { display: none; background: var(--surface-2); border: 1px solid var(--green); border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .ack pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13.5px; color: var(--text-sec); background: var(--bg); padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin: 10px 0; }
+    .sheet-overlay { position: fixed; inset: 0; z-index: 150; background: rgba(5, 5, 5, 0.82); backdrop-filter: blur(18px); display: none; align-items: flex-end; justify-content: center; padding: 16px; }
+    html[data-theme="light"] .sheet-overlay { background: rgba(15, 23, 42, 0.72); }
+    .sheet-overlay.open { display: flex; }
+    @media (min-width: 720px) { .sheet-overlay { align-items: center; } }
+    .sheet-box { width: min(540px, 100%); max-height: 88dvh; overflow-y: auto; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-hi); padding: 24px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75); }
+    .sheet-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sheet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 14px 0 20px; }
+    .sheet-list li { font-size: 14px; color: var(--text-sec); display: flex; gap: 9px; align-items: flex-start; line-height: 1.5; }
+    .concierge-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 80; height: 38px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--cyan); display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: opacity 0.12s ease; }
+    .concierge-fab.fab-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+    @media (max-width: 960px) { .corp-calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .grid-2 { grid-template-columns: 1fr; } .concierge-fab { display: none !important; } .card { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <a href="#simuladorCorp" class="skip-link" id="skipLink">Saltar al simulador corporativo</a>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div id="kineticShellMount" data-route="corporativo"></div>
+  <script src="/kinetic-public-shell.js"></script>
+  <main class="wrap">
+    <section id="heroCorp" class="hero k-hero-stage k-hero-clear">
+      <img id="corpHeroImg" class="k-hero-img" src="/hero/corp-1.jpg" alt="" aria-hidden="true" />
+      <div class="k-hero-vignette" aria-hidden="true"></div>
+      <canvas id="corpHeroCanvas" class="k-hero-canvas" aria-hidden="true"></canvas>
+      <div class="k-hero-fg k-hero-clear-fg">
+        <div class="k-hero-pill" data-ci18n="heroTag">KINETIC CORPORATIVO · TALENTO Y HOSPITALIDAD</div>
+        <h1 id="corpHeroTitle">Retén al mejor talento con <span class="tone-cyan">bienestar físico sin fricción.</span></h1>
+        <p class="lead" data-ci18n="heroLead">Una llave digital portátil en +230 disciplinas para empresas y hoteles — sin plazos forzosos, reportes agregados para RH y acceso prioritario en sedes top.</p>
+        <div class="cta-row">
+          <a href="#propuesta" class="btn-cyan" data-ci18n="ctaQuote">Cotizar Plan Corporativo ›</a>
+          <a href="#simuladorCorp" class="btn-violet" data-ci18n="ctaModalities">Ver Modalidades</a>
+        </div>
+        <div class="k-hero-controls">
+          <div id="corpHeroDots" class="scene-dots">
+            <button type="button" class="scene-dot active" data-scene="0" aria-label="Escena 1" aria-pressed="true"></button>
+            <button type="button" class="scene-dot" data-scene="1" aria-label="Escena 2" aria-pressed="false"></button>
+            <button type="button" class="scene-dot" data-scene="2" aria-label="Escena 3" aria-pressed="false"></button>
+          </div>
+          <button type="button" id="corpHeroPauseBtn" class="media-toggle" aria-label="Pausar o reproducir carrusel" aria-pressed="false">⏸</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="k-quick-strip" aria-label="Accesos rápidos corporativos">
+      <div class="k-quick-grid">
+        <button type="button" class="k-quick-item" data-cdetail="zero-discount" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg><span class="k-quick-label" data-cq-key="qZero">Calidad 100%</span></button>
+        <button type="button" class="k-quick-item" data-cdetail="modalities" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg><span class="k-quick-label" data-cq-key="qMod">3 Modalidades</span></button>
+        <button type="button" class="k-quick-item" data-cdetail="privacy" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="k-quick-label" data-cq-key="qPriv">Privacidad RH</span></button>
+        <button type="button" class="k-quick-item" data-cdetail="hotels" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h2M13 9h2M9 13h2M13 13h2"/></svg><span class="k-quick-label" data-cq-key="qHotels">Hoteles</span></button>
+        <button type="button" class="k-quick-item" data-cdetail="portability" aria-haspopup="dialog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5l-5 2 2 5 5-2-2-5z"/></svg><span class="k-quick-label" data-cq-key="qPort">Portabilidad</span></button>
+      </div>
+    </section>
+
+    <section id="ventajasCorp" class="k-plus-grid" aria-label="Pilares corporativos complementarios">
+      <button type="button" class="k-plus-card" data-cdetail="zero-discount" aria-haspopup="dialog">
+        <div class="k-plus-head"><span class="k-plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="k-plus-tag" data-ci18n="m1Tag">SIN RESTRICCIONES</span></div>
+        <div class="k-plus-foot"><div><div class="k-plus-title" data-ci18n="m1T">Cero Descuento al Afiliado</div><p class="k-plus-desc" data-ci18n="m1B">Tarifa íntegra al club + bono +5% a +10% en KC sin cupos limitados.</p></div><span class="k-plus-circle" aria-hidden="true">+</span></div>
+      </button>
+      <button type="button" class="k-plus-card" data-cdetail="modalities" aria-haspopup="dialog">
+        <div class="k-plus-head"><span class="k-plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="2" stroke="var(--purple)" stroke-width="1.8"/><rect x="3" y="10" width="18" height="4" rx="2" stroke="var(--purple)" stroke-width="1.8"/><rect x="3" y="16" width="18" height="4" rx="2" stroke="var(--purple)" stroke-width="1.8"/></svg></span><span class="k-plus-tag" data-ci18n="m2Tag">3 ESQUEMAS RH</span></div>
+        <div class="k-plus-foot"><div><div class="k-plus-title" data-ci18n="m2T">Full, Co-Pago o Red $0</div><p class="k-plus-desc" data-ci18n="m2B">Ajusta la aportación patronal mes a mes sin plazos forzosos.</p></div><span class="k-plus-circle" aria-hidden="true">+</span></div>
+      </button>
+      <button type="button" class="k-plus-card" data-cdetail="privacy" aria-haspopup="dialog">
+        <div class="k-plus-head"><span class="k-plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="3" stroke="var(--green)" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="var(--green)" stroke-width="1.8"/></svg></span><span class="k-plus-tag" data-ci18n="m3Tag">LFPDPPP 2025 / SABG</span></div>
+        <div class="k-plus-foot"><div><div class="k-plus-title" data-ci18n="m3T">Privacidad RH y CFDI 4.0</div><p class="k-plus-desc" data-ci18n="m3B">Métricas agregadas anónimas, cero datos médicos y factura deducible.</p></div><span class="k-plus-circle" aria-hidden="true">+</span></div>
+      </button>
+      <button type="button" class="k-plus-card" data-cdetail="hotels" aria-haspopup="dialog">
+        <div class="k-plus-head"><span class="k-plus-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h2M13 9h2M9 13h2M13 13h2" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="k-plus-tag" data-ci18n="m4Tag">HOSPITALIDAD</span></div>
+        <div class="k-plus-foot"><div><div class="k-plus-title" data-ci18n="m4T">Hoteles &amp; Concierge</div><p class="k-plus-desc" data-ci18n="m4B">Activa huéspedes VIP y viajeros ejecutivos en sedes verificadas.</p></div><span class="k-plus-circle" aria-hidden="true">+</span></div>
+      </button>
+    </section>
+
+    <section id="simuladorCorp" class="card" aria-labelledby="corpSimTitle">
+      <div class="eyebrow" data-ci18n="simEyebrow">SIMULADOR INTERACTIVO RH / FINANZAS</div>
+      <h2 id="corpSimTitle" data-ci18n="simTitle">Simula tu plan de bienestar corporativo</h2>
+      <p class="sub" data-ci18n="simSub">1 KC = $1.00 MXN en múltiplos de 10 KC. Bono +5% a +10% sin recortar tarifas a las sedes.</p>
+
+      <div class="corp-calc-grid">
+        <div class="corp-controls">
+          <div>
+            <span class="step-lbl" data-ci18n="step1Lbl">1. Modalidad de beneficio</span>
+            <div class="chip-row" role="group" aria-label="Modalidad corporativa">
+              <button type="button" class="chip-btn active" data-cmod="full_empresa" aria-pressed="true" data-ci18n="modFull">Full 100% Empresa</button>
+              <button type="button" class="chip-btn" data-cmod="copago_compartido" aria-pressed="false" data-ci18n="modCopay">Co-Pago Compartido</button>
+              <button type="button" class="chip-btn" data-cmod="beneficio_red" aria-pressed="false" data-ci18n="modRed">Red ($0)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="step-lbl" data-ci18n="step2Lbl">2. Colaboradores (10 – 2,000)</span>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-chead="25">25</button>
+              <button type="button" class="chip-btn active" data-chead="100">100</button>
+              <button type="button" class="chip-btn" data-chead="300">300</button>
+              <button type="button" class="chip-btn" data-chead="1000">1,000</button>
+            </div>
+            <div class="range-row">
+              <input id="corpRngHead" type="range" min="10" max="2000" step="5" value="100" aria-label="Ajustar colaboradores" />
+              <input id="corpInpHead" class="num-inp" type="number" min="10" max="2000" step="1" value="100" inputmode="numeric" aria-label="Número exacto de colaboradores" />
+            </div>
+          </div>
+
+          <div>
+            <span class="step-lbl" data-ci18n="step3Lbl">3. Presupuesto mensual / colaborador (KC)</span>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-cbudget="500">500 KC</button>
+              <button type="button" class="chip-btn active" data-cbudget="1000">1,000 KC</button>
+              <button type="button" class="chip-btn" data-cbudget="1500">1,500 KC</button>
+              <button type="button" class="chip-btn" data-cbudget="2500">2,500 KC</button>
+            </div>
+            <div class="range-row">
+              <input id="corpRngBudget" type="range" min="200" max="5000" step="50" value="1000" aria-label="Ajustar presupuesto mensual en KC" />
+              <input id="corpInpBudget" class="num-inp" type="number" min="200" max="10000" step="10" value="1000" inputmode="numeric" aria-label="Presupuesto exacto por colaborador" />
+            </div>
+          </div>
+
+          <div id="corpSplitWrap" style="display:none;">
+            <span class="step-lbl" id="corpSplitLbl">Aportación patronal en Co-Pago (50%)</span>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-csplit="30">30%</button>
+              <button type="button" class="chip-btn active" data-csplit="50">50%</button>
+              <button type="button" class="chip-btn" data-csplit="70">70%</button>
+            </div>
+            <div class="range-row">
+              <input id="corpRngSplit" type="range" min="10" max="90" step="5" value="50" aria-label="Porcentaje de aportación empresa" />
+            </div>
+          </div>
+
+          <div id="corpStep4Adoption" data-testid="corp-step-4-adoption">
+            <span class="step-lbl" data-ci18n="step4Lbl">4. Adopción estimada del equipo</span>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-cadopt="25">25%</button>
+              <button type="button" class="chip-btn" data-cadopt="50">50%</button>
+              <button type="button" class="chip-btn active" data-cadopt="75">75%</button>
+              <button type="button" class="chip-btn" data-cadopt="100">100%</button>
+            </div>
+          </div>
+        </div>
+
+        <aside id="corpExecSummary" data-testid="corp-exec-summary" class="kpi-panel" aria-live="polite">
+          <div class="kpi-head">
+            <div>
+              <div class="eyebrow" style="margin:0" data-ci18n="execTag">RESUMEN EJECUTIVO MENSUAL</div>
+              <div class="kpi-num" id="corpOutInvest">$75,000 MXN</div>
+              <div class="kpi-label" id="corpOutSub">75 colaboradores activos · Inversión mensual empresa</div>
+            </div>
+            <button type="button" class="k-plus-circle" data-cdetail="calc-detail" aria-haspopup="dialog" aria-label="Ver detalle del simulador corporativo">+</button>
+          </div>
+          <div class="kpi-subgrid">
+            <div class="mini-kpi"><span class="kpi-label" data-ci18n="kpiPowerLbl">Poder de compra equipo</span><span class="mini-v tone-cyan" id="corpOutPower">80,250 KC</span></div>
+            <div class="mini-kpi"><span class="kpi-label" data-ci18n="kpiBonusLbl">Bono volumen Kinetic</span><span class="mini-v" id="corpOutBonus">+7% (+5,250 KC)</span></div>
+            <div class="mini-kpi"><span class="kpi-label" data-ci18n="kpiActiveLbl">Activos estimados</span><span class="mini-v" id="corpOutActive">75 / 100</span></div>
+            <div class="mini-kpi" id="corpOutEmpCard"><span class="kpi-label" data-ci18n="kpiEmpLbl">Aportación equipo</span><span class="mini-v" id="corpOutEmp">$0 MXN</span></div>
+          </div>
+          <p class="kpi-label" data-ci18n="execQualityNote">100% de tarifa publicada garantizada en sedes top — cero horarios de segunda categoría.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="propuesta" class="card" aria-labelledby="corpLeadTitle">
+      <div class="eyebrow" data-ci18n="leadEyebrow">PROPUESTA CORPORATIVA A MEDIDA</div>
+      <h2 id="corpLeadTitle" data-ci18n="leadTitle">Solicita tu Convenio Corporativo</h2>
+      <p class="sub" data-ci18n="leadSub">Propuesta sin compromiso con folio de seguimiento inmediato bajo LFPDPPP 2025 ante la SABG.</p>
+
+      <form id="corpLeadForm" novalidate>
+        <input id="corpHp" type="text" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <div class="grid-2">
+          <div class="field"><label for="corpCompany" data-ci18n="lblCompany">Empresa u Hotel *</label><input id="corpCompany" type="text" required maxlength="100" placeholder="Ej. Grupo Hotelero / Empresa Tech" autocomplete="organization" /></div>
+          <div class="field"><label for="corpContact" data-ci18n="lblContact">Nombre de contacto y cargo *</label><input id="corpContact" type="text" required maxlength="120" placeholder="Ej. Dirección de RH / Finanzas" autocomplete="name" /></div>
+          <div class="field"><label for="corpEmail" data-ci18n="lblEmail">Correo corporativo *</label><input id="corpEmail" type="email" required maxlength="120" placeholder="rh@tuempresa.mx" autocomplete="email" autocapitalize="none" /></div>
+          <div class="field"><label for="corpPhone" data-ci18n="lblPhone">Teléfono o WhatsApp (opcional)</label><input id="corpPhone" type="tel" maxlength="20" placeholder="10 dígitos (opcional)" inputmode="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="corpZone" data-ci18n="lblZone">Ciudad y colonia o zona *</label><input id="corpZone" type="text" required maxlength="120" placeholder="Ej. Tu ciudad y colonia o zona" /></div>
+          <div class="field">
+            <label data-ci18n="lblRange">Tamaño de plantilla</label>
+            <div class="chip-row" style="margin-top:4px;">
+              <button type="button" class="chip-btn" data-crange="10-49">10-49</button>
+              <button type="button" class="chip-btn active" data-crange="50-199">50-199</button>
+              <button type="button" class="chip-btn" data-crange="200-499">200-499</button>
+              <button type="button" class="chip-btn" data-crange="500+">500+</button>
+            </div>
+          </div>
+        </div>
+        <label class="consent-row" for="corpConsent"><input id="corpConsent" type="checkbox" /><span id="corpConsentTxt">Acepto el <a href="/privacidad/" style="color:var(--cyan);text-decoration:underline;font-weight:700;">Aviso de Privacidad</a> bajo LFPDPPP 2025 / SABG y autorizo contacto sobre mi propuesta corporativa.</span></label>
+        <div id="corpErr" class="err" role="alert"></div>
+        <button type="submit" id="corpSubmitBtn" class="btn-cyan" data-ci18n="btnSubmit">Solicitar Propuesta Corporativa ›</button>
+      </form>
+
+      <div id="corpAck" class="ack" aria-live="polite">
+        <strong style="color:var(--green);font-size:17px;" id="corpAckHeading">Convenio registrado • Folio KNT-CORP-0000</strong>
+        <pre id="corpAckSummary"></pre>
+        <div class="cta-row"><a id="corpMailtoLink" href="mailto:soporte@kineticapp.com.mx" class="btn-violet" data-ci18n="btnMailto">Enviar correo prellenado (soporte@kineticapp.com.mx) ›</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kineticFooterMount"></div>
+  <button type="button" id="corpConciergeFab" class="concierge-fab" aria-label="Abrir asistente Concierge 24/7">✦ <span>Concierge 24/7</span></button>
+  <div id="corpSheetOverlay" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-box">
+      <div class="sheet-top"><span id="sheetTag" style="font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--cyan)">KINETIC</span><button type="button" id="sheetCloseBtn" class="menu-btn" aria-label="Cerrar">✕</button></div>
+      <h3 id="sheetTitle" style="font-size:22px;line-height:1.18;margin-bottom:6px"></h3>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <script defer src="/kinetic-concierge-web.js"></script>
+  <script defer src="/corporativo-flagship.js"></script>
+  <script defer src="/kinetic-public-footer.js"></script>
 </body>
 </html>

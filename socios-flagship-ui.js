@@ -19,6 +19,9 @@
     'qr-offline': { tag: { es: 'LLAVE QR 60S + OFFLINE 24H', en: '60S QR KEY + 24H OFFLINE' }, title: { es: 'Check-in instantáneo sin filas ni hardware', en: 'Instant check-in with zero hardware' },
       bullets: { es: ['La Llave QR dinámica rota cada 60 segundos y libera al instante el 60% pendiente al escanear en recepción.', 'Cola de respaldo offline hasta 24h por si cae la señal o Wi-Fi de tu sede.', 'Opera desde cualquier navegador móvil o tablet dentro del Portal de Socios.'],
         en: ['Dynamic QR Keys rotate every 60 seconds and immediately unlock the remaining 60% at reception check-in.', 'Built-in 24h offline queue resilience if venue Wi-Fi or cellular signal drops.', 'Runs on any mobile browser or tablet inside your Partner Portal.'] } },
+    'live-payout': { tag: { es: 'ARQUITECTURA DE COBRO EN VIVO', en: 'LIVE PAYOUT ARCHITECTURE' }, title: { es: 'Reparto 80/20 Fundadoras vs 75/25 Lista', en: '80/20 Founding vs 75/25 List Split' },
+      bullets: { es: ['Cero renta fija mensual ($0.00 MXN/mes) y cobro al 100% sobre tu tarifa publicada sin descuentos.', 'Programa 12×12 Sedes Fundadoras (80% Sede / 20% Kinetic) o Tarifa Oficial de Lista (75% Sede / 25% Kinetic, pasarela absorbida).', 'Apartado 40% Escrow anti-inasistencias (<4h) + liberación 60% con QR dinámico de 60s y dispersión SPEI cada miércoles.'],
+        en: ['Zero monthly subscription ($0.00 MXN/mo) and 100% of your published rate honored with zero discounts.', '12×12 Founding Venues Program (80% Partner / 20% Kinetic) or Official List Rate (75% Partner / 25% Kinetic, gateway absorbed).', '40% Escrow no-show protection (<4h) + 60% unlock via 60s dynamic QR and Wednesday SPEI payouts.'] } },
     'sim-detail': { tag: { es: 'DESGLOSE DEL SIMULADOR', en: 'SIMULATOR BREAKDOWN' }, title: { es: 'Cómo calculamos tu ingreso en horas valle', en: 'How off-peak recovered revenue works' },
       bullets: { es: ['Bruto semanal = (lugares valle × tarifa) + (inasistencias <4h × 40% Garantía No-Show).', 'Neto SPEI semanal y mensual = Bruto × 80% (Fundadoras 12×12 / Promo 3m) o 75% (Tarifa Lista), sin decimales ocultos.', 'La tarjeta Garantía 40% muestra el monto bruto reservado por inasistencias antes del reparto SPEI.'],
         en: ['Weekly gross = (off-peak spots × rate) + (no-shows <4h × 40% No-Show Shield).', 'Weekly & monthly net SPEI = Gross × 80% (12×12 Founding / 3-mo Promo) or 75% (List Rate).', 'The 40% Shield metric shows gross protected booking deposits prior to SPEI split.'] } },
@@ -98,13 +101,13 @@
     if (byId('sheetCloseBtn')) byId('sheetCloseBtn').focus();
   }
 
-  function openDetail(key, origin) {
-    var item = DETAILS[key];
+  function openDetail(keyOrSpec, origin) {
+    var item = typeof keyOrSpec === 'object' && keyOrSpec !== null ? keyOrSpec : DETAILS[keyOrSpec];
     if (!item) return;
     var wrap = document.createElement('div');
     var ul = document.createElement('ul');
     ul.className = 'sheet-list';
-    item.bullets[state.lang].forEach(function (txt) {
+    (item.bullets[state.lang] || []).forEach(function (txt) {
       var li = document.createElement('li');
       var dot = document.createElement('span'); dot.style.color = 'var(--cyan)'; dot.textContent = '•';
       var sp = document.createElement('span'); sp.textContent = txt;
@@ -118,6 +121,7 @@
     wrap.appendChild(cta);
     showSheet(item.tag[state.lang], item.title[state.lang], wrap, origin);
   }
+  window.__kineticOpenSociosDetail = openDetail;
 
   function openConcierge(focusOrigin) {
     if (typeof window.__kineticOpenUnifiedConcierge !== 'function') return;

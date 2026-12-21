@@ -61,7 +61,8 @@
     { id: 'recovery', es: 'Fisioterapia / Recovery', en: 'Physio / Recovery', kc: 350 },
   ];
   var DISC_PRICES = {};
-  DISC_CATALOG.forEach(function (d) { DISC_PRICES[d.id] = d.kc; });
+  var DISC_BY_ID = {};
+  DISC_CATALOG.forEach(function (d) { DISC_PRICES[d.id] = d.kc; DISC_BY_ID[d.id] = d; });
   var VIP_META = {
     bronze: {
       priceMxn: 699, kcIncluded: 600,
@@ -204,36 +205,93 @@
     setText('demoQrBadge', isEn ? '60s Dynamic QR Key · Up to 24h offline' : 'Llave QR dinámica 60s · Hasta 24h sin internet');
   }
 
-  function populateB2cSelects() {
+  function closeB2cPicker() {
+    var ov = byId('b2cPickerOverlay');
+    if (!ov || !ov.classList.contains('open')) return;
+    ov.classList.remove('open');
+    ov.setAttribute('aria-hidden', 'true');
+    var trig = byId('b2cDiscSelect');
+    if (trig) {
+      trig.setAttribute('aria-expanded', 'false');
+      if (typeof trig.focus === 'function') trig.focus();
+    }
+  }
+
+  function renderB2cPickerList() {
+    var listEl = byId('b2cPickerList');
+    if (!listEl) return;
+    var isEn = state.lang === 'en';
+    setText('b2cPickerTag', isEn ? '18 KINETIC DISCIPLINES' : '18 DISCIPLINAS KINETIC');
+    setText('b2cPickerTitle', isEn ? 'Choose your discipline' : 'Elige tu disciplina');
+    var closeBtn = byId('b2cPickerCloseBtn');
+    if (closeBtn) closeBtn.setAttribute('aria-label', isEn ? 'Close list' : 'Cerrar lista');
+    listEl.textContent = '';
+    DISC_CATALOG.forEach(function (item) {
+      var act = item.id === state.discipline;
+      var opt = document.createElement('button');
+      opt.type = 'button'; opt.className = 'k-picker-opt' + (act ? ' active' : '');
+      opt.setAttribute('data-picker-disc', item.id); opt.setAttribute('aria-pressed', act ? 'true' : 'false');
+      var left = document.createElement('span'); left.className = 'k-picker-opt-main';
+      var chk = document.createElement('span'); chk.className = 'k-picker-check'; chk.setAttribute('aria-hidden', 'true'); chk.textContent = act ? '✓' : '';
+      var nm = document.createElement('span'); nm.className = 'k-picker-opt-name'; nm.textContent = isEn ? item.en : item.es;
+      left.appendChild(chk); left.appendChild(nm);
+      var kc = document.createElement('span'); kc.className = 'k-picker-opt-kc'; kc.textContent = item.kc + ' KC';
+      opt.appendChild(left); opt.appendChild(kc);
+      opt.addEventListener('click', function () { state.discipline = item.id; syncB2cControls(); renderB2cSimulator(); closeB2cPicker(); });
+      listEl.appendChild(opt);
+    });
+  }
+
+  function ensureB2cPickerOverlay() {
+    var existing = byId('b2cPickerOverlay');
+    if (existing) return existing;
+    var ov = document.createElement('div');
+    ov.id = 'b2cPickerOverlay'; ov.className = 'sheet-overlay';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'b2cPickerTitle'); ov.setAttribute('aria-hidden', 'true');
+    var box = document.createElement('div'); box.className = 'sheet-box';
+    var top = document.createElement('div'); top.className = 'sheet-top';
+    var tag = document.createElement('span'); tag.id = 'b2cPickerTag';
+    tag.style.cssText = 'font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan)';
+    var clsBtn = document.createElement('button'); clsBtn.type = 'button'; clsBtn.id = 'b2cPickerCloseBtn'; clsBtn.className = 'menu-btn'; clsBtn.textContent = '✕';
+    clsBtn.addEventListener('click', closeB2cPicker);
+    top.appendChild(tag); top.appendChild(clsBtn);
+    var h3 = document.createElement('h3'); h3.id = 'b2cPickerTitle'; h3.className = 'font-display'; h3.style.cssText = 'font-size:22px;line-height:1.15';
+    var list = document.createElement('div'); list.id = 'b2cPickerList'; list.className = 'k-picker-list';
+    box.appendChild(top); box.appendChild(h3); box.appendChild(list); ov.appendChild(box);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) closeB2cPicker(); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+
+  function openB2cPicker() {
+    var ov = ensureB2cPickerOverlay();
+    renderB2cPickerList();
+    var trig = byId('b2cDiscSelect');
+    if (trig) trig.setAttribute('aria-expanded', 'true');
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+    var actBtn = ov.querySelector('.k-picker-opt.active') || byId('b2cPickerCloseBtn');
+    if (actBtn && typeof actBtn.focus === 'function') requestAnimationFrame(function () { actBtn.focus(); });
+  }
+
+  function syncB2cControls() {
     var isEn = state.lang === 'en';
     setText('b2cDiscLblEl', isEn ? '1. Discipline' : '1. Disciplina');
     setText('b2cFreqLblEl', isEn ? '2. Days / wk' : '2. Días / sem');
-    var discEl = byId('b2cDiscSelect');
-    if (discEl) {
-      var curD = state.discipline || discEl.value || 'pilates';
-      discEl.textContent = '';
-      DISC_CATALOG.forEach(function (item) {
-        var opt = document.createElement('option');
-        opt.value = item.id;
-        opt.textContent = (isEn ? item.en : item.es) + ' (' + item.kc + ' KC)';
-        discEl.appendChild(opt);
-      });
-      discEl.value = DISC_PRICES[curD] ? curD : 'pilates';
-      state.discipline = discEl.value;
-    }
-    var freqEl = byId('b2cFreqSelect');
-    if (freqEl) {
-      var curF = Math.min(7, Math.max(1, Number(state.freq || freqEl.value || 2)));
-      freqEl.textContent = '';
-      for (var d = 1; d <= 7; d += 1) {
-        var fOpt = document.createElement('option');
-        fOpt.value = String(d);
-        fOpt.textContent = d + ' ' + (d === 1 ? (isEn ? 'day' : 'día') : (isEn ? 'days' : 'días'));
-        freqEl.appendChild(fOpt);
-      }
-      freqEl.value = String(curF);
-      state.freq = curF;
-    }
+    var cur = DISC_BY_ID[state.discipline] || DISC_CATALOG[0];
+    state.discipline = cur.id;
+    setText('b2cDiscValue', isEn ? cur.en : cur.es);
+    setText('b2cDiscKc', cur.kc + ' KC');
+    var curF = Math.min(7, Math.max(1, Number(state.freq || 2)));
+    state.freq = curF;
+    document.querySelectorAll('[data-b2c-freq]').forEach(function (pill) {
+      var d = Number(pill.getAttribute('data-b2c-freq') || 0);
+      var act = d === curF;
+      pill.classList.toggle('active', act);
+      pill.setAttribute('aria-checked', act ? 'true' : 'false');
+      pill.setAttribute('aria-label', d + ' ' + (d === 1 ? (isEn ? 'day per week' : 'día por semana') : (isEn ? 'days per week' : 'días por semana')));
+    });
+    if (byId('b2cPickerOverlay')) renderB2cPickerList();
   }
 
   function renderB2cSimulator() {
@@ -312,33 +370,35 @@
       }
     });
 
-    var discEl = byId('b2cDiscSelect');
-    if (discEl) {
-      discEl.addEventListener('change', function () {
-        if (DISC_PRICES[discEl.value]) state.discipline = discEl.value;
-        renderB2cSimulator();
-      });
+    var discBtn = byId('b2cDiscSelect');
+    if (discBtn) {
+      discBtn.addEventListener('click', openB2cPicker);
     }
-    var freqEl = byId('b2cFreqSelect');
-    if (freqEl) {
-      freqEl.addEventListener('change', function () {
-        var val = Number(freqEl.value);
-        if (val >= 1 && val <= 7) state.freq = val;
-        renderB2cSimulator();
+    document.querySelectorAll('[data-b2c-freq]').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var val = Number(pill.getAttribute('data-b2c-freq'));
+        if (val >= 1 && val <= 7) {
+          state.freq = val;
+          syncB2cControls();
+          renderB2cSimulator();
+        }
       });
-    }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeB2cPicker();
+    });
 
     window.addEventListener('kinetic:lang-changed', function (ev) {
       var nextLang = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
       state.lang = nextLang;
       applyTheme(state.theme);
       renderDemo3d();
-      populateB2cSelects();
+      syncB2cControls();
       renderB2cSimulator();
     });
 
     renderDemo3d();
-    populateB2cSelects();
+    syncB2cControls();
     renderB2cSimulator();
   }
 
