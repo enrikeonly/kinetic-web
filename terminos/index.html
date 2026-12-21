@@ -1,397 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#050505" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://accounts.google.com; script-src 'self' 'sha256-Qcdi2iLPsX4SNy+aNASr4IcRbBvoRdbeBAp8/U71L+c=' https://accounts.google.com https://apis.google.com https://maps.googleapis.com https://maps.gstatic.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://images.pexels.com https://tile.openstreetmap.org https://tiles.openfreemap.org https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com https://*.ggpht.com https://*.stripe.com; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co wss://gcppxrlzxlgkuapktxvl.supabase.co https://accounts.google.com https://oauth2.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://maps.gstatic.com https://tiles.openfreemap.org https://tile.openstreetmap.org https://api.stripe.com https://r.stripe.com https://m.stripe.network; frame-src 'self' https://accounts.google.com https://js.stripe.com https://hooks.stripe.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="google" content="notranslate" />
-    <meta name="google" content="nopagereadaloud" />
-    <title>Kinetic — Red Élite de Entrenamiento</title>
-    <style id="kinetic-critical-boot">
-      html,
-      body,
-      #root {
-        background-color: #050505;
-        margin: 0;
-        padding: 0;
-        height: 100%;
-        min-height: 100%;
-      }
-      html[data-kinetic-theme='light'],
-      html[data-kinetic-theme='light'] body,
-      html[data-kinetic-theme='light'] #root,
-      html[data-theme='light'],
-      html[data-theme='light'] body,
-      html[data-theme='light'] #root {
-        background-color: #ecf1f8;
-      }
-      body {
-        overflow: hidden;
-      }
-      #root {
-        display: flex;
-        flex: 1;
-      }
-      #kinetic-prepaint-landing {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        min-height: 100vh;
-        opacity: 1;
-        border: 0;
-        margin: 0;
-        padding: 0;
-        display: block;
-        background-color: #050505;
-        z-index: 2147483000;
-      }
-      html[data-kinetic-theme='light'] #kinetic-prepaint-landing,
-      html[data-theme='light'] #kinetic-prepaint-landing {
-        background-color: #ecf1f8;
-      }
-    </style>
-    <script>
-      (function () {
-        try {
-          if (window.location.hostname === 'www.kineticapp.com.mx') {
-            window.location.replace('https://kineticapp.com.mx' + window.location.pathname + window.location.search + window.location.hash);
-            return;
-          }
-          if (window.location.pathname.replace(/\/+$/, '') === '/oauth' && window.location.hash && window.location.hash.indexOf('id_token=') !== -1) {
-            var hp = new URLSearchParams(window.location.hash.slice(1));
-            var idTok = String(hp.get('id_token') || '').trim();
-            var st = String(hp.get('state') || '').trim();
-            if (/^knt1\.native\.(b2c|b2b)\.[0-9a-f]{32}$/.test(st) && /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/.test(idTok)) {
-              if (window.history && window.history.replaceState) {
-                window.history.replaceState(null, '', '/oauth');
-              }
-              window.location.replace('kinetic://login#id_token=' + encodeURIComponent(idTok) + '&state=' + encodeURIComponent(st));
-              return;
-            }
-          }
-          var cleanRootSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/')[0] || '';
-          var isAlwaysExempt = cleanRootSeg === '' || cleanRootSeg === 'index.html' || cleanRootSeg === 'privacidad' || cleanRootSeg === 'terminos' || cleanRootSeg === 'corporativo';
-          var isOauthRoute = cleanRootSeg === 'oauth';
-          var rawSearch = String(window.location.search || '');
-          var rawHash = String(window.location.hash || '');
-          var hasNativeNonce = /(?:^|[?&])nonce=[0-9a-f]{64}(?:&|$)/i.test(rawSearch);
-          var isNativeInit = /(?:^|[?&])platform=native(?:&|$)/i.test(rawSearch) && /(?:^|[?&])state=knt1\.native\.(?:b2c|b2b)\.[0-9a-f]{32}(?:&|$)/i.test(rawSearch) && hasNativeNonce;
-          var hasNativeCbTok = /(?:^|[?&#])(?:id_token|code|error)=/i.test(rawSearch + '&' + rawHash);
-          var isNativeOAuth = isNativeInit || (hasNativeCbTok && /(?:^|[?&#])state=knt1\.native\.(?:b2c|b2b)\.[0-9a-f]{32}(?:&|$)/i.test(rawSearch + '&' + rawHash));
-          var hasOauthReturn = /(?:^|[?&#])(?:code|access_token|id_token|error)=/i.test(rawSearch + '&' + rawHash);
-          var hasKpassQuery = /(?:^|[?&])kpass=[^&#]+/i.test(rawSearch);
-          var purgeLegacyKey = function (k, cName) {
-            try { window.localStorage && window.localStorage.removeItem(k); } catch (eA) {}
-            try { window.sessionStorage && window.sessionStorage.removeItem(k); } catch (eB) {}
-            if (cName) {
-              try {
-                var secP = window.location.protocol === 'https:' ? '; Secure' : '';
-                document.cookie = cName + '=; Path=/; Max-Age=0; SameSite=Lax' + secP;
-              } catch (eC) {}
-            }
-          };
-          try {
-            purgeLegacyKey('@kinetic_founder_web_device_v1', 'knt_fpass_v1');
-            purgeLegacyKey('@kinetic_web_invite_grant_v286', 'knt_wgrant_v1');
-          } catch (ePurge) {}
-          var fnvMix = function (inp, seed) {
-            var h = seed >>> 0;
-            for (var i = 0; i < inp.length; i++) h = Math.imul(h ^ inp.charCodeAt(i), 0x01000193) >>> 0;
-            h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-            return (Math.imul(h ^ (h >>> 13), 0xc2b2ae35) ^ (h >>> 16)) >>> 0;
-          };
-          var hasValidFounder = false;
-          try {
-            var readKStorage = function (k, cName) {
-              var val = null;
-              try { val = window.localStorage && window.localStorage.getItem(k); } catch (e0) {}
-              if (!val) { try { val = window.sessionStorage && window.sessionStorage.getItem(k); } catch (e1) {} }
-              if (!val && cName) {
-                try {
-                  var pref = cName + '=';
-                  var partsC = String(document.cookie || '').split(';');
-                  for (var ci = 0; ci < partsC.length; ci++) {
-                    var itemC = partsC[ci].trim();
-                    if (itemC.indexOf(pref) === 0) { val = decodeURIComponent(itemC.slice(pref.length)); break; }
-                  }
-                } catch (e3) {}
-              }
-              if (val) { try { window.localStorage && window.localStorage.setItem(k, val); } catch (e4) {} }
-              return val;
-            };
-            var salt = readKStorage('@kinetic_device_cipher_salt_v1', 'knt_salt_v1');
-            var rawPass = readKStorage('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
-            if (salt && rawPass && rawPass.indexOf('kenc_v2:') === 0) {
-              var v2Salt = salt + ':kenc_v2';
-              var parts = rawPass.slice(8).split(':');
-              if (parts.length === 3 && parts[0] && parts[1] && parts[2] && (parts[2].length & 1) === 0) {
-                var fnvStep = function (stVal, idx, kSeed) {
-                  var h = (stVal ^ kSeed ^ Math.imul((idx + 1) >>> 0, 0x9e3779b9)) >>> 0;
-                  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
-                  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
-                  return (h ^ (h >>> 16)) >>> 0;
-                };
-                var navUa = (typeof navigator !== 'undefined' ? navigator.userAgent || '' : '').slice(0, 48);
-                var fp = fnvMix('knt25|web||' + navUa, 0x9e3779b9).toString(16).padStart(8, '0');
-                var macIn = v2Salt + '|' + fp + '|' + parts[0] + '|' + parts[2];
-                var expMac = fnvMix(macIn, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + macIn, 0x27d4eb2f).toString(16).padStart(8, '0');
-                if (parts[1] === expMac) {
-                  var bLen = parts[2].length >>> 1;
-                  var outB = new Uint8Array(bLen);
-                  var keyStr = v2Salt + '|' + fp + '|' + parts[0];
-                  var kSeed = fnvMix(keyStr, 0x27d4eb2f);
-                  var cSt = fnvMix(keyStr, 0x811c9dc5);
-                  for (var bi = 0; bi < bLen; bi++) {
-                    if ((bi & 3) === 0) cSt = fnvStep(cSt, bi >>> 2, kSeed);
-                    outB[bi] = parseInt(parts[2].slice(bi * 2, bi * 2 + 2), 16) ^ ((cSt >>> ((bi & 3) * 8)) & 0xff);
-                  }
-                  var decoded = JSON.parse(new TextDecoder().decode(outB));
-                  var nowMs = Date.now();
-                  var okIss = decoded && decoded.v === 1 && decoded.issuer === 'kinetic_web_invite_v286' && typeof decoded.grantToken === 'string' && decoded.grantToken.indexOf('kwg1_') === 0;
-                  if (okIss && decoded.expiresAtMs > nowMs && decoded.issuedAtMs <= nowMs + 60000) {
-                    hasValidFounder = true;
-                  }
-                }
-              }
-            }
-            if (rawPass && !hasValidFounder) {
-              purgeLegacyKey('@kinetic_web_invite_grant_kenc_v2', 'knt_wgrant_kenc_v2');
-            }
-          } catch (e2) {}
-          var hasLiveAuthSession = false;
-          try {
-            var nowEpochSec = Math.floor(Date.now() / 1000);
-            var decodeJwt = function (tok) {
-              if (typeof tok !== 'string' || tok.length > 4096) return null;
-              var segs = tok.split('.');
-              if (segs.length !== 3 || !segs[1]) return null;
-              var b64 = segs[1].replace(/-/g, '+').replace(/_/g, '/');
-              b64 += '==='.slice((b64.length + 3) % 4);
-              return JSON.parse(atob(b64));
-            };
-            var ls = window.localStorage;
-            if (ls) {
-              var sbKeys = [];
-              for (var si = 0; si < ls.length; si++) {
-                var sk = ls.key(si);
-                if (sk && /^sb-.*-auth-token$/.test(sk)) sbKeys.push(sk);
-              }
-              for (var ki = 0; ki < sbKeys.length; ki++) {
-                var keyName = sbKeys[ki];
-                var rawAuth = ls.getItem(keyName);
-                var keepAuthKey = false;
-                var liveJwt = false;
-                try {
-                  var parsedA = JSON.parse(rawAuth || '');
-                  var sessA = (parsedA && parsedA.currentSession) || parsedA;
-                  var tokA = sessA && typeof sessA.access_token === 'string' ? sessA.access_token.trim() : '';
-                  var refA = sessA && typeof sessA.refresh_token === 'string' ? sessA.refresh_token.trim() : '';
-                  var expAtA = sessA && typeof sessA.expires_at === 'number' ? sessA.expires_at : NaN;
-                  var claimsA = tokA ? decodeJwt(tokA) : null;
-                  var jwtExp = claimsA && typeof claimsA.exp === 'number' && isFinite(claimsA.exp) ? claimsA.exp : NaN;
-                  var tokShapeOk = /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}$/.test(tokA);
-                  liveJwt = Boolean(tokShapeOk && !isNaN(jwtExp) && jwtExp > nowEpochSec && (isNaN(expAtA) || expAtA > nowEpochSec));
-                  var uMail = String((sessA && sessA.user && sessA.user.email) || (claimsA && claimsA.email) || '').trim().toLowerCase();
-                  if (hasValidFounder) {
-                    keepAuthKey = Boolean(sessA && (tokA || refA));
-                  } else {
-                    var uMailHash = uMail ? fnvMix(uMail, 0x811c9dc5).toString(16).padStart(8, '0') + fnvMix('m:' + uMail, 0x27d4eb2f).toString(16).padStart(8, '0') : '';
-                    keepAuthKey = Boolean(liveJwt && (uMail === 'admin@kineticapp.com.mx' || uMailHash === '57db9b14c2d9741d'));
-                  }
-                } catch (eParseA) {
-                  keepAuthKey = false;
-                }
-                if (keepAuthKey) {
-                  if (liveJwt) hasLiveAuthSession = true;
-                } else {
-                  purgeLegacyKey(keyName);
-                }
-              }
-            }
-            if (!hasValidFounder && !hasLiveAuthSession) {
-              purgeLegacyKey('kinetic_persisted_session_v1');
-              purgeLegacyKey('@kinetic_pending_oauth_mode_v1');
-            }
-          } catch (eAuthPurge) {}
-          if (!isAlwaysExempt && !(isOauthRoute && isNativeOAuth)) {
-            if ((!hasValidFounder && !hasLiveAuthSession) || (isOauthRoute && !hasOauthReturn)) {
-              var kpassQ = hasKpassQuery ? window.location.search : '';
-              window.location.replace('/' + kpassQ);
-              return;
-            }
-          }
-          if ((cleanRootSeg === '' || cleanRootSeg === 'index.html') && !hasKpassQuery && !hasOauthReturn && !hasLiveAuthSession && typeof document !== 'undefined') {
-            var qPart = rawSearch && rawSearch.charAt(0) === '?' ? rawSearch : '';
-            var obsTimer = null;
-            var mountPrepaintLanding = function () {
-              if (!document.body) return false;
-              var curP = String(window.location.pathname || '/');
-              if (curP !== '/' && curP !== '/index.html') return true;
-              if (!document.getElementById('kinetic-prepaint-landing')) {
-                var ifr = document.createElement('iframe');
-                ifr.id = 'kinetic-prepaint-landing';
-                ifr.title = 'KINETIC — Fitness, Deporte & Wellness';
-                ifr.src = '/landing.html' + (qPart ? (qPart.indexOf('v=297p0') === -1 ? qPart + '&v=297p0' : qPart) : '?v=297p0');
-                document.body.appendChild(ifr);
-              }
-              if (obsTimer) { clearTimeout(obsTimer); obsTimer = null; }
-              return true;
-            };
-            if (!mountPrepaintLanding()) {
-              if (typeof MutationObserver === 'function' && document.documentElement) {
-                var obs = new MutationObserver(function () {
-                  if (mountPrepaintLanding()) obs.disconnect();
-                });
-                obs.observe(document.documentElement, { childList: true, subtree: true });
-                obsTimer = setTimeout(function () { obs.disconnect(); mountPrepaintLanding(); }, 4000);
-              } else if (document.addEventListener) {
-                document.addEventListener('DOMContentLoaded', mountPrepaintLanding, { once: true });
-              }
-            }
-          }
-          try {
-            if (typeof navigator !== 'undefined' && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
-              navigator.serviceWorker.getRegistrations().then(function (regs) {
-                for (var ri = 0; ri < regs.length; ri++) {
-                  try { regs[ri].unregister(); } catch (eSwU) {}
-                }
-              }).catch(function () {});
-            }
-            if (typeof window !== 'undefined' && 'caches' in window && window.caches && typeof window.caches.keys === 'function') {
-              window.caches.keys().then(function (cKeys) {
-                for (var ci = 0; ci < cKeys.length; ci++) {
-                  try { window.caches.delete(cKeys[ci]); } catch (eCaD) {}
-                }
-              }).catch(function () {});
-            }
-          } catch (eSw) {}
-          var BOOT_RELOAD_KEY = '__kinetic_boot_reload_v1';
-          var mountBootFallbackLink = function () {
-            try {
-              if (typeof document === 'undefined' || !document.body) return;
-              if (document.getElementById('kinetic-prepaint-landing') || document.getElementById('kinetic-boot-fallback')) return;
-              var box = document.createElement('div');
-              box.id = 'kinetic-boot-fallback';
-              box.setAttribute('style', 'position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#050505;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;z-index:2147482000');
-              var h = document.createElement('div');
-              h.setAttribute('style', 'font-size:20px;font-weight:800;letter-spacing:3px;color:#00F0FF');
-              h.textContent = 'KINETIC';
-              var p = document.createElement('p');
-              p.setAttribute('style', 'margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#CBD5E1');
-              p.textContent = 'Actualiza esta vista para cargar la versión más reciente.';
-              var row = document.createElement('div');
-              row.setAttribute('style', 'display:flex;gap:10px;flex-wrap:wrap;justify-content:center');
-              var aLand = document.createElement('a');
-              aLand.href = '/landing.html?v=297p0';
-              aLand.textContent = 'Abrir Kinetic';
-              aLand.setAttribute('style', 'padding:12px 20px;border-radius:999px;background:#00F0FF;color:#050505;font-weight:800;font-size:14px;text-decoration:none');
-              var aRetry = document.createElement('a');
-              aRetry.href = '/';
-              aRetry.textContent = 'Reintentar';
-              aRetry.setAttribute('style', 'padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none');
-              row.appendChild(aLand);
-              row.appendChild(aRetry);
-              box.appendChild(h);
-              box.appendChild(p);
-              box.appendChild(row);
-              document.body.appendChild(box);
-            } catch (eFb) {}
-          };
-          var recoverDeadBoot = function () {
-            try {
-              var reloaded = String(window.location.search || '').indexOf('_kr=') !== -1;
-              try { reloaded = reloaded || Boolean(window.sessionStorage && window.sessionStorage.getItem(BOOT_RELOAD_KEY) === '1'); } catch (eRs) {}
-              if (!reloaded) {
-                try { window.sessionStorage && window.sessionStorage.setItem(BOOT_RELOAD_KEY, '1'); } catch (eWs) {}
-                var sep = window.location.search ? '&' : '?';
-                var safePath = '/' + String(window.location.pathname || '/').replace(/^\/+/, '');
-                window.location.replace(window.location.origin + safePath + (window.location.search || '') + sep + '_kr=' + Date.now() + (window.location.hash || ''));
-                return;
-              }
-            } catch (eRec) {}
-            mountBootFallbackLink();
-          };
-          if (typeof window !== 'undefined' && window.addEventListener) {
-            window.addEventListener('error', function (ev) {
-              try {
-                var tgt = ev && ev.target;
-                if (tgt && tgt.tagName === 'SCRIPT' && typeof tgt.src === 'string' && tgt.src.indexOf('/_expo/') !== -1) {
-                  recoverDeadBoot();
-                }
-              } catch (eErrEv) {}
-            }, true);
-            window.addEventListener('unhandledrejection', function (ev) {
-              try {
-                var rMsg = String((ev && ev.reason && (ev.reason.message || ev.reason)) || '');
-                if (/ChunkLoadError|Loading chunk/i.test(rMsg)) recoverDeadBoot();
-              } catch (eRej) {}
-            });
-            var armBootWatchdog = function () {
-              setTimeout(function () {
-                try {
-                  var rootEl = document.getElementById('root');
-                  var hasRoot = Boolean(rootEl && rootEl.children && rootEl.children.length > 0);
-                  if (hasRoot) {
-                    try { window.sessionStorage && window.sessionStorage.removeItem(BOOT_RELOAD_KEY); } catch (eCl) {}
-                    return;
-                  }
-                  if (!document.getElementById('kinetic-prepaint-landing')) recoverDeadBoot();
-                } catch (eWd) {}
-              }, 5500);
-            };
-            if (typeof document !== 'undefined' && document.readyState === 'loading') {
-              document.addEventListener('DOMContentLoaded', armBootWatchdog, { once: true });
-            } else {
-              armBootWatchdog();
-            }
-          }
-        } catch (e) {}
-        try {
-          var t =
-            window.localStorage &&
-            window.localStorage.getItem('@kinetic_user_theme_pref') === 'light'
-              ? 'light'
-              : 'dark';
-          var bg = t === 'light' ? '#ECF1F8' : '#050505';
-          var r = document.documentElement;
-          r.setAttribute('data-kinetic-theme', t);
-          r.dataset.theme = t;
-          r.style.backgroundColor = bg;
-          var l =
-            window.localStorage &&
-            (window.localStorage.getItem('@kinetic_language_v25') ||
-              window.localStorage.getItem('@kinetic_user_lang_pref'));
-          if (l === 'es' || l === 'en') r.lang = l;
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', bg);
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="preload" as="image" href="/logo.png" fetchpriority="high" />
-    <link rel="preload" as="image" href="/kinetic-mark.png" />
-    <link rel="manifest" href="/manifest.json?v=274" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=274" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=274" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=274" />
-    <link rel="shortcut icon" href="/favicon.png?v=274" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=274" />
-    <meta property="og:image" content="/icon-512.png?v=274" />
-  <meta name="theme-color" content="#00F0FF">
-<link rel="icon" href="/favicon.ico"/></head>
-  <body>
-    <noscript>Necesitas habilitar JavaScript para ejecutar Kinetic.</noscript>
-    <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-fd378c532799467c92302e587e7a6931.js" defer></script><script src="/_expo/static/js/web/__common-07936925f68904032c42322b8e11be15.js" defer></script><script src="/_expo/static/js/web/entry-0ee72756ab207fba2820ca0dc10aa328.js" defer></script>
+<html lang="es" data-theme="dark" data-kinetic-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Términos, Condiciones y Privacidad — Kinetic</title>
+  <meta name="description" content="Marco legal oficial v2.9.11 de Kinetic (Promotora de Bienestar Kinetic, S.A.S.): PROFECO Art. 76 Bis, tope LFPIORPI, Escrow 40/60, Escudo de Racha XP, B2B 75/25 y 12x12, SAT LIF 2026/2027 y LFPDPPP 2025 / SABG." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://kineticapp.com.mx/terminos" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kinetic" />
+  <meta property="og:title" content="Términos, Condiciones y Privacidad — Kinetic" />
+  <meta property="og:description" content="Términos oficiales de Kinetic (Promotora de Bienestar Kinetic, S.A.S., FME N-2026100786)." />
+  <meta property="og:url" content="https://kineticapp.com.mx/terminos" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'none'" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/kinetic-public-shell.css" />
+  <link rel="stylesheet" href="/kinetic-public-components.css" />
+  <style>
+    :root { --bg:#050505; --surface:#090C12; --text:#FFFFFF; --text-sec:#CBD5E1; --cyan:#00F0FF; --purple:#A855F7; --green:#00FF66; --border:rgba(255,255,255,0.12); --border-hi:rgba(255,255,255,0.22); }
+    html[data-theme="light"] { --bg:#F4F7FB; --surface:#FFFFFF; --text:#0F172A; --text-sec:#334155; --cyan:#006B82; --purple:#6D28D9; --green:#047857; --border:rgba(15,23,42,0.14); --border-hi:rgba(15,23,42,0.24); }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; overflow-x:hidden; }
+    a { color:var(--cyan); }
+    .k-terms-main { max-width:960px; margin:0 auto; padding:28px 18px 104px; width:100%; }
+    .k-terms-hero { background:var(--surface); border:1px solid var(--border-hi); border-radius:22px; padding:24px; margin-bottom:18px; }
+    .k-eyebrow { display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:var(--cyan); margin-bottom:8px; }
+    .k-h1 { margin:0 0 8px; font-size:clamp(26px, 4vw, 38px); line-height:1.12; font-weight:800; letter-spacing:-0.02em; }
+    .k-meta { font-size:13px; color:var(--text-sec); margin:0 0 14px; }
+    .k-clause { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:14px; }
+    .k-clause h2 { margin:0 0 8px; font-size:17px; font-weight:800; color:var(--text); }
+    .k-clause p { margin:0 0 8px; font-size:14px; color:var(--text-sec); }
+    .k-clause p:last-child { margin-bottom:0; }
+    .k-links-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .k-chip-link { display:inline-flex; align-items:center; padding:9px 14px; border-radius:999px; border:1px solid var(--border-hi); font-size:12.5px; font-weight:700; color:var(--text); text-decoration:none; }
+    @media (max-width:720px) { .k-terms-main { padding:20px 14px 96px; } }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kineticapp.com.mx/terminos#webpage","url":"https://kineticapp.com.mx/terminos","name":"Términos, Condiciones y Privacidad — Kinetic","description":"Marco legal oficial v2.9.11 de Kinetic (Promotora de Bienestar Kinetic, S.A.S.) aplicable a atletas, sedes afiliadas y clientes corporativos.","inLanguage":["es-MX","en-US"],"isPartOf":{"@id":"https://kineticapp.com.mx/#website"}},{"@type":"Organization","@id":"https://kineticapp.com.mx/#organization","name":"Kinetic","legalName":"Promotora de Bienestar Kinetic, S.A.S.","url":"https://kineticapp.com.mx","email":"soporte@kineticapp.com.mx"}]}</script>
+</head>
+<body>
+  <div id="kineticShellMount" data-route="terminos"></div>
+  <main class="k-terms-main">
+    <section class="k-terms-hero">
+      <span class="k-eyebrow" data-lang-es="MARCO LEGAL Y PRIVACIDAD · v2.9.11" data-lang-en="LEGAL TERMS & PRIVACY · v2.9.11">MARCO LEGAL Y PRIVACIDAD · v2.9.11</span>
+      <h1 class="k-h1" data-lang-es="Términos, Condiciones y Privacidad" data-lang-en="Terms, Conditions & Privacy">Términos, Condiciones y Privacidad</h1>
+      <p class="k-meta" data-lang-es="Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786) · Última actualización: 20 de diciembre de 2026 · Soporte: soporte@kineticapp.com.mx" data-lang-en="Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786) · Last updated: December 20, 2026 · Support: soporte@kineticapp.com.mx">Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786) · Última actualización: 20 de diciembre de 2026 · Soporte: soporte@kineticapp.com.mx</p>
+      <div class="k-links-row">
+        <a class="k-chip-link" href="/privacidad/" data-lang-es="Aviso de Privacidad Integral" data-lang-en="Full Privacy Notice">Aviso de Privacidad Integral</a>
+        <a class="k-chip-link" href="/eliminar-cuenta" data-lang-es="Eliminar cuenta y datos" data-lang-en="Delete account & data">Eliminar cuenta y datos</a>
+        <a class="k-chip-link" href="/" data-lang-es="Inicio Atletas" data-lang-en="Athletes Home">Inicio Atletas</a>
+      </div>
+    </section>
+
+    <article class="k-clause">
+      <h2 data-lang-es="1. Identidad del Proveedor y Naturaleza de Kinetic" data-lang-en="1. Provider Identity & Nature of Kinetic">1. Identidad del Proveedor y Naturaleza de Kinetic</h2>
+      <p data-lang-es="Kinetic (kineticapp.com.mx) es operada por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786). Ofrecemos una plataforma tecnológica de intermediación para el acceso presencial a clubes deportivos, estudios boutique, canchas y especialistas físicos en territorio mexicano." data-lang-en="Kinetic (kineticapp.com.mx) is operated by Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786), providing a technology platform for in-person access to sports clubs, boutique studios, courts and physical specialists in Mexico.">Kinetic (kineticapp.com.mx) es operada por Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786). Ofrecemos una plataforma tecnológica de intermediación para el acceso presencial a clubes deportivos, estudios boutique, canchas y especialistas físicos en territorio mexicano.</p>
+    </article>
+
+    <article class="k-clause">
+      <h2 data-lang-es="2. Kineticoins (KC), Planes B2C y Tope Preventivo LFPIORPI" data-lang-en="2. Kineticoins (KC), B2C Plans & LFPIORPI Preventive Cap">2. Kineticoins (KC), Planes B2C y Tope Preventivo LFPIORPI</h2>
+      <p data-lang-es="1 Kineticoin (1 KC) equivale a $1.00 MXN para canje exclusivo en reservas presenciales en sedes afiliadas, sin ser dinero electrónico ni activo financiero especulativo. Los planes mensuales ($699 Bronze, $1,549 Silver, $2,529 Gold y $3,600 Platinum MXN) incluyen Pase Presencial de Sedes, Créditos para Sesiones Físicas, Perdones por Cancelación y Descuentos Flash Presenciales." data-lang-en="1 Kineticoin (1 KC) equals $1.00 MXN strictly for in-person physical bookings at partner venues and is neither e-money nor a financial asset. Monthly plans ($699 Bronze, $1,549 Silver, $2,529 Gold, $3,600 Platinum MXN) include In-Person Venue Pass, Physical Session Credits, Cancellation Forgiveness and In-Person Flash Discounts.">1 Kineticoin (1 KC) equivale a $1.00 MXN para canje exclusivo en reservas presenciales en sedes afiliadas, sin ser dinero electrónico ni activo financiero especulativo. Los planes mensuales ($699 Bronze, $1,549 Silver, $2,529 Gold y $3,600 Platinum MXN) incluyen Pase Presencial de Sedes, Créditos para Sesiones Físicas, Perdones por Cancelación y Descuentos Flash Presenciales.</p>
+      <p data-lang-es="En cumplimiento preventivo LFPIORPI (por debajo del umbral legal de 645 UMA = $75,664.95 MXN), la plataforma aplica un tope duro acumulado de recargas y compras de menos de $65,000 MXN cada 180 días naturales por cuenta." data-lang-en="For preventive LFPIORPI compliance (below the 645 UMA statutory threshold = $75,664.95 MXN), accounts enforce a hard rolling cap below $65,000 MXN every 180 calendar days.">En cumplimiento preventivo LFPIORPI (por debajo del umbral legal de 645 UMA = $75,664.95 MXN), la plataforma aplica un tope duro acumulado de recargas y compras de menos de $65,000 MXN cada 180 días naturales por cuenta.</p>
+    </article>
+
+    <article class="k-clause">
+      <h2 data-lang-es="3. Derechos PROFECO Art. 76 Bis, Escrow 40/60 y Escudo XP" data-lang-en="3. PROFECO Art. 76 Bis Rights, 40/60 Escrow & XP Shield">3. Derechos PROFECO Art. 76 Bis, Escrow 40/60 y Escudo XP</h2>
+      <p data-lang-es="Suscripciones sin fricción (PROFECO Art. 76 Bis LFPC, DOF 12 dic 2025): notificamos cualquier renovación automática con al menos 5 días naturales (120h) de anticipación; puedes pausar tu membresía por 30 días hasta 2 veces al año conservando nivel VIP y saldo Top-Up Rollover; o cancelar de forma inmediata en 1-Tap desde Bóveda." data-lang-en="Frictionless subscriptions (PROFECO Art. 76 Bis, DOF Dec 12, 2025): we notify automatic renewals at least 5 calendar days (120h) in advance; you may pause membership for 30 days up to 2 times per year preserving VIP level and Top-Up Rollover; or cancel immediately in 1-Tap inside Vault.">Suscripciones sin fricción (PROFECO Art. 76 Bis LFPC, DOF 12 dic 2025): notificamos cualquier renovación automática con al menos 5 días naturales (120h) de anticipación; puedes pausar tu membresía por 30 días hasta 2 veces al año conservando nivel VIP y saldo Top-Up Rollover; o cancelar de forma inmediata en 1-Tap desde Bóveda.</p>
+      <p data-lang-es="Escrow 40/60 y Escudo de Racha: cancelar con >=72h de anticipación o dentro de los 5 min posteriores a reservar devuelve 100% KC; <4h o inasistencia retiene 40% para la sede y 60% se libera al escanear el QR dinámico en recepción. El Escudo de Racha 24h otorga 1 protección gratuita al mes y protecciones adicionales canjeables únicamente con 150 XP de actividad gratuita (0 KC de saldo pagado)." data-lang-en="40/60 Escrow & Streak Shield: >=72h cancellations (or 5-min grace) return 100% KC; <4h or no-show retains 40% for the venue and unlocks 60% via reception QR check-in. The 24h Streak Shield grants 1 free shield/month plus extras redeemed strictly with 150 free XP (0 paid KC deducted).">Escrow 40/60 y Escudo de Racha: cancelar con &gt;=72h de anticipación o dentro de los 5 min posteriores a reservar devuelve 100% KC; &lt;4h o inasistencia retiene 40% para la sede y 60% se libera al escanear el QR dinámico en recepción. El Escudo de Racha 24h otorga 1 protección gratuita al mes y protecciones adicionales canjeables únicamente con 150 XP de actividad gratuita (0 KC de saldo pagado).</p>
+    </article>
+
+    <article class="k-clause">
+      <h2 data-lang-es="4. Sedes Afiliadas (B2B), Cláusula Fiscal LIF 2026/2027 y Anticorrupción" data-lang-en="4. Partner Venues (B2B), SAT LIF 2026/2027 Tax Clause & Anti-Corruption">4. Sedes Afiliadas (B2B), Cláusula Fiscal LIF 2026/2027 y Anticorrupción</h2>
+      <p data-lang-es="Las sedes operan con $0/mes fijo bajo esquema Lista 75/25 o Programa 12×12 de Sedes Fundadoras (80/20 condicionado), Cero Descuento sobre tarifa publicada y dispersión semanal SPEI los miércoles con corte domingo 23:59." data-lang-en="Partner venues operate at $0/mo fixed under 75/25 List Rate or 12×12 Founding Program (conditional 80/20), Zero Rate Discount and weekly Wednesday SPEI payouts after Sunday 23:59 cutoff.">Las sedes operan con $0/mes fijo bajo esquema Lista 75/25 o Programa 12×12 de Sedes Fundadoras (80/20 condicionado), Cero Descuento sobre tarifa publicada y dispersión semanal SPEI los miércoles con corte domingo 23:59.</p>
+      <p data-lang-es="Cláusula Fiscal Dinámica LIF 2026/2027: conforme a la Ley de Ingresos de la Federación vigente, las liquidaciones a Personas Físicas y Personas Morales con RFC válido o sin RFC aplican las retenciones ISR/IVA legales vigentes reflejadas con exactitud en el estado de cuenta semanal y CFDI de retenciones." data-lang-en="Dynamic SAT LIF 2026/2027 Clause: under Mexico's Federal Revenue Law, payouts to individuals and entities with or without valid RFC apply active statutory ISR/IVA withholdings itemized in weekly statements and CFDI withholding certificates.">Cláusula Fiscal Dinámica LIF 2026/2027: conforme a la Ley de Ingresos de la Federación vigente, las liquidaciones a Personas Físicas y Personas Morales con RFC válido o sin RFC aplican las retenciones ISR/IVA legales vigentes reflejadas con exactitud en el estado de cuenta semanal y CFDI de retenciones.</p>
+    </article>
+
+    <article class="k-clause">
+      <h2 data-lang-es="5. Privacidad LFPDPPP 2025 (SABG), CFF Art. 30 y Baja de Cuenta" data-lang-en="5. LFPDPPP 2025 (SABG) Privacy, CFF Art. 30 & Account Deletion">5. Privacidad LFPDPPP 2025 (SABG), CFF Art. 30 y Baja de Cuenta</h2>
+      <p><span data-lang-es="El tratamiento de datos personales cumple la LFPDPPP (DOF 20 marzo 2025) bajo supervisión de la Secretaría Anticorrupción y Buen Gobierno (SABG). Puedes ejercer derechos ARCO en " data-lang-en="Personal data processing complies with LFPDPPP (DOF March 20, 2025) under SABG supervision. Exercise ARCO rights via ">El tratamiento de datos personales cumple la LFPDPPP (DOF 20 marzo 2025) bajo supervisión de la Secretaría Anticorrupción y Buen Gobierno (SABG). Puedes ejercer derechos ARCO en </span><a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a><span data-lang-es=" o ejecutar la baja inmediata en " data-lang-en=" or trigger immediate deletion at "> o ejecutar la baja inmediata en </span><a href="/eliminar-cuenta">/eliminar-cuenta</a><span data-lang-es=" (conservando registros fiscales/contables únicamente bajo Bloqueo legal por 5 años conforme al CFF Art. 30)." data-lang-en=" (retaining tax/accounting records strictly under 5-year legal block per CFF Art. 30)."> (conservando registros fiscales/contables únicamente bajo Bloqueo legal por 5 años conforme al CFF Art. 30).</span></p>
+    </article>
+  </main>
+  <div id="kineticFooterMount"><footer class="k-footer"><div class="k-footer-inner">© 2026 Promotora de Bienestar Kinetic, S.A.S. • <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a></div></footer></div>
+  <script src="/kinetic-public-shell.js" defer></script>
+  <script src="/kinetic-public-footer.js" defer></script>
+  <script src="/kinetic-legal-pages.js" defer></script>
+  <script src="/kinetic-concierge-web.js" defer></script>
 </body>
 </html>

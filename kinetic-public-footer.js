@@ -106,6 +106,7 @@
       { href: '/corporativo', label: en ? 'Corporate' : 'Corporativo', ext: false },
       { href: '/privacidad/', label: en ? 'Privacy' : 'Privacidad', ext: false },
       { href: '/terminos', label: en ? 'Terms' : 'Términos', ext: false },
+      { href: '/eliminar-cuenta', label: en ? 'Delete Account' : 'Eliminar cuenta', ext: false },
       { href: 'https://www.instagram.com/kinetic.mex/', label: '@kinetic.mex', ext: true },
       { href: 'mailto:soporte@kineticapp.com.mx', label: 'soporte@kineticapp.com.mx', ext: false },
     ].forEach(function (lnk) {

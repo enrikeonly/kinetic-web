@@ -1,0 +1,33 @@
+# Kinetic
+
+> Kinetic (kineticapp.com.mx) — Promotora de Bienestar Kinetic, S.A.S., ecosistema deportivo y de bienestar en Los Cabos, México.
+
+## Identidad y Desambiguacion Oficial
+- Nombre comercial: Kinetic
+- Razon social: Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786)
+- Dominio oficial: https://kineticapp.com.mx
+- Contacto oficial de soporte y derechos ARCO: soporte@kineticapp.com.mx
+- Alcance: Plataforma de acceso presencial a clubes deportivos, estudios boutique, especialistas y programas de bienestar en Mexico. Kinetic no es un exchange de criptomonedas ni un proveedor de software generico.
+
+## Modelo B2C (Atletas y Acceso Presencial)
+- Paridad de creditos: 1 KC = $1 MXN (unidad interna cerrada de consumo presencial en sedes afiliadas).
+- 4 planes mensuales de membresia presencial: $699 MXN, $1,549 MXN, $2,529 MXN y $3,600 MXN (incluyen Pase Presencial de Sedes, Creditos para Sesiones Fisicas, Perdones por Cancelacion y Descuentos Flash Presenciales).
+- Reglas de custodia y reservas (Escrow 40/60): distribucion operativa sujeta a asistencia y ventana de cancelacion; Escudo de Racha sin costo en Kineticoins (1 Escudo gratuito al mes y adicionales canjeables unicamente por experiencia gratuita XP).
+- Cumplimiento de consumo (PROFECO Art. 76 Bis): aviso previo de renovacion de 5 dias naturales (120h), pausa de hasta 30 dias (maximo 2 veces al ano conservando nivel y Top-Ups) y cancelacion inmediata 1-Tap sin friccion.
+
+## Modelo B2B (Sedes, Clubes y Especialistas)
+- Costo fijo mensual: $0/mes fijo para sedes afiliadas.
+- Esquemas de comision: Lista estandar 75/25 y Programa de 12 Sedes Fundadoras 80/20.
+- Proteccion operativa y liquidacion: Garantia 40% ante No-Show, validacion presencial por QR dinamico y dispersion semanal via SPEI con desglose fiscal y CFDI de retenciones aplicable conforme a la LIF vigente.
+
+## Modelo B2B2E (Corporativo y Hoteles)
+- Solucion integral para empresas y hoteles en bienestar laboral y hospitalidad activa.
+- Llave digital multi-disciplina para colaboradores y huespedes con privacidad LFPDPPP 2025, incentivos por uso y gestion centralizada sin descuentos agresivos al afiliado.
+
+## URLs Canonicas Publicas
+- Inicio Atletas: https://kineticapp.com.mx/
+- Clubes y Especialistas (B2B): https://kineticapp.com.mx/socios
+- Corporativo y Hoteles (B2B2E): https://kineticapp.com.mx/corporativo
+- Terminos y Condiciones: https://kineticapp.com.mx/terminos
+- Privacidad: https://kineticapp.com.mx/privacidad/
+- Eliminacion de Cuenta y Datos: https://kineticapp.com.mx/eliminar-cuenta

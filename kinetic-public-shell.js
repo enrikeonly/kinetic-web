@@ -51,10 +51,11 @@
     var mount = document.getElementById('kineticShellMount');
     if (!mount || !mount.parentNode) return;
     var rawRoute = mount.getAttribute('data-route');
-    var route = rawRoute === 'socios' ? 'socios' : rawRoute === 'corporativo' ? 'corporativo' : 'landing';
+    var route = rawRoute === 'socios' ? 'socios' : rawRoute === 'corporativo' ? 'corporativo' : rawRoute === 'terminos' ? 'terminos' : rawRoute === 'eliminar-cuenta' ? 'eliminar-cuenta' : 'landing';
     var isLanding = route === 'landing';
     var isSocios = route === 'socios';
     var isCorp = route === 'corporativo';
+    var isLegal = route === 'terminos' || route === 'eliminar-cuenta';
 
     var header = el('header', 'topbar');
     var inner = el('div', 'topbar-inner');
@@ -115,11 +116,11 @@
     langBtn.textContent = '[ES] | EN';
 
     var ctaBtn = el('a', 'cta-mag', {
-      href: isLanding ? '#waitlist' : isCorp ? '#propuesta' : '#triaje',
+      href: isLanding ? '#waitlist' : isCorp ? '#propuesta' : isLegal ? '/#waitlist' : '#triaje',
       id: 'navCtaBtn',
       'data-i18n': 'navCta',
     });
-    ctaBtn.textContent = isLanding ? 'Acceso Anticipado' : isCorp ? 'Cotizar Plan' : 'Solicitar Alta';
+    ctaBtn.textContent = (isLanding || isLegal) ? 'Acceso Anticipado' : isCorp ? 'Cotizar Plan' : 'Solicitar Alta';
 
     right.appendChild(concBtn);
     right.appendChild(themeBtn);
@@ -158,6 +159,12 @@
           { href: '#disciplines', i18n: 'dDisc', label: 'Disciplinas' },
           { href: '#waitlist', i18n: 'dInvite', label: 'Acceso Anticipado' },
         ]
+      : isLegal
+        ? [
+            { href: '/', i18n: 'navAth', label: 'Atletas' },
+            { href: '/socios', i18n: 'navSoc', label: 'Clubes y Especialistas' },
+            { href: '/corporativo', i18n: 'navCorp', label: 'Corporativo' },
+          ]
       : isCorp
         ? [
             { href: '#heroCorp', shellKey: 'dHome', label: 'Inicio' },
@@ -222,6 +229,7 @@
     [
       { href: '/privacidad/', i18n: 'fPriv', label: 'Privacidad' },
       { href: '/terminos', i18n: 'fTerms', label: 'Términos' },
+      { href: '/eliminar-cuenta', i18n: 'fDelete', label: 'Eliminar cuenta' },
     ].forEach(function (item) {
       var attrs = { href: item.href, 'data-close-drawer': '' };
       if (isLanding) attrs.target = '_top';
@@ -262,6 +270,23 @@
         });
         var dc = document.querySelector('#drawerConciergeBtn [data-i18n="dConcierge"]');
         if (dc) dc.textContent = en ? '24/7 Concierge' : 'Concierge 24/7';
+        if (isLegal) {
+          var i18nLegal = {
+            navAth: en ? 'Athletes' : 'Atletas',
+            navSoc: en ? 'Clubs & Specialists' : 'Clubes y Especialistas',
+            navCorp: en ? 'Corporate' : 'Corporativo',
+            navCta: en ? 'Early Access' : 'Acceso Anticipado',
+            conciergeBtn: 'Concierge',
+            dConcierge: en ? '24/7 Concierge' : 'Concierge 24/7',
+            fPriv: en ? 'Privacy' : 'Privacidad',
+            fTerms: en ? 'Terms' : 'Términos',
+            fDelete: en ? 'Delete Account' : 'Eliminar cuenta',
+          };
+          document.querySelectorAll('[data-i18n]').forEach(function (node) {
+            var key = node.getAttribute('data-i18n');
+            if (key && i18nLegal[key]) node.textContent = i18nLegal[key];
+          });
+        }
       };
       window.addEventListener('kinetic:lang-changed', function (ev) {
         syncShellLang(ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es');

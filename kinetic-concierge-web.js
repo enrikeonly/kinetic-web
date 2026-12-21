@@ -74,8 +74,8 @@
       return {
         matched: true,
         text: en
-          ? 'Every verified check-in powers 4 athletic pillars (Strength, Zen, Endurance, Agility) and Levels 1–99. Active streaks unlock reward chests and 3D trophies, plus 1 free 24h Streak Shield every month (extra shields 20 KC).'
-          : 'Cada check-in real impulsa 4 pilares atléticos (Fuerza, Zen, Resistencia y Agilidad) y niveles 1–99. Al sostener tu racha desbloqueas cofres con premios y trofeos, además de 1 Escudo de Racha gratis al mes (adicional 20 KC).',
+          ? 'Every verified check-in powers 4 athletic pillars (Strength, Zen, Endurance, Agility) and Levels 1–99. Active streaks unlock reward chests and 3D trophies, plus 1 free 24h Streak Shield every month (additional shields unlocked solely with 150 XP from workouts & achievements, 0 KC).'
+          : 'Cada check-in real impulsa 4 pilares atléticos (Fuerza, Zen, Resistencia y Agilidad) y niveles 1–99. Al sostener tu racha desbloqueas cofres con premios y trofeos, además de 1 Escudo de Racha gratis al mes (escudos adicionales canjeables solo con 150 XP por logros, 0 KC).',
       };
     }
     if (wantsClub || wantsSpec || /\b(tengo|own)\b/.test(q)) {

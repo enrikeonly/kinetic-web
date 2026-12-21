@@ -1,5 +1,11 @@
 // public/kinetic-landing-v297-ola2b.js — Mini-Demo 3D + Simulador B2C Oficial + Tema + Imagenes
 (function () {
+  try {
+    if (window.self === window.top && /\/landing\.html$/i.test(window.location.pathname)) {
+      window.location.replace('/' + window.location.search + window.location.hash);
+      return;
+    }
+  } catch (e) { void e; }
   var THEME_KEY = '@kinetic_user_theme_pref';
   var state = { lang: 'es', theme: 'dark', scenario: 'pilates', stationId: 'R2', freq: 2, discipline: 'pilates' };
 
@@ -67,22 +73,22 @@
     bronze: {
       priceMxn: 699, kcIncluded: 600,
       name: { es: 'Bronze · El Impulso', en: 'Bronze · The Boost' },
-      perk: { es: '600 KC al mes · Sedes 1–3★ · 5% Flash (<3h) · 1 Escudo de Racha gratis/mes.', en: '600 KC/mo · 1–3★ Venues · 5% Flash (<3h) · 1 free Streak Shield/mo.' },
+      perk: { es: 'Pase Presencial 1–3★ · 600 Créditos físicos · 5% Flash presencial (<3h) · 1 Escudo gratis/mes.', en: 'In-Person Pass 1–3★ · 600 Physical Credits · 5% In-Person Flash (<3h) · 1 free Shield/mo.' },
     },
     silver: {
       priceMxn: 1549, kcIncluded: 1500,
       name: { es: 'Silver · Atleta Frecuente', en: 'Silver · Frequent Athlete' },
-      perk: { es: '1,500 KC al mes · 1 Perdón flexible (72h–4h) · 10% Flash · 1 Escudo de Racha gratis/mes.', en: '1,500 KC/mo · 1 Forgiveness (72h–4h) · 10% Flash · 1 free Streak Shield/mo.' },
+      perk: { es: 'Pase Presencial 1–4★ · 1,500 Créditos físicos · 1 Perdón flexible · 10% Flash presencial.', en: 'In-Person Pass 1–4★ · 1,500 Physical Credits · 1 Forgiveness · 10% In-Person Flash.' },
     },
     gold: {
       priceMxn: 2529, kcIncluded: 2500,
       name: { es: 'Gold · Alto Rendimiento', en: 'Gold · High Performance' },
-      perk: { es: '2,500 KC al mes · 2 Perdones flexibles (72h–4h) · 15% Flash · 1 Escudo de Racha gratis/mes.', en: '2,500 KC/mo · 2 Forgiveness (72h–4h) · 15% Flash · 1 free Streak Shield/mo.' },
+      perk: { es: 'Pase Presencial 1–5★ · 2,500 Créditos físicos · 2 Perdones · 15% Flash presencial.', en: 'In-Person Pass 1–5★ · 2,500 Physical Credits · 2 Forgiveness · 15% In-Person Flash.' },
     },
     platinum: {
       priceMxn: 3600, kcIncluded: 3600,
       name: { es: 'Platinum · Leyenda VIP', en: 'Platinum · VIP Legend' },
-      perk: { es: '3,600 KC íntegros · 3 Perdones flexibles (72h–4h) · 20% Flash · 1 Escudo de Racha gratis/mes.', en: 'Full 3,600 KC · 3 Forgiveness (72h–4h) · 20% Flash · 1 free Streak Shield/mo.' },
+      perk: { es: 'Pase Presencial 1–5★ · 3,600 Créditos físicos · 3 Perdones · 20% Flash presencial.', en: 'In-Person Pass 1–5★ · 3,600 Physical Credits · 3 Forgiveness · 20% In-Person Flash.' },
     },
   };
 
@@ -341,6 +347,7 @@
       }
     } catch (e) { void e; }
     state.lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    document.querySelectorAll('[data-i18n="fDelete"]').forEach(function (a) { a.textContent = state.lang === 'en' ? 'Delete Account' : 'Eliminar cuenta'; });
     applyTheme(savedTheme);
 
     var themeBtn = byId('themeBtn');
@@ -391,6 +398,7 @@
     window.addEventListener('kinetic:lang-changed', function (ev) {
       var nextLang = ev && ev.detail && ev.detail.lang === 'en' ? 'en' : 'es';
       state.lang = nextLang;
+      document.querySelectorAll('[data-i18n="fDelete"]').forEach(function (a) { a.textContent = nextLang === 'en' ? 'Delete Account' : 'Eliminar cuenta'; });
       applyTheme(state.theme);
       renderDemo3d();
       syncB2cControls();
