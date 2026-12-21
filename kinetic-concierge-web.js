@@ -54,12 +54,12 @@
     var wantsCorp = /\b(corporativo|corporate|empresa|empresas|hotel|hoteles|rh|hr|cfo|colaboradores|copago|co-pago|descuento|discount|lfpdppp|sabg|portabilidad|portability)\b/.test(q);
     var roleHint = wantsSpec ? 'especialista' : wantsClub ? 'club' : null;
 
-    if (/\b(cancel|cancelo|cancelar|reembols|refund|devolucion|72\s*h|4\s*h|perdon|forgiv|tarde|late|no[\s-]?show|noshow)\b/.test(q)) {
+    if (/\b(cancel[a-z]*|reembols[a-z]*|refund[a-z]*|devoluci[a-z]*|72\s*h|4\s*h|perdon[a-z]*|forgiv[a-z]*|tarde|late|no[\s-]?show|noshow|profeco|76\s*bis)\b/.test(q)) {
       return {
         matched: true,
         text: en
-          ? 'Dual-Window Rule: cancel >=72h prior or within 5 min after booking for an automatic 100% refund of your 40% Escrow. Between 72h and 4h, Silver (1/mo), Gold (2/mo) & Platinum (3/mo) Forgiveness passes refund 100%. Under 4h or No-Show, the 40% Escrow stays with the venue and the remaining 60% is never charged.'
-          : 'Regla de Doble Ventana: si cancelas con >=72h de anticipación o dentro de 5 min tras reservar recuperas el 100%. Entre 72h y 4h aplican Perdones VIP (Silver 1, Gold 2 y Platinum 3 al mes) para reembolso íntegro. Con menos de 4h o No-Show se retiene el 40% Escrow para la sede y nunca se cobra el 60%.',
+          ? 'Dual-Window Refund Rule: 100% refund if >=72h prior or within 5 min after booking; between 72h–4h VIP Forgiveness applies (Silver 1, Gold 2, Platinum 3/mo); under 4h or No-Show retains 40% Escrow for the venue (0% charge of the remaining 60%). PROFECO Art. 76 Bis rights: 5-calendar-day renewal notice, 30d Pause (max 2/yr), 1-Tap Cancel. Support: soporte@kineticapp.com.mx.'
+          : 'Regla de Doble Ventana (reembolsos): 100% si cancelas >=72h antes o en los primeros 5 min; entre 72h–4h aplican Perdones VIP (Silver 1, Gold 2, Platinum 3/mes); en <4h o No-Show se retiene 40% Escrow para la sede (0% cobro del 60%). Derechos PROFECO Art. 76 Bis: aviso 5 días naturales, Pausa 30d (máx. 2/año) y Baja 1-Tap. Soporte: soporte@kineticapp.com.mx.',
       };
     }
     if (/\b(3d|seleccion|selection|espacio|estacion|cama|reformer|bici|bicicleta|camilla|spot|station|bed|bike|court)\b/.test(q)) {
@@ -176,7 +176,7 @@
       });
       if (!res.ok) return local;
       var data = await res.json();
-      var txt = data && data.ok === true && typeof data.reply === 'string' ? data.reply.trim() : '';
+      var txt = data && data.ok === true && typeof data.reply === 'string' ? data.reply.trim().replace(/\bSoporta\s*:/gi, 'Soporte:') : '';
       var redactGuard = new RegExp('\\[REDACTED_' + 'PHONE\\]|no tengo ese dato|no cuento con ese dato|i do not have that exact confirmed', 'i');
       if (!txt || redactGuard.test(txt)) {
         return local;

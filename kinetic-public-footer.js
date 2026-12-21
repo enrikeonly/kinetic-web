@@ -65,31 +65,18 @@
       btn.appendChild(el('span', '', en ? item.enTitle : item.esTitle));
       var chev = el('span', 'acc-chev', '⌄');
       chev.setAttribute('aria-hidden', 'true');
-      btn.appendChild(chev);
+    btn.appendChild(chev);
 
-      var panel = el('div', 'acc-panel');
-      panel.id = 'accPanel' + item.id;
-      panel.setAttribute('role', 'region');
-      panel.setAttribute('aria-labelledby', btn.id);
-      panel.appendChild(el('div', 'acc-body', en ? item.enBody : item.esBody));
+    var panel = el('div', 'acc-panel');
+    panel.id = 'accPanel' + item.id;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-labelledby', btn.id);
+    panel.appendChild(el('div', 'acc-body', en ? item.enBody : item.esBody));
 
-      btn.addEventListener('click', function () {
-        var wasOpen = wrap.classList.contains('open');
-        inner.querySelectorAll('.acc-item').forEach(function (it) {
-          it.classList.remove('open');
-          var b = it.querySelector('.acc-btn');
-          if (b) b.setAttribute('aria-expanded', 'false');
-        });
-        if (!wasOpen) {
-          wrap.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-
-      wrap.appendChild(btn);
-      wrap.appendChild(panel);
-      inner.appendChild(wrap);
-    });
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    inner.appendChild(wrap);
+  });
 
     var base = el('div', 'footer-base');
     var org = el(
@@ -123,10 +110,6 @@
     langBtn.type = 'button';
     langBtn.id = 'footerLangBtn';
     langBtn.setAttribute('aria-label', en ? 'Switch language between Spanish and English' : 'Cambiar idioma entre Español e Inglés');
-    langBtn.addEventListener('click', function () {
-      var headerLang = document.getElementById('langBtn');
-      if (headerLang) headerLang.click();
-    });
     links.appendChild(langBtn);
 
     base.appendChild(org);
@@ -136,7 +119,45 @@
     mount.appendChild(footer);
   }
 
+  function bindFooterDelegation() {
+    var mount = document.getElementById('kineticFooterMount');
+    if (!mount || mount.getAttribute('data-k-footer-bound') === '1') return;
+    mount.setAttribute('data-k-footer-bound', '1');
+    mount.addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (!target || !target.closest) return;
+      var accBtn = target.closest('.acc-btn');
+      if (accBtn && mount.contains(accBtn)) {
+        ev.stopPropagation();
+        var wrap = accBtn.closest('.acc-item');
+        var inner = accBtn.closest('.k-footer-inner');
+        if (!wrap || !inner) return;
+        var wasOpen = wrap.classList.contains('open');
+        inner.querySelectorAll('.acc-item').forEach(function (it) {
+          it.classList.remove('open');
+          var b = it.querySelector('.acc-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          wrap.classList.add('open');
+          accBtn.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+      var langTarget = target.closest('#footerLangBtn');
+      if (langTarget && mount.contains(langTarget)) {
+        ev.stopPropagation();
+        var headerLang = document.getElementById('langBtn');
+        if (headerLang) headerLang.click();
+      }
+    });
+  }
+
+  var booted = false;
   function init() {
+    bindFooterDelegation();
+    if (booted) return;
+    booted = true;
     var cur = document.documentElement.lang === 'en' ? 'en' : 'es';
     renderFooter(cur);
     window.addEventListener('kinetic:lang-changed', function (ev) {

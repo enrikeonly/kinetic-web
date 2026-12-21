@@ -53,7 +53,10 @@
     .chip-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
     html[data-theme="light"] .chip-btn.active { background: rgba(0, 90, 110, 0.1); }
     .range-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-    .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 24px; cursor: pointer; }
+    .range-row input[type="range"] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; accent-color: var(--cyan); height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--cyan) 0%, var(--cyan) var(--range-pct, 50%), var(--border-hi) var(--range-pct, 50%), var(--border-hi) 100%); cursor: pointer; outline: none; }
+    .range-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--bg); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer; }
+    .range-row input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--cyan); border: 2px solid var(--bg); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer; }
+    .range-row input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: transparent; }
     .num-inp { width: 98px; flex-shrink: 0; text-align: center; font-weight: 800; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 40px; font-size: 16px !important; }
     .kpi-panel { background: var(--surface-2); border: 1px solid var(--border-hi); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .kpi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }

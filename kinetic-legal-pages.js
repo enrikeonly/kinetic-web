@@ -71,7 +71,9 @@
     applyTheme(state.theme);
   }
 
-  function setDrawer(open) {
+  var initialized = false;
+
+  function setDrawer(open, skipRestore) {
     var drawer = byId('navDrawer'), bd = byId('drawerBackdrop'), openBtn = byId('menuOpenBtn'), closeBtn = byId('menuCloseBtn');
     if (!drawer || !bd) return;
     if (open && document.activeElement) state.drawerFocus = document.activeElement;
@@ -80,10 +82,12 @@
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && closeBtn) closeBtn.focus();
-    else if (!open && state.drawerFocus && typeof state.drawerFocus.focus === 'function') { state.drawerFocus.focus(); state.drawerFocus = null; }
+    else if (!open && !skipRestore && state.drawerFocus && typeof state.drawerFocus.focus === 'function') { state.drawerFocus.focus(); state.drawerFocus = null; }
   }
 
   function init() {
+    if (initialized) return;
+    initialized = true;
     var fontLink = byId('kineticFontsCss');
     if (fontLink && fontLink.media !== 'all') fontLink.media = 'all';
     var savedTheme = 'dark';
@@ -103,7 +107,12 @@
     if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
     if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
     if (bd) bd.addEventListener('click', function () { setDrawer(false); });
-    document.querySelectorAll('#navDrawer a, [data-close-drawer]').forEach(function (a) { a.addEventListener('click', function () { setDrawer(false); }); });
+    document.querySelectorAll('#navDrawer a, [data-close-drawer]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var href = a.tagName === 'A' ? String(a.getAttribute('href') || '') : '';
+        setDrawer(false, href.charAt(0) === '/');
+      });
+    });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setDrawer(false); });
 
     var themeBtn = byId('themeBtn');
@@ -113,6 +122,7 @@
     window.addEventListener('click', function (ev) {
       var target = ev.target;
       if (!target || !target.closest) return;
+      if (target.closest('#kineticFooterMount') || target.closest('.acc-btn') || target.closest('.acc-item')) return;
       if (target.closest('#drawerConciergeBtn')) {
         setDrawer(false);
         var fabD = byId('kineticConciergeFab');

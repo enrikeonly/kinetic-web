@@ -127,6 +127,24 @@
     };
   }
 
+  function syncRangeInput(id, minVal, maxVal, stepVal, val) {
+    var inp = byId(id);
+    if (!inp) return;
+    var num = Number(val);
+    if (!Number.isFinite(num)) num = minVal;
+    var clamped = Math.min(maxVal, Math.max(minVal, num));
+    inp.min = String(minVal);
+    inp.max = String(maxVal);
+    inp.step = String(stepVal);
+    inp.setAttribute('min', String(minVal));
+    inp.setAttribute('max', String(maxVal));
+    inp.setAttribute('step', String(stepVal));
+    inp.value = String(clamped);
+    inp.setAttribute('value', String(clamped));
+    var pct = maxVal > minVal ? ((clamped - minVal) / (maxVal - minVal)) * 100 : 0;
+    inp.style.setProperty('--range-pct', pct.toFixed(2) + '%');
+  }
+
   function renderSim() {
     var s = calcSummary(), en = state.lang === 'en';
     byId('corpOutInvest').textContent = '$' + fmtNum(s.employerMxn) + ' MXN';
@@ -137,6 +155,9 @@
     byId('corpOutEmp').textContent = '$' + fmtNum(s.employeeMxn) + ' MXN';
     byId('corpSplitWrap').style.display = state.modality === 'copago_compartido' ? 'block' : 'none';
     byId('corpSplitLbl').textContent = (en ? 'Employer Co-Pay share (' : 'Aportación patronal en Co-Pago (') + s.splitPct + '%)';
+    syncRangeInput('corpRngHead', 10, 2000, 5, state.headcount);
+    syncRangeInput('corpRngBudget', 200, 5000, 50, state.budgetKc);
+    syncRangeInput('corpRngSplit', 10, 90, 5, state.employerSplitPct);
 
     document.querySelectorAll('[data-cmod]').forEach(function (b) {
       var act = b.getAttribute('data-cmod') === state.modality;
@@ -288,6 +309,7 @@
     } catch (e) { void e; }
     applyTheme(savedTheme);
     applyLang(savedLang);
+    syncRangeInput('corpRngSplit', 10, 90, 5, state.employerSplitPct);
     if (typeof window.__kineticInitHeroCarousel === 'function') {
       window.__kineticInitHeroCarousel({ imgId: 'corpHeroImg', canvasId: 'corpHeroCanvas', dotsId: 'corpHeroDots', pauseId: 'corpHeroPauseBtn', scenes: ['/hero/corp-1.jpg', '/hero/corp-2.jpg', '/hero/corp-3.jpg'] });
     }
@@ -306,7 +328,18 @@
     document.addEventListener('focusin', updateFab);
     document.addEventListener('focusout', function () { setTimeout(updateFab, 100); });
 
-    document.querySelectorAll('[data-cmod]').forEach(function (b) { b.addEventListener('click', function () { state.modality = b.getAttribute('data-cmod') || 'full_empresa'; renderSim(); }); });
+    document.querySelectorAll('[data-cmod]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.modality = b.getAttribute('data-cmod') || 'full_empresa';
+        if (state.modality === 'copago_compartido' && (!Number.isFinite(state.employerSplitPct) || state.employerSplitPct < 10 || state.employerSplitPct > 90)) {
+          state.employerSplitPct = 50;
+        }
+        renderSim();
+        if (state.modality === 'copago_compartido') {
+          requestAnimationFrame(function () { syncRangeInput('corpRngSplit', 10, 90, 5, state.employerSplitPct); });
+        }
+      });
+    });
     document.querySelectorAll('[data-chead]').forEach(function (b) { b.addEventListener('click', function () { state.headcount = Number(b.getAttribute('data-chead')) || 100; byId('corpRngHead').value = String(state.headcount); byId('corpInpHead').value = String(state.headcount); renderSim(); }); });
     document.querySelectorAll('[data-cbudget]').forEach(function (b) { b.addEventListener('click', function () { state.budgetKc = Number(b.getAttribute('data-cbudget')) || 1000; byId('corpRngBudget').value = String(Math.min(5000, state.budgetKc)); byId('corpInpBudget').value = String(state.budgetKc); renderSim(); }); });
     document.querySelectorAll('[data-csplit]').forEach(function (b) { b.addEventListener('click', function () { state.employerSplitPct = Number(b.getAttribute('data-csplit')) || 50; byId('corpRngSplit').value = String(state.employerSplitPct); renderSim(); }); });

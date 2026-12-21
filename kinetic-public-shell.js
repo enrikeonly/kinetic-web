@@ -160,11 +160,7 @@
           { href: '#waitlist', i18n: 'dInvite', label: 'Acceso Anticipado' },
         ]
       : isLegal
-        ? [
-            { href: '/', i18n: 'navAth', label: 'Atletas' },
-            { href: '/socios', i18n: 'navSoc', label: 'Clubes y Especialistas' },
-            { href: '/corporativo', i18n: 'navCorp', label: 'Corporativo' },
-          ]
+        ? []
       : isCorp
         ? [
             { href: '#heroCorp', shellKey: 'dHome', label: 'Inicio' },
@@ -194,7 +190,9 @@
       nav.appendChild(a);
     });
 
-    nav.appendChild(el('div', 'drawer-divider', { 'aria-hidden': 'true' }));
+    if (sectionLinks.length > 0) {
+      nav.appendChild(el('div', 'drawer-divider', { 'aria-hidden': 'true' }));
+    }
 
     var routeLinks = [
       { href: '/', i18n: 'navAth', label: 'Atletas', active: isLanding },
@@ -211,7 +209,7 @@
       var sp = el('span', '', { 'data-i18n': item.i18n });
       sp.textContent = item.label;
       var arr = el('span', '', { 'aria-hidden': 'true' });
-      arr.textContent = '↗';
+      arr.textContent = '›';
       a.appendChild(sp);
       a.appendChild(arr);
       nav.appendChild(a);
@@ -227,13 +225,13 @@
     nav.appendChild(dConc);
 
     [
-      { href: '/privacidad/', i18n: 'fPriv', label: 'Privacidad' },
-      { href: '/terminos', i18n: 'fTerms', label: 'Términos' },
-      { href: '/eliminar-cuenta', i18n: 'fDelete', label: 'Eliminar cuenta' },
+      { href: '/privacidad/', i18n: 'fPriv', label: 'Privacidad', active: false },
+      { href: '/terminos', i18n: 'fTerms', label: 'Términos', active: route === 'terminos' },
+      { href: '/eliminar-cuenta', i18n: 'fDelete', label: 'Eliminar cuenta', active: route === 'eliminar-cuenta' },
     ].forEach(function (item) {
       var attrs = { href: item.href, 'data-close-drawer': '' };
       if (isLanding) attrs.target = '_top';
-      var a = el('a', 'drawer-link', attrs);
+      var a = el('a', 'drawer-link' + (item.active ? ' active' : ''), attrs);
       var sp = el('span', '', { 'data-i18n': item.i18n });
       sp.textContent = item.label;
       var arr = el('span', '', { 'aria-hidden': 'true' });
@@ -248,6 +246,24 @@
     foot.textContent = '@kinetic.mex • KINETIC';
     drawer.appendChild(topBox);
     drawer.appendChild(foot);
+
+    drawer.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      var target = ev.target;
+      if (!target || !target.closest) return;
+      var lnk = target.closest('a.drawer-link[href]');
+      if (!lnk) return;
+      var href = String(lnk.getAttribute('href') || '');
+      if (href.charAt(0) !== '/') return;
+      if (isSocios && href === '/partner') return;
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      ev.preventDefault();
+      var navLoc = (isLanding && window.top && window.top !== window) ? window.top.location : window.location;
+      navLoc.assign(href);
+    });
 
     mount.parentNode.insertBefore(header, mount);
     mount.parentNode.insertBefore(backdrop, mount);

@@ -264,9 +264,17 @@ html[data-theme="light"] .role-ribbon[data-role-mode="especialista"] { backgroun
   justify-content: space-between;
   font-size: 14px;
   font-weight: 700;
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-appearance: none;
+  appearance: none;
   color: var(--white, var(--text, #FFFFFF));
   text-align: left;
 }
+.k-footer .lang-pill { text-decoration: none; font-family: inherit; cursor: pointer; }
 .k-footer .acc-chev { color: var(--titanium, var(--text-muted, #8E9BB0)); transition: transform 0.24s ease; font-size: 16px; }
 .k-footer .acc-item.open .acc-chev { transform: rotate(180deg); color: var(--cyan, #00F0FF); }
 .k-footer .acc-panel { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.28s ease, visibility 0.28s ease; }
