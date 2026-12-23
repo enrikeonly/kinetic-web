@@ -71,26 +71,27 @@
   DISC_CATALOG.forEach(function (d) { DISC_PRICES[d.id] = d.kc; DISC_BY_ID[d.id] = d; });
   var VIP_META = {
     bronze: {
-      priceMxn: 699, kcIncluded: 600,
+      priceMxn: 699, kcIncluded: 600, ownFeeMxn: 99,
       name: { es: 'Bronze · El Impulso', en: 'Bronze · The Boost' },
-      perk: { es: 'Pase Presencial 1–3★ · 600 Créditos físicos · 5% Flash presencial (<3h) · 1 Escudo gratis/mes.', en: 'In-Person Pass 1–3★ · 600 Physical Credits · 5% In-Person Flash (<3h) · 1 free Shield/mo.' },
+      perk: { es: '600 KC + $99 Cuota de Gestión y Protección Presencial en Clubes · 1–3★ · 5% Flash · 1:1 Top-Up.', en: '600 KC + $99 In-Person Club Protection & Management Fee · 1–3★ · 5% Flash · 1:1 Top-Up.' },
     },
     silver: {
-      priceMxn: 1549, kcIncluded: 1500,
+      priceMxn: 1599, kcIncluded: 1500, ownFeeMxn: 99,
       name: { es: 'Silver · Atleta Frecuente', en: 'Silver · Frequent Athlete' },
-      perk: { es: 'Pase Presencial 1–4★ · 1,500 Créditos físicos · 1 Perdón flexible · 10% Flash presencial.', en: 'In-Person Pass 1–4★ · 1,500 Physical Credits · 1 Forgiveness · 10% In-Person Flash.' },
+      perk: { es: '1,500 KC + $99 Cuota de Gestión Presencial · 1–4★ · 1 Perdón (tope 200 KC) · 10% Flash.', en: '1,500 KC + $99 In-Person Club Fee · 1–4★ · 1 Forgiveness (200 KC cap) · 10% Flash.' },
     },
     gold: {
-      priceMxn: 2529, kcIncluded: 2500,
+      priceMxn: 2649, kcIncluded: 2500, ownFeeMxn: 149,
       name: { es: 'Gold · Alto Rendimiento', en: 'Gold · High Performance' },
-      perk: { es: 'Pase Presencial 1–5★ · 2,500 Créditos físicos · 2 Perdones · 15% Flash presencial.', en: 'In-Person Pass 1–5★ · 2,500 Physical Credits · 2 Forgiveness · 15% In-Person Flash.' },
+      perk: { es: '2,500 KC + $149 Cuota de Gestión Presencial · 1–5★ · 2 Perdones (tope 200 KC) · 15% Flash.', en: '2,500 KC + $149 In-Person Club Fee · 1–5★ · 2 Forgiveness (200 KC cap) · 15% Flash.' },
     },
     platinum: {
-      priceMxn: 3600, kcIncluded: 3600,
+      priceMxn: 3799, kcIncluded: 3600, ownFeeMxn: 199,
       name: { es: 'Platinum · Leyenda VIP', en: 'Platinum · VIP Legend' },
-      perk: { es: 'Pase Presencial 1–5★ · 3,600 Créditos físicos · 3 Perdones · 20% Flash presencial.', en: 'In-Person Pass 1–5★ · 3,600 Physical Credits · 3 Forgiveness · 20% In-Person Flash.' },
+      perk: { es: '3,600 KC + $199 Cuota de Gestión Presencial · 1–5★ · 3 Perdones (tope 200 KC) · 20% Flash.', en: '3,600 KC + $199 In-Person Club Fee · 1–5★ · 3 Forgiveness (200 KC cap) · 20% Flash.' },
     },
   };
+  var CLOSED_PACKS = [350, 1050, 1750, 3000];
 
   function byId(id) { return document.getElementById(id); }
   function setText(id, txt) { var el = byId(id); if (el) el.textContent = txt; }
@@ -308,13 +309,13 @@
     var monthlyKc = sessionsMonth * avgKc;
     var tierKey = monthlyKc <= 1050 ? 'bronze' : monthlyKc <= 2000 ? 'silver' : monthlyKc <= 3050 ? 'gold' : 'platinum';
     var tier = VIP_META[tierKey];
-    var topUpDeficit = monthlyKc > tier.kcIncluded ? Math.round((monthlyKc - tier.kcIncluded) / 10) * 10 : 0;
-    var topUpTxt = topUpDeficit > 0
-      ? (isEn ? 'Optional 1:1 Top-Up (0% fee): +' : 'Top-Up opcional 1:1 (0% comisión): +') + topUpDeficit.toLocaleString(loc) + ' KC'
-      : (isEn ? 'Covered by plan · 0% fee 1:1 Top-Up if needed' : 'Cubierto por tu plan · Top-Up opcional 1:1 (0% comisión)');
+    var deficitKc = Math.max(0, monthlyKc - tier.kcIncluded);
+    var topUpTxt = deficitKc > 0
+      ? (isEn ? 'Optional 1:1 exact Top-Up: +' : 'Top-Up exacto 1:1 opcional: +') + deficitKc.toLocaleString(loc) + ' KC'
+      : (isEn ? 'Covered by included KC · 1:1 packs from 100 KC' : 'Cubierto por tus KC · Top-Up 1:1 desde 100 KC');
 
     setText('b2cRecTier', tier.name[state.lang]);
-    setText('b2cMonthlyTotal', '$' + tier.priceMxn.toLocaleString(loc) + ' MXN / ' + (isEn ? 'mo' : 'mes') + ' · ' + tier.kcIncluded.toLocaleString(loc) + ' KC');
+    setText('b2cMonthlyTotal', '$' + tier.priceMxn.toLocaleString(loc) + ' MXN / ' + (isEn ? 'mo' : 'mes') + ' · ' + tier.kcIncluded.toLocaleString(loc) + ' KC · ' + (isEn ? '200 KC Forgiveness cap' : 'Tope Perdón 200 KC'));
     setText('b2cMetaLine', sessionsMonth + ' ' + (isEn ? 'sessions/mo' : 'sesiones al mes') + ' · ~' + monthlyKc.toLocaleString(loc) + ' KC ' + (isEn ? 'est. rhythm' : 'ritmo est.') + ' · ' + topUpTxt);
     setText('b2cVipSummary', tier.perk[state.lang]);
   }

@@ -1,7 +1,11 @@
 // === public/kinetic-concierge-web.js — Concierge 24/7 Unificado + Supabase Waitlist === //
 (function () {
   var SB_URL = 'https://gcppxrlzxlgkuapktxvl.supabase.co';
-  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjcHB4cmx6eGxna3VhcGt0eHZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MTY3NjUsImV4cCI6MjEwMjk5Mjc2NX0.OPrZgeE3dv_2P3wMe4QFxlf2w2Rye84jF1CahAm6kkc';
+  function resolvePublishableKey() {
+    var meta = document.querySelector('meta[name="kinetic-supabase-publishable-key"]');
+    var raw = String((window.__KINETIC_SUPABASE_PUBLISHABLE_KEY__ || (meta && meta.getAttribute('content')) || '')).trim();
+    return /^sb_publishable_[A-Za-z0-9_-]{16,}$/.test(raw) ? raw : '';
+  }
   var RIVAL_HASHES = [1507459749, 1800830082, 79832761, 2447318640, 2016519120];
   var chatLog = [];
   var activeSeq = 0;
@@ -128,8 +132,8 @@
         matched: true,
         ctaRole: 'atleta',
         text: en
-          ? 'Official plans (1 KC = $1 MXN): Bronze $699 (600 KC), Silver $1,549 (1,500 KC · 1 Forgiveness), Gold $2,529 (2,500 KC · 2 Forgiveness), Platinum $3,600 (3,600 KC · 3 Forgiveness) and Base Access $0. Try without lock-ins and cancel anytime; 0% Top-Up fee on active plans.'
-          : 'Planes oficiales (1 KC = $1 MXN): Bronze $699 (600 KC), Silver $1,549 (1,500 KC · 1 Perdón), Gold $2,529 (2,500 KC · 2 Perdones), Platinum $3,600 (3,600 KC · 3 Perdones) y Acceso Base $0. Pruébalo sin ataduras y cancela cuando quieras; Top-Up 1:1 con 0% comisión.',
+          ? 'All digital app features are 100% free with no paywall (0 XP multipliers or paid shields). Calibrated B1 plans (tax incl., 100% MXN; fee = In-Person Club Protection & Management Fee): Base $0 (3d, 24h SLA, +20% Top-Up), Bronze $699 (600 KC + $99, 7d, 2m Pause, -5% Flash, 24h SLA), Silver $1,599 (1,500 KC + $99, 10d, +15m Flash -10%, Waitlist #3, 2m Pause, 1 Forgiv., 24h SLA), Gold $2,649 (2,500 KC + $149, 14d, +30m Flash -15%, Waitlist #2, 3m Pause, 2 Forgiv., 1 Guest/mo own KC, 8h SLA, GOLD QR), Platinum $3,799 (3,600 KC + $199, 21d, +45m Flash -20%, Waitlist #1, 4m Pause, 3 Forgiv., Companion Guest Booking 1/session own KC, 2h SLA, PLATINUM QR). Forgiveness (72h–4h) capped at 200 KC. Top-Up: 350/1,050/1,750/3,000 KC or manual/exact from 100 KC (1:1 VIP, +20% Base).'
+          : 'Todas las funciones digitales son 100% gratis sin paywall (0 multiplicadores XP ni escudos de pago). Planes B1 calibrados (IVA incl., 100% MXN; prima = Cuota de Gestión y Protección Presencial en Clubes): Base $0 (3d, SLA 24h, +20% Top-Up), Bronze $699 (600 KC + $99, 7d, Pausa 2m, -5% Flash, SLA 24h), Silver $1,599 (1,500 KC + $99, 10d, +15m Flash -10%, Waitlist #3, Pausa 2m, 1 Perdón, SLA 24h), Gold $2,649 (2,500 KC + $149, 14d, +30m Flash -15%, Waitlist #2, Pausa 3m, 2 Perdones, 1 Invitado/mes propios KC, SLA 8h, QR GOLD), Platinum $3,799 (3,600 KC + $199, 21d, +45m Flash -20%, Waitlist #1, Pausa 4m, 3 Perdones, Reserva para Invitado Acompañante 1/sesión propios KC, SLA 2h, QR PLATINUM). Perdón VIP (72h–4h) tope 200 KC. Top-Up: 350/1,050/1,750/3,000 KC o manual/exacto desde 100 KC (1:1 VIP, +20% Base).',
       };
     }
     if (/\b(que es|what is|como funciona|how does|kinetic)\b/.test(q)) {
@@ -164,14 +168,15 @@
 
   async function askUnified(rawQ, lang, ctx) {
     var local = resolveReply(rawQ, lang, ctx);
-    if (local.matched || !navigator.onLine) return local;
+    var sbKey = resolvePublishableKey();
+    if (local.matched || !navigator.onLine || !sbKey) return local;
     var ctrl = new AbortController();
     var tid = setTimeout(function () { ctrl.abort(); }, 6000);
     try {
       var res = await fetch(SB_URL + '/functions/v1/kinetic-concierge-ai', {
         method: 'POST',
         signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+        headers: { 'Content-Type': 'application/json', apikey: sbKey, Authorization: 'Bearer ' + sbKey },
         body: JSON.stringify({ message: String(rawQ || '').slice(0, 600), lang: lang === 'en' ? 'en' : 'es', isLanding: true })
       });
       if (!res.ok) return local;
@@ -305,12 +310,18 @@
       chatLog.push({ from: 'user', text: q, ctx: opts.ctx, lang: opts.lang });
       inputEl.value = '';
       renderStream(streamEl, true, opts.lang, opts);
-      typingTid = setTimeout(function () {}, 6200);
+      typingTid = setTimeout(function () { typingTid = null; renderStream(streamEl, false, opts.lang, opts); }, 6200);
       askUnified(q, opts.lang, opts.ctx).then(function (out) {
-        if (typingTid) { clearTimeout(typingTid); typingTid = null; }
         if (mySeq !== activeSeq) return;
+        if (typingTid) { clearTimeout(typingTid); typingTid = null; }
         chatLog.push({ from: 'ai', text: out.text, ctaRole: out.ctaRole, ctx: opts.ctx, lang: opts.lang });
         renderStream(streamEl, false, opts.lang, opts);
+      }).catch(function () {
+        if (mySeq !== activeSeq) return;
+        if (typingTid) { clearTimeout(typingTid); typingTid = null; }
+        renderStream(streamEl, false, opts.lang, opts);
+      }).finally(function () {
+        if (mySeq === activeSeq && typingTid) { clearTimeout(typingTid); typingTid = null; }
       });
     }
 
@@ -335,7 +346,9 @@
   };
 
   window.__kineticSubmitWaitlistPreRegistro = async function (payload) {
-    var headers = { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Prefer: 'return=minimal' };
+    var sbKey = resolvePublishableKey();
+    if (!sbKey) return { ok: false, status: 503, error: 'PUBLISHABLE_KEY_MISSING' };
+    var headers = { 'Content-Type': 'application/json', apikey: sbKey, Authorization: 'Bearer ' + sbKey, Prefer: 'return=minimal' };
     var ctrl = new AbortController();
     var tid = setTimeout(function () { ctrl.abort(); }, 10000);
     var digits = String(payload.whatsapp || '').replace(/\D/g, '');
@@ -364,7 +377,7 @@
       if (resp.ok || resp.status === 201 || resp.status === 204 || resp.status === 409) {
         fetch(SB_URL + '/functions/v1/kinetic-push-dispatcher', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+          headers: { 'Content-Type': 'application/json', apikey: sbKey, Authorization: 'Bearer ' + sbKey },
           body: JSON.stringify({ action: 'notify_waitlist_admin', email: payload.email })
         }).catch(function (err) { void err; });
         return { ok: true, status: resp.status };

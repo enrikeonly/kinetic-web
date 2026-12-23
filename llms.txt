@@ -10,8 +10,9 @@
 - Alcance: Plataforma de acceso presencial a clubes deportivos, estudios boutique, especialistas y programas de bienestar en Mexico. Kinetic no es un exchange de criptomonedas ni un proveedor de software generico.
 
 ## Modelo B2C (Atletas y Acceso Presencial)
-- Paridad de creditos: 1 KC = $1 MXN (unidad interna cerrada de consumo presencial en sedes afiliadas).
-- 4 planes mensuales de membresia presencial: $699 MXN, $1,549 MXN, $2,529 MXN y $3,600 MXN (incluyen Pase Presencial de Sedes, Creditos para Sesiones Fisicas, Perdones por Cancelacion y Descuentos Flash Presenciales).
+- Paridad de creditos: 1 KC = $1 MXN (100% MXN, paquetes sugeridos de 350, 1,050, 1,750 y 3,000 KC o monto manual/exacto desde 100 KC en multiplos de 10 KC; +20% Acceso Base, 1:1 VIP).
+- 100% de funciones digitales gratuitas sin paywall (mapa, filtros, horarios, pase QR, bitacora).
+- 4 planes B1 calibrados mensuales (IVA incl.; prima = Cuota de Gestion y Proteccion Presencial en Clubes): Bronze $699 MXN (600 KC + $99), Silver $1,599 MXN (1,500 KC + $99), Gold $2,649 MXN (2,500 KC + $149) y Platinum $3,799 MXN (3,600 KC + $199) con tope Escrow 200 KC en Perdon VIP (72h-4h).
 - Reglas de custodia y reservas (Escrow 40/60): distribucion operativa sujeta a asistencia y ventana de cancelacion; Escudo de Racha sin costo en Kineticoins (1 Escudo gratuito al mes y adicionales canjeables unicamente por experiencia gratuita XP).
 - Cumplimiento de consumo (PROFECO Art. 76 Bis): aviso previo de renovacion de 5 dias naturales (120h), pausa de hasta 30 dias (maximo 2 veces al ano conservando nivel y Top-Ups) y cancelacion inmediata 1-Tap sin friccion.
 
