@@ -1,249 +1,100 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark" data-kinetic-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; frame-src 'none'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aviso de Privacidad y Eliminación de Cuenta — Kinetic</title>
+  <meta name="description" content="Aviso de Privacidad Integral conforme a la LFPDPPP (DOF 20 marzo 2025) / SABG y proceso oficial de Eliminación de Cuenta de Kinetic (Promotora de Bienestar Kinetic, S.A.S.)." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Aviso de Privacidad Integral conforme a la LFPDPPP y proceso oficial de Eliminación de Cuenta de Kinetic (Promotora de Bienestar Kinetic, S.A.S.)." />
   <link rel="canonical" href="https://kineticapp.com.mx/privacidad/" />
-  <title>Aviso de Privacidad y Eliminación de Cuenta | Kinetic</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kinetic" />
+  <meta property="og:title" content="Aviso de Privacidad y Eliminación de Cuenta — Kinetic" />
+  <meta property="og:description" content="Aviso de Privacidad Integral LFPDPPP 2025 / SABG de Kinetic (Promotora de Bienestar Kinetic, S.A.S., FME N-2026100786)." />
+  <meta property="og:url" content="https://kineticapp.com.mx/privacidad/" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://gcppxrlzxlgkuapktxvl.supabase.co; frame-src 'none'" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="stylesheet" href="/kinetic-public-shell.css" />
+  <link rel="stylesheet" href="/kinetic-public-components.css" />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #050505;
-      --card: #090C12;
-      --text: #E2E8F0;
-      --muted: #CBD5E1;
-      --white: #FFFFFF;
-      --cyan: #00F0FF;
-      --green: #4ADE80;
-      --danger: #FCA5A5;
-    }
-    html[data-theme="light"] { --bg: #F4F7FB; --card: #FFFFFF; --text: #0F172A; --muted: #334155; --white: #0F172A; --cyan: #006B82; --green: #047857; --danger: #B91C1C; }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-    a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-      outline: 2.5px solid #00F0FF;
-      outline-offset: 3px;
-      box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.28);
-      border-radius: 6px;
-    }
-    .skip-link {
-      position: fixed;
-      left: -9999px;
-      top: 10px;
-      z-index: 200;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: #050505;
-      color: #00F0FF;
-      border: 2px solid #00F0FF;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .skip-link:focus, .skip-link:focus-visible { left: 12px; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(5, 5, 5, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 14px 16px;
-    }
-    .topbar-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-    }
-    .nav-anchors {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .brand-pill {
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .hero {
-      text-align: center;
-      padding: 8px 0 6px;
-    }
-    .shield-wrap {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      border: 1.5px solid var(--cyan);
-      background: rgba(0, 240, 255, 0.08);
-      display: grid;
-      place-items: center;
-    }
-    h1 {
-      margin: 0 0 6px;
-      color: var(--white);
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-    }
-    .subtitle {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .updated-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 18px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 2px solid rgba(255, 255, 255, 0.24);
-      border-bottom: 4px solid #020408;
-    }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      color: var(--cyan);
-    }
-    .card.security h2 { color: var(--green); }
-    .card.deletion h2 { color: var(--danger); }
-    .card p { margin: 0 0 10px; font-size: 0.95rem; color: var(--text); }
-    .card p:last-child { margin-bottom: 0; }
-    .card ul, .card ol { margin: 8px 0 10px; padding-left: 20px; color: var(--text); }
-    .card li { margin-bottom: 6px; font-size: 0.95rem; }
-    .en-block {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-    }
-    .en-block p, .en-block li { color: var(--muted); }
-    .tag-lang {
-      display: inline-block;
-      margin-right: 6px;
-      padding: 1px 7px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-    }
-    strong { color: var(--white); }
-    footer {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    footer p { margin: 4px 0; }
+    :root { --bg:#050505; --surface:#090C12; --text:#FFFFFF; --text-sec:#CBD5E1; --cyan:#00F0FF; --purple:#A855F7; --green:#10B981; --danger:#FCA5A5; --border:rgba(255,255,255,0.12); --border-hi:rgba(255,255,255,0.22); }
+    html[data-theme="light"] { --bg:#F4F7FB; --surface:#FCFDFF; --text:#0F172A; --text-sec:#334155; --cyan:#006B82; --purple:#6D28D9; --green:#047857; --danger:#B91C1C; --border:rgba(15,23,42,0.14); --border-hi:rgba(15,23,42,0.24); }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; overflow-x:hidden; }
+    button { border: none; background: none; color: inherit; cursor: pointer; font-family: inherit; -webkit-appearance: none; appearance: none; }
+    a { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:2.5px solid var(--cyan); outline-offset:3px; box-shadow:0 0 0 4px rgba(0,240,255,0.25); border-radius:6px; }
+    .drawer a, .drawer-link, .topbar a, .brand, .cta-mag, .topbar-nav-link, .lang-pill, #headerConciergeBtn, #drawerConciergeBtn, #footerLangBtn, .k-footer .acc-btn { text-decoration: none; }
+    .topbar a.cta-mag { color: #050505; }
+    html[data-theme="light"] .topbar a.cta-mag { color: #FFFFFF; }
+    .skip-link { position:fixed; left:-9999px; top:10px; z-index:200; padding:10px 16px; border-radius:10px; background:#050505; color:#00F0FF; border:2px solid #00F0FF; font-size:13px; font-weight:800; text-decoration:none; }
+    .skip-link:focus, .skip-link:focus-visible { left:12px; }
+    .k-legal-main { max-width:960px; margin:0 auto; padding:28px 18px 104px; width:100%; }
+    .k-legal-hero { background:var(--surface); border:1px solid var(--border-hi); border-radius:22px; padding:24px; margin-bottom:18px; }
+    .k-eyebrow { display:inline-block; font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--cyan); margin-bottom:8px; }
+    .k-h1 { margin:0 0 8px; font-size:clamp(26px, 4vw, 38px); line-height:1.12; font-weight:800; letter-spacing:-0.02em; }
+    .k-meta { font-size:13.5px; color:var(--text-sec); margin:0 0 10px; }
+    .k-badge { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(0,240,255,0.08); border:1px solid var(--border-hi); color:var(--cyan); font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:11px; font-weight:800; letter-spacing:0.04em; margin-bottom:14px; }
+    html[data-theme="light"] .k-badge { background:rgba(0,107,130,0.08); }
+    .k-links-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .k-chip-link { display:inline-flex; align-items:center; padding:9px 14px; border-radius:999px; border:1px solid var(--border-hi); font-size:12.5px; font-weight:700; color:var(--text); text-decoration:none; }
+    .k-chip-link:hover { border-color:var(--cyan); color:var(--cyan); }
+    .k-clause { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:14px; }
+    .k-clause h2 { margin:0 0 10px; font-size:17px; font-weight:800; color:var(--cyan); }
+    .k-clause.security h2 { color:var(--green); }
+    .k-clause.deletion h2 { color:var(--danger); }
+    .k-clause p { margin:0 0 10px; font-size:14px; color:var(--text-sec); }
+    .k-clause p:last-child { margin-bottom:0; }
+    .k-clause ul, .k-clause ol { margin:6px 0 10px; padding-left:20px; color:var(--text-sec); }
+    .k-clause li { margin-bottom:6px; font-size:14px; }
+    .en-block { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); color:var(--text-sec); }
+    .tag-lang { display:inline-block; margin-right:6px; padding:1px 7px; border-radius:5px; background:rgba(255,255,255,0.1); color:var(--text); font-family:var(--font-mono); font-size:11px; font-weight:800; letter-spacing:0.04em; }
+    html[data-theme="light"] .tag-lang { background:rgba(15,23,42,0.08); }
+    strong { color:var(--text); }
+    @media (max-width:720px) { .k-legal-main { padding:20px 14px 96px; } .k-legal-hero, .k-clause { padding:16px; } }
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kineticapp.com.mx/privacidad/#webpage","url":"https://kineticapp.com.mx/privacidad/","name":"Aviso de Privacidad y Eliminación de Cuenta — Kinetic","description":"Aviso de Privacidad Integral conforme a la LFPDPPP (DOF 20 marzo 2025) / SABG y proceso oficial de Eliminación de Cuenta de Kinetic (Promotora de Bienestar Kinetic, S.A.S.).","inLanguage":["es-MX","en-US"],"isPartOf":{"@id":"https://kineticapp.com.mx/#website"}},{"@type":"Organization","@id":"https://kineticapp.com.mx/#organization","name":"Kinetic","legalName":"Promotora de Bienestar Kinetic, S.A.S.","url":"https://kineticapp.com.mx","email":"soporte@kineticapp.com.mx"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#es">Saltar al contenido principal / Skip to main content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="back-link" href="https://kineticapp.com.mx/">VOLVER A KINETIC / BACK TO KINETIC</a>
-      <nav class="nav-anchors" aria-label="Navegación del documento">
-        <a href="#es">Español</a>
-        <a href="#en">English</a>
-        <a href="#eliminacion-cuenta">Eliminación de Cuenta</a>
-        <span class="brand-pill">KINETIC</span>
-      </nav>
-    </div>
-  </header>
-
-  <main id="es">
-    <section class="hero" aria-labelledby="doc-title">
-      <div class="shield-wrap" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>
+  <div id="kineticShellMount" data-route="privacidad"></div>
+  <main id="es" class="k-legal-main">
+    <section class="k-legal-hero" aria-labelledby="doc-title">
+      <span class="k-eyebrow" data-lang-es="AVISO DE PRIVACIDAD INTEGRAL · v2.9.18" data-lang-en="COMPREHENSIVE PRIVACY NOTICE · v2.9.18">AVISO DE PRIVACIDAD INTEGRAL · v2.9.18</span>
+      <h1 id="doc-title" class="k-h1 font-display" data-lang-es="Aviso de Privacidad Integral" data-lang-en="Comprehensive Privacy Notice">Aviso de Privacidad Integral</h1>
+      <p class="k-meta">Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 &bull; RFC PM activo) &bull; Protección de Datos Personales conforme a la LFPDPPP (DOF 20 marzo 2025) / Secretaría Anticorrupción y Buen Gobierno (SABG)</p>
+      <div class="k-badge">ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026 &bull; VERSIÓN VIGENTE v2.9.18 / LAST UPDATED: DECEMBER 2026 &bull; ACTIVE VERSION v2.9.18</div>
+      <div class="k-links-row">
+        <a class="k-chip-link" href="#es">Español</a>
+        <a class="k-chip-link" href="#en">English</a>
+        <a class="k-chip-link" href="#eliminacion-cuenta" data-lang-es="Eliminación de Cuenta" data-lang-en="Account Deletion">Eliminación de Cuenta</a>
+        <a class="k-chip-link" href="/terminos/" data-lang-es="Términos y Condiciones" data-lang-en="Terms &amp; Conditions">Términos y Condiciones</a>
+        <a class="k-chip-link" href="/eliminar-cuenta/" data-lang-es="Portal de Baja" data-lang-en="Deletion Portal">Portal de Baja</a>
       </div>
-      <h1 id="doc-title">AVISO DE PRIVACIDAD INTEGRAL / COMPREHENSIVE PRIVACY NOTICE</h1>
-      <p class="subtitle">Promotora de Bienestar Kinetic, S.A.S. (FME N-2026100786 &bull; RFC PM activo) &bull; Protección de Datos Personales conforme a la LFPDPPP (DOF 20 marzo 2025) / Secretaría Anticorrupción y Buen Gobierno (SABG)</p>
-      <span class="updated-badge">ÚLTIMA ACTUALIZACIÓN: DICIEMBRE 2026 &bull; VERSIÓN VIGENTE v2.9.12 / LAST UPDATED: DECEMBER 2026 &bull; ACTIVE VERSION v2.9.12</span>
     </section>
 
-    <article class="card security">
-      <h2>COMPROMISO DE SEGURIDAD Y CERO VENTA DE DATOS / SECURITY COMMITMENT &amp; ZERO DATA SELLING</h2>
+    <article class="k-clause security">
+      <h2>Compromiso de Seguridad y Cero Venta de Datos / Security Commitment &amp; Zero Data Selling</h2>
       <p><span class="tag-lang">ES</span> En <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> tu privacidad deportiva y financiera es absoluta. No comercializamos, alquilamos ni transferimos información personal a terceros publicitarios. Toda información viaja cifrada mediante <strong>HTTPS/TLS</strong> y se utiliza exclusivamente para operar reservas deportivas presenciales, llaves de acceso óptico QR dinámicas de 60 segundos y dispersiones bancarias.</p>
       <div class="en-block" id="en" lang="en">
         <p><span class="tag-lang">EN</span> At <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> your athletic and financial privacy is absolute. We do not sell, rent, or transfer personal data to advertising brokers. All traffic is encrypted via <strong>HTTPS/TLS</strong> and information is strictly utilized to operate in-person athletic bookings, 60-second dynamic optical QR passes, and bank payouts.</p>
       </div>
     </article>
 
-    <article class="card">
-      <h2>1. RESPONSABLE DEL TRATAMIENTO Y DATOS RECABADOS (LFPDPPP) / DATA CONTROLLER &amp; COLLECTED INFORMATION</h2>
-      <p><span class="tag-lang">ES</span> <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> (FME N-2026100786 &bull; RFC PM activo) es responsable del tratamiento de tus datos personales conforme a la nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20 marzo 2025) supervisada por la Secretaría Anticorrupción y Buen Gobierno (SABG). Recabamos nombre, correo electrónico, ID de usuario, número de teléfono opcional, fotografía de perfil opcional y datos fiscales opcionales (RFC, Régimen, CP y CLABE para socios comerciales) únicamente para operar reservas presenciales, llaves QR dinámicas de 60 segundos, recordatorios (24h/5h/30m), dispersiones SPEI y facturas CFDI 4.0 con retenciones conforme a LISR/LIVA/CFF y LIF 2026/2027 vigente. Los pagos con tarjeta son procesados por Stripe; Kinetic no almacena números completos de tarjeta ni códigos CVV.</p>
+    <article class="k-clause">
+      <h2>1. Responsable del Tratamiento y Datos Recabados (LFPDPPP) / Data Controller &amp; Collected Information</h2>
+      <p><span class="tag-lang">ES</span> <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> (FME N-2026100786 &bull; RFC PM activo) es responsable del tratamiento de tus datos personales conforme a la nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20 marzo 2025) supervisada por la Secretaría Anticorrupción y Buen Gobierno (SABG).</p>
+      <p>Recabamos nombre, correo electrónico, ID de usuario, número de teléfono opcional, fotografía de perfil opcional y datos fiscales opcionales (RFC, Régimen, CP y CLABE para socios comerciales) únicamente para operar reservas presenciales, llaves QR dinámicas de 60 segundos, recordatorios (24h/5h/30m), dispersiones SPEI y facturas CFDI 4.0 con retenciones conforme a LISR/LIVA/CFF y LIF 2026/2027 vigente. Los pagos con tarjeta son procesados por Stripe; Kinetic no almacena números completos de tarjeta ni códigos CVV.</p>
       <div class="en-block" lang="en">
-        <p><span class="tag-lang">EN</span> <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> (FME N-2026100786 &bull; Active RFC PM) is the controller responsible for processing your personal data under Mexican Privacy Law (LFPDPPP, DOF March 20, 2025) overseen by the Secretaría Anticorrupción y Buen Gobierno (SABG). We collect your name, email address, user ID, optional phone number, optional profile photo, and optional tax details solely to operate in-person bookings, 60-second dynamic QR passes, reminders (24h/5h/30m), SPEI payouts, and CFDI 4.0 invoices subject to LISR/LIVA/CFF &amp; active LIF 2026/2027. Card payments are processed directly by Stripe; Kinetic never stores raw card numbers or CVV codes.</p>
+        <p><span class="tag-lang">EN</span> <strong>Promotora de Bienestar Kinetic, S.A.S.</strong> (FME N-2026100786 &bull; Active RFC PM) is the controller responsible for processing your personal data under Mexican Privacy Law (LFPDPPP, DOF March 20, 2025) overseen by the Secretaría Anticorrupción y Buen Gobierno (SABG).</p>
+        <p>We collect your name, email address, user ID, optional phone number, optional profile photo, and optional tax details solely to operate in-person bookings, 60-second dynamic QR passes, reminders (24h/5h/30m), SPEI payouts, and CFDI 4.0 invoices subject to LISR/LIVA/CFF &amp; active LIF 2026/2027. Card payments are processed directly by Stripe; Kinetic never stores raw card numbers or CVV codes.</p>
       </div>
     </article>
 
-    <article class="card">
-      <h2>2. PERMISOS NATIVOS (GPS EN PRIMER PLANO Y CÁMARA QR 60S) Y PRIVACIDAD EN CLASES / NATIVE PERMISSIONS &amp; CLASS PRIVACY</h2>
+    <article class="k-clause">
+      <h2>2. Permisos Nativos (GPS en Primer Plano y Cámara QR 60s) y Privacidad en Clases / Native Permissions &amp; Class Privacy</h2>
       <ul>
         <li><strong>Ubicación GPS (Solo Primer Plano):</strong> Se utiliza únicamente mientras la app está abierta en pantalla para calcular la distancia a clubes y especialistas en el mapa. La ubicación en segundo plano está bloqueada y jamás compartimos tu ubicación física con otros usuarios.</li>
         <li><strong>Cámara (QR 60s) y Galería:</strong> La cámara se usa solo para escanear llaves ópticas QR dinámicas de 60 segundos en recepción y actualizar tu foto de perfil o historias de 24 horas seleccionadas por ti.</li>
@@ -260,16 +111,16 @@
       </div>
     </article>
 
-    <article class="card">
-      <h2>3. DERECHOS ARCO Y CERO VENTA DE DATOS / ARCO PRIVACY RIGHTS &amp; ZERO DATA SELLING</h2>
+    <article class="k-clause">
+      <h2>3. Derechos ARCO y Cero Venta de Datos / ARCO Privacy Rights &amp; Zero Data Selling</h2>
       <p><span class="tag-lang">ES</span> Jamás vendemos tus datos personales a terceros. Puedes ejercer en todo momento tus Derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) conforme a la LFPDPPP 2025 y ante la Secretaría Anticorrupción y Buen Gobierno (SABG) enviando una solicitud desde tu correo registrado a <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a>.</p>
       <div class="en-block" lang="en">
         <p><span class="tag-lang">EN</span> We never sell your personal data to third parties. You may exercise your ARCO privacy rights (Access, Rectification, Cancellation, and Opposition) under LFPDPPP 2025 and the Secretaría Anticorrupción y Buen Gobierno (SABG) at any time by emailing <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a> from your registered address.</p>
       </div>
     </article>
 
-    <article class="card deletion" id="eliminacion-cuenta">
-      <h2>4. ELIMINACIÓN DEFINITIVA DE CUENTA / PERMANENT ACCOUNT DELETION</h2>
+    <article class="k-clause deletion" id="eliminacion-cuenta">
+      <h2>4. Eliminación Definitiva de Cuenta / Permanent Account Deletion</h2>
       <p><span class="tag-lang">ES</span> Garantizamos tu derecho incondicional a la supresión definitiva de tu cuenta y datos personales mediante cualquiera de estas dos vías:</p>
       <ol>
         <li><strong>Directamente en la app Kinetic:</strong> Ingresa a <strong>Mi Bóveda &gt; Configuración &gt; Zona de Cuenta y Privacidad</strong> y mantén presionado durante 3 segundos el botón de eliminación definitiva de cuenta.</li>
@@ -286,11 +137,10 @@
       </div>
     </article>
   </main>
-
-  <footer>
-    <p><strong>Kinetic</strong> &bull; Promotora de Bienestar Kinetic, S.A.S. &bull; Los Cabos, Baja California Sur, México</p>
-    <p>Soporte Oficial y Privacidad / Official Support &amp; Privacy: <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a></p>
-    <p>&copy; 2026 Promotora de Bienestar Kinetic, S.A.S. Todos los derechos reservados.</p>
-  </footer>
+  <div id="kineticFooterMount"><footer class="k-footer"><div class="k-footer-inner">© 2026 Promotora de Bienestar Kinetic, S.A.S. • <a href="mailto:soporte@kineticapp.com.mx">soporte@kineticapp.com.mx</a></div></footer></div>
+  <script src="/kinetic-public-shell.js" defer></script>
+  <script src="/kinetic-public-footer.js" defer></script>
+  <script src="/kinetic-legal-pages.js" defer></script>
+  <script src="/kinetic-concierge-web.js" defer></script>
 </body>
 </html>

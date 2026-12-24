@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /rest/
+Disallow: /functions/
 
 User-agent: Googlebot
 Allow: /

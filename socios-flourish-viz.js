@@ -11,20 +11,21 @@
       '.sf-dial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}' +
       '.sf-dial-card{background:var(--surface,#0B0E16);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:10px;text-align:center}' +
       '.sf-dial-card svg{width:100%;max-width:165px;height:auto;display:block;margin:0 auto}' +
+      '.sf-dial-card svg text{font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums}' +
       '.sf-needle{transition:transform 520ms cubic-bezier(0.22,1,0.36,1)}' +
       '.sf-dial-title{font-size:13px;font-weight:700;color:var(--text-sec,#CBD5E1);margin-bottom:4px}' +
-      '.sf-dial-val{font-size:20px;font-weight:800;color:var(--cyan,#00F0FF);font-variant-numeric:tabular-nums}' +
+      '.sf-dial-val{font-family:var(--font-mono,ui-monospace,monospace);font-size:20px;font-weight:800;color:var(--cyan,#00F0FF);font-variant-numeric:tabular-nums}' +
       '.sf-dial-sub{font-size:12px;color:var(--text-muted,#94A3B8);margin-top:2px}' +
       '.sf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}' +
       '.sf-step-btn{padding:11px 12px;border-radius:12px;border:1px solid var(--border,rgba(255,255,255,0.16));background:var(--surface-2,#121726);color:var(--text-sec,#E2E8F0);font-weight:700;font-size:13.5px;text-align:left;min-height:44px}' +
       '.sf-step-btn[aria-pressed="true"]{background:rgba(168,85,247,0.18);color:var(--purple-aaa,#E9D5FF);border-color:var(--purple,#A855F7);box-shadow:0 0 0 1px rgba(168,85,247,0.35)}' +
       'html[data-theme="light"] .sf-step-btn[aria-pressed="true"]{background:rgba(109,40,217,0.12);color:#4C1D95}' +
       '.sf-story-box{background:var(--surface-2,#121726);border:1px solid var(--border,rgba(255,255,255,0.14));border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}' +
-      '.sf-track-lbl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700;color:var(--text-sec,#CBD5E1);margin-bottom:6px}' +
+      '.sf-track-lbl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:var(--text-sec,#CBD5E1);margin-bottom:6px}' +
       '.sf-bar-row{display:flex;height:32px;border-radius:10px;overflow:hidden;gap:4px;background:var(--surface,#090C12);padding:3px;border:1px solid var(--border,rgba(255,255,255,0.1))}' +
-      '.sf-seg{height:100%;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;transition:width 420ms cubic-bezier(0.22,1,0.36,1),opacity 300ms ease}' +
+      '.sf-seg{height:100%;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono,ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;transition:width 420ms cubic-bezier(0.22,1,0.36,1),opacity 300ms ease}' +
       '.sf-seg-esc{background:#6D28D9;color:#FFFFFF}.sf-seg-qr{background:#006B82;color:#FFFFFF}' +
-      '.sf-seg-club{background:#047857;color:#FFFFFF}.sf-seg-fee{background:#B45309;color:#FFFFFF}' +
+      '.sf-seg-club{background:#047857;color:#FFFFFF}.sf-seg-fee{background:#7C3AED;color:#FFFFFF}' +
       '.sf-story-cap{margin-top:2px;font-size:14px;color:var(--text-sec,#E2E8F0);line-height:1.5}' +
       '@media (max-width:720px){.sf-steps{grid-template-columns:1fr}.sf-dial-val{font-size:16px}.sf-dial-title{font-size:11.5px}.sf-dial-sub{font-size:10.5px}}' +
       '@media (prefers-reduced-motion:reduce){.sf-needle,.sf-seg{transition:none!important}}';
@@ -66,7 +67,7 @@
     },
   };
 
-  var SEGS = [[0, 16, '#EF4444'], [17, 33, '#F97316'], [34, 49, '#F59E0B'], [50, 66, '#A855F7'], [67, 83, '#00F0FF'], [84, 100, '#4ADE80']];
+  var SEGS = [[0, 16, '#00B8D4'], [17, 33, '#00F0FF'], [34, 49, '#7C3AED'], [50, 66, '#A855F7'], [67, 83, '#059669'], [84, 100, '#10B981']];
   function polarArc(cx, cy, r, p0, p1) {
     var a0 = -Math.PI + (p0 / 100) * Math.PI, a1 = -Math.PI + (p1 / 100) * Math.PI;
     return 'M ' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1);

@@ -7,13 +7,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kineticapp.com.mx/socios</loc>
+    <loc>https://kineticapp.com.mx/socios/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kineticapp.com.mx/corporativo</loc>
+    <loc>https://kineticapp.com.mx/corporativo/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -25,13 +25,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kineticapp.com.mx/terminos</loc>
+    <loc>https://kineticapp.com.mx/terminos/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kineticapp.com.mx/eliminar-cuenta</loc>
+    <loc>https://kineticapp.com.mx/eliminar-cuenta/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -1,10 +1,65 @@
-// === public/kinetic-legal-pages.js — Controlador Dark/Light, Drawer y ES/EN para /terminos y /eliminar-cuenta ===
+// === public/kinetic-legal-pages.js — Controlador Dark/Light, Drawer, Concierge y ES/EN para /privacidad, /terminos y /eliminar-cuenta ===
 (function () {
   var THEME_KEY = '@kinetic_user_theme_pref';
   var LANG_KEY = '@kinetic_language_v25';
-  var state = { lang: 'es', theme: 'dark', drawerFocus: null };
+  var state = { lang: 'es', theme: 'dark', drawerFocus: null, lastFocus: null };
 
   function byId(id) { return document.getElementById(id); }
+
+  function ensureLegalOverlay() {
+    var ov = byId('legalSheetOverlay');
+    if (ov) return ov;
+    if (!byId('kineticLegalOverlayCss')) {
+      var st = document.createElement('style');
+      st.id = 'kineticLegalOverlayCss';
+      st.textContent =
+        '.k-legal-ov{position:fixed;inset:0;z-index:160;background:rgba(5,5,5,.82);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:16px}' +
+        'html[data-theme="light"] .k-legal-ov{background:rgba(15,23,42,.62)}' +
+        '.k-legal-ov.open{display:flex}' +
+        '.k-legal-box{width:min(540px,100%);max-height:88dvh;overflow-y:auto;border-radius:24px;background:var(--surface,#090C12);border:1px solid var(--border-hi,rgba(255,255,255,.22));padding:22px;color:var(--text,#FFF);box-shadow:0 28px 80px rgba(0,0,0,.65)}' +
+        '.k-legal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}';
+      document.head.appendChild(st);
+    }
+    ov = document.createElement('div');
+    ov.id = 'legalSheetOverlay';
+    ov.className = 'k-legal-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'legalSheetTitle');
+    ov.setAttribute('aria-hidden', 'true');
+    var box = document.createElement('div'); box.className = 'k-legal-box';
+    var top = document.createElement('div'); top.className = 'k-legal-top';
+    var tag = document.createElement('span'); tag.id = 'legalSheetTag';
+    tag.style.cssText = 'font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--cyan)';
+    tag.textContent = 'KINETIC';
+    var cls = document.createElement('button'); cls.type = 'button'; cls.id = 'legalSheetCloseBtn';
+    cls.className = 'menu-btn'; cls.setAttribute('aria-label', 'Cerrar'); cls.textContent = '✕';
+    top.appendChild(tag); top.appendChild(cls);
+    var h3 = document.createElement('h3'); h3.id = 'legalSheetTitle';
+    h3.style.cssText = 'font-size:22px;line-height:1.18;margin-bottom:6px';
+    var body = document.createElement('div'); body.id = 'legalSheetBody';
+    box.appendChild(top); box.appendChild(h3); box.appendChild(body);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    var closeOv = function () {
+      ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+      if (state.lastFocus && typeof state.lastFocus.focus === 'function') { state.lastFocus.focus(); state.lastFocus = null; }
+    };
+    cls.addEventListener('click', closeOv);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) closeOv(); });
+    return ov;
+  }
+
+  function openLegalConcierge(origin) {
+    if (typeof window.__kineticOpenUnifiedConcierge !== 'function') return;
+    ensureLegalOverlay();
+    window.__kineticOpenUnifiedConcierge({
+      overlayId: 'legalSheetOverlay', tagId: 'legalSheetTag', titleId: 'legalSheetTitle', bodyId: 'legalSheetBody',
+      lang: state.lang, ctx: 'landing', ctaClass: 'k-btn-primary', focusOrigin: origin,
+      onOpen: function (orig) { state.lastFocus = orig || document.activeElement; },
+      onCta: function () { window.location.assign('/#waitlist'); }
+    });
+  }
 
   function buildThemeSvg(isLight) {
     var ns = 'http:' + '//www.w3.org/2000/svg';
@@ -113,7 +168,16 @@
         setDrawer(false, href.charAt(0) === '/');
       });
     });
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setDrawer(false); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        setDrawer(false);
+        var ov = byId('legalSheetOverlay');
+        if (ov && ov.classList.contains('open')) {
+          ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+          if (state.lastFocus && typeof state.lastFocus.focus === 'function') { state.lastFocus.focus(); state.lastFocus = null; }
+        }
+      }
+    });
 
     var themeBtn = byId('themeBtn');
     if (themeBtn) themeBtn.addEventListener('click', function () { applyTheme(state.theme === 'light' ? 'dark' : 'light'); });
@@ -124,14 +188,12 @@
       if (!target || !target.closest) return;
       if (target.closest('#kineticFooterMount') || target.closest('.acc-btn') || target.closest('.acc-item')) return;
       if (target.closest('#drawerConciergeBtn')) {
-        setDrawer(false);
-        var fabD = byId('kineticConciergeFab');
-        if (fabD) fabD.click();
+        setDrawer(false, true);
+        openLegalConcierge(byId('menuOpenBtn'));
         return;
       }
       if (target.closest('#headerConciergeBtn')) {
-        var fab = byId('kineticConciergeFab');
-        if (fab) fab.click();
+        openLegalConcierge(byId('headerConciergeBtn'));
       }
     });
   }

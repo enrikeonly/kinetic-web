@@ -51,11 +51,11 @@
     var mount = document.getElementById('kineticShellMount');
     if (!mount || !mount.parentNode) return;
     var rawRoute = mount.getAttribute('data-route');
-    var route = rawRoute === 'socios' ? 'socios' : rawRoute === 'corporativo' ? 'corporativo' : rawRoute === 'terminos' ? 'terminos' : rawRoute === 'eliminar-cuenta' ? 'eliminar-cuenta' : 'landing';
+    var route = rawRoute === 'socios' ? 'socios' : rawRoute === 'corporativo' ? 'corporativo' : rawRoute === 'privacidad' ? 'privacidad' : rawRoute === 'terminos' ? 'terminos' : rawRoute === 'eliminar-cuenta' ? 'eliminar-cuenta' : 'landing';
     var isLanding = route === 'landing';
     var isSocios = route === 'socios';
     var isCorp = route === 'corporativo';
-    var isLegal = route === 'terminos' || route === 'eliminar-cuenta';
+    var isLegal = route === 'privacidad' || route === 'terminos' || route === 'eliminar-cuenta';
 
     var header = el('header', 'topbar');
     var inner = el('div', 'topbar-inner');
@@ -225,7 +225,7 @@
     nav.appendChild(dConc);
 
     [
-      { href: '/privacidad/', i18n: 'fPriv', label: 'Privacidad', active: false },
+      { href: '/privacidad/', i18n: 'fPriv', label: 'Privacidad', active: route === 'privacidad' },
       { href: '/terminos', i18n: 'fTerms', label: 'Términos', active: route === 'terminos' },
       { href: '/eliminar-cuenta', i18n: 'fDelete', label: 'Eliminar cuenta', active: route === 'eliminar-cuenta' },
     ].forEach(function (item) {

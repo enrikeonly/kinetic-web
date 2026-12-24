@@ -33,7 +33,7 @@
       ],
     },
     boxeo: {
-      accentDark: '#00FF66', accentLight: '#047857',
+      accentDark: '#10B981', accentLight: '#047857',
       venue: { es: 'Arena Funcional · Ring', en: 'Functional Arena · Ring' },
       stations: [
         { id: 'B1', label: 'Saco 01', enLabel: 'Bag 01', full: { es: 'Saco 01', en: 'Bag 01' }, price: 250, occ: false },
@@ -169,7 +169,7 @@
     var isEn = state.lang === 'en';
     var isLight = state.theme === 'light';
     var baseAccent = isLight ? sc.accentLight : sc.accentDark;
-    var selAccent = isLight ? '#047857' : '#00FF66';
+    var selAccent = isLight ? '#047857' : '#10B981';
     document.querySelectorAll('[data-demo-scene]').forEach(function (btn) {
       var act = btn.getAttribute('data-demo-scene') === state.scenario;
       btn.classList.toggle('active', act);
