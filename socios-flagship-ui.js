@@ -5,26 +5,38 @@
 
   var DETAILS = {
     'zero-fee': { tag: { es: '$0/MES FIJO', en: '$0/MO FIXED' }, title: { es: 'Cero rentas fijas ni hardware extra', en: 'Zero fixed rent or extra hardware' },
-      bullets: { es: ['$0.00 MXN de suscripción mensual para clubes, estudios, canchas y especialistas.', 'Paridad directa 1 KC = $1.00 MXN en múltiplos de 10 KC y Cero Descuento sobre tu tarifa publicada.', 'Incluye Portal B2B propio y Terminal QR óptica desde cualquier celular o tablet.'],
-        en: ['$0.00 MXN monthly subscription for clubs, studios, courts and specialists.', 'Direct 1 KC = $1.00 MXN parity in 10 KC multiples and Zero Discount on your published rate.', 'Includes self-service B2B Portal and optical QR check-in from any phone or tablet.'] } },
-    'commercial-model': { tag: { es: 'PROGRAMA 12×12 Y LISTA 75/25', en: '12×12 PROGRAM & 75/25 LIST' }, title: { es: 'Esquema comercial transparente', en: 'Transparent commercial model' },
-      bullets: { es: ['Programa 12×12 Sedes Fundadoras: 12 cupos por ciudad al 80% Socio / 20% Kinetic vitalicio condicionado a estándares + 1 Mes Oficial de activaciones al año.', 'Tarifa Oficial de Lista: 75% Socio / 25% Kinetic (IVA incluido, pasarela absorbida por Kinetic) + Promo Bienvenida de lanzamiento 3 meses al 80/20.', 'Cláusula Fiscal Dinámica LIF 2026/2027 según tu CSF vigente ante el SAT.'],
-        en: ['12×12 Founding Venues Program: 12 spots per city at lifetime 80% Partner / 20% Kinetic conditioned on standards + 1 Official Activation Month/year.', 'Official List Rate: 75% Partner / 25% Kinetic (VAT incl., gateway absorbed by Kinetic) + 3-mo 80/20 launch Welcome Promo.', 'Dynamic Mexican SAT Tax Clause (LIF 2026/2027) matched to your valid CSF.'] } },
-    'escrow-qr': { tag: { es: 'GARANTÍA 40% + QR 60S', en: '40% SHIELD + 60S QR' }, title: { es: 'Blindaje anti-inasistencias 40/60', en: '40/60 no-show protection' },
-      bullets: { es: ['Doble Ventana justa: cancelar >=72h (o en 5 min tras reservar) devuelve 100%; entre 72h y 4h aplican Perdones VIP; <4h o No-Show retiene 40% Escrow para tu sede.', '60% restante liberado al instante al escanear la Llave QR dinámica de 60s en recepción.', 'Respaldo con cola offline hasta 24h por si falla el Wi-Fi de tu sede.'],
-        en: ['Fair Dual-Window rule: >=72h (or 5-min grace) cancels refund 100%; 72h–4h use VIP Forgiveness; <4h or No-Show retains 40% Escrow for your venue.', 'Remaining 60% unlocked instantly upon scanning the 60s dynamic QR Key at reception.', 'Built-in offline queue resilience up to 24h if venue Wi-Fi drops.'] } },
-    'spei-weekly': { tag: { es: 'DISPERSIÓN SEMANAL SPEI', en: 'WEEKLY SPEI PAYOUTS' }, title: { es: 'Flujo bancario semanal trazable', en: 'Traceable weekly bank payouts' },
-      bullets: { es: ['Corte automático cada domingo 23:59 y depósito SPEI directo cada miércoles a tu CLABE verificada.', 'Estado de cuenta por sesión en PDF A4 sin cargos ocultos de pasarela.', 'Si tu sede ya cuenta con invitación activa, ingresa directo desde tu Portal de Socios.'],
-        en: ['Automated Sunday 23:59 cutoff and direct Wednesday SPEI transfer to your verified CLABE.', 'Per-session A4 PDF statement with zero hidden gateway fees.', 'Venues with an active invitation sign in directly from your Partner Portal.'] } },
-    'qr-offline': { tag: { es: 'LLAVE QR 60S + OFFLINE 24H', en: '60S QR KEY + 24H OFFLINE' }, title: { es: 'Check-in instantáneo sin filas ni hardware', en: 'Instant check-in with zero hardware' },
-      bullets: { es: ['La Llave QR dinámica rota cada 60 segundos y libera al instante el 60% pendiente al escanear en recepción.', 'Cola de respaldo offline hasta 24h por si cae la señal o Wi-Fi de tu sede.', 'Opera desde cualquier navegador móvil o tablet dentro del Portal de Socios.'],
-        en: ['Dynamic QR Keys rotate every 60 seconds and immediately unlock the remaining 60% at reception check-in.', 'Built-in 24h offline queue resilience if venue Wi-Fi or cellular signal drops.', 'Runs on any mobile browser or tablet inside your Partner Portal.'] } },
+      bullets: { es: ['$0.00 MXN fijos mensuales para clubes, estudios, canchas y especialistas.', 'Paridad 1 KC = $1.00 MXN en múltiplos de 10 KC y Cero Descuento sobre tarifa publicada.', 'Incluye Portal B2B propio y Terminal Óptica QR 60s desde cualquier celular o tablet.'],
+        en: ['$0.00 MXN fixed monthly fee for clubs, studios, courts and specialists.', 'Direct 1 KC = $1.00 MXN parity in 10 KC multiples and Zero Discount on published rates.', 'Includes self-service B2B Portal and 60s Optical QR Terminal on any phone or tablet.'] } },
+    'commercial-model': { tag: { es: 'PARTNER GUIDELINES · 12×12', en: 'PARTNER GUIDELINES · 12×12' }, title: { es: 'Lista 75/25 y Programa 12×12 Fundadoras 80/20', en: '75/25 List & 12×12 Founding 80/20 Program' },
+      bullets: { es: ['Afiliación $0 fijo mensual · Tarifa Lista 75% Socio / 25% Kinetic (IVA incl., pasarela absorbida).', 'Programa 12×12 Sedes Fundadoras 80/20 vitalicio condicionado: >=4 estrellas, <3 Strikes, 1 Mes Oficial/año y Lista de Espera.', '13 DR oficiales bajo Kinetic Partner Guidelines v1.0 con ajuste solo ante reforma legal/fiscal.'],
+        en: ['$0 fixed monthly fee · Official List Rate 75% Partner / 25% Kinetic (VAT incl., gateway absorbed).', '12×12 Founding 80/20 lifetime conditional: >=4 stars, <3 Strikes, 1 Official Month/yr & Waitlist.', '13 official DRs under Kinetic Partner Guidelines v1.0 adjusted only upon statutory change.'] } },
+    'escrow-qr': { tag: { es: 'ESCROW 40/60 · TOPE 200 KC', en: '40/60 ESCROW · 200 KC CAP' }, title: { es: 'Blindaje anti-inasistencias y Llave Óptica QR 60s', en: 'No-show protection & 60s Optical QR Key' },
+      bullets: { es: ['Doble Ventana: >=72h (o 5 min gracia) devuelve 100%; 72h–4h Perdón VIP (Tope Escrow 200 KC); <4h/No-Show retiene 40%.', '60% restante liberado al instante con Llave Óptica QR dinámica 60s (offline seguro 24h, sin hardware extra).', 'Corte automático domingo 23:59:59 America/Mazatlan.'],
+        en: ['Dual-Window: >=72h (or 5-min grace) refunds 100%; 72h–4h VIP Forgiveness (200 KC cap); <4h/No-Show holds 40%.', 'Remaining 60% unlocked via 60s dynamic Optical QR Key (24h offline safe, zero extra hardware).', 'Automated Sunday 23:59:59 America/Mazatlan cutoff.'] } },
+    'spei-weekly': { tag: { es: 'ACLARACIONES 48H · SPEI', en: '48H REVIEW · SPEI' }, title: { es: 'Corte dominical, aclaraciones 48h y SPEI miércoles hábil', en: 'Sunday cutoff, 48h review & Wed business-day SPEI' },
+      bullets: { es: ['Corte domingo 23:59:59 America/Mazatlan, ventana de aclaraciones 48h y dispersión SPEI miércoles hábil a tu CLABE verificada.', 'Estado de cuenta por sesión en PDF A4 con desglose LIF 2026/2027 sin cargos ocultos de pasarela.', 'Si tu sede ya cuenta con invitación activa, ingresa directo desde tu Portal de Socios.'],
+        en: ['Sunday 23:59:59 America/Mazatlan cutoff, 48h review window and Wednesday business-day SPEI payout to verified CLABE.', 'Per-session A4 PDF statement with LIF 2026/2027 breakdown and zero hidden gateway fees.', 'Venues with an active invitation sign in directly from your Partner Portal.'] } },
+    'club-perks': { tag: { es: 'CLUB PERKS · $0 CAJA SEDE', en: 'CLUB PERKS · $0 VENUE COST' }, title: { es: 'Club Perks Gold / Platinum sin impacto en caja', en: 'Gold / Platinum Club Perks with $0 venue cost' },
+      bullets: { es: ['1 a 2 cortesías físicas a elección de la sede (toalla, bebida funcional o acceso lounge).', '$0 impacto en caja de la sede: jamás reduce tu liquidación semanal ni aplica descuentos.', 'Validación óptica <5s en recepción mediante distintivo visual sin datos personales.'],
+        en: ['1 to 2 physical courtesies chosen by the venue (towel, recovery drink or lounge access).', '$0 impact on venue cash flow: never reduces your weekly settlement or applies discounts.', '<5s optical validation at reception using a visual badge with zero personal data.'] } },
+    'fiscal-lif2027': { tag: { es: 'CLÁUSULA FISCAL · LIF 2026/2027', en: 'TAX CLAUSE · LIF 2026/2027' }, title: { es: 'Retenciones dinámicas por RFC/CSF vigente', en: 'Dynamic SAT withholding by valid RFC/CSF' },
+      bullets: { es: ['PF y PM con RFC verificada: retención 2.5% ISR + 50% IVA aplicable conforme a LIF 2026/2027.', 'Incompatibilidad obligatoria: no se admite PF RESICO 626 en operación de plataformas digitales.', 'Solo omisos sin RFC registrada aplican tasa máxima 20% ISR + 16% IVA hasta completar expediente.'],
+        en: ['Verified RFC (PF & PM): 2.5% ISR + 50% VAT withholding under Mexican LIF 2026/2027.', 'Mandatory block: individual PF RESICO 626 regime is incompatible with digital platform payouts.', 'Only unregistered venues without RFC default to 20% ISR + 16% VAT until CSF is verified.'] } },
+    'b2b2e-strikes': { tag: { es: 'B2B2E · 3 STRIKES · NOM-151', en: 'B2B2E · 3 STRIKES · NOM-151' }, title: { es: 'Hoteles SPEI_ONLY sin REPSE y gobernanza oficial', en: 'SPEI_ONLY Hotels without REPSE & governance' },
+      bullets: { es: ['B2B2E Hoteles y Corporativos: operación SPEI_ONLY sin efectivo y Zona Verde sin REPSE (Numeral 11 STPS).', 'Política 3 Strikes y estándar >=4 estrellas para sostener beneficios y permanencia en la red.', 'Contratos, anexos y aceptaciones con evidencia digital NOM-151 (Arts. 89–94 C. Com.).'],
+        en: ['B2B2E Hotels & Corporate: cashless SPEI_ONLY settlement and Green Zone without REPSE (Numeral 11 STPS).', '3 Strikes policy and >=4-star quality bar to preserve benefits and active network status.', 'Agreements and operational acceptances sealed with NOM-151 digital evidence.'] } },
+    'partner-invite': { tag: { es: 'ACCESO PRIVADO SOCIOS', en: 'PRIVATE PARTNER ACCESS' }, title: { es: 'Portal B2B protegido por invitación', en: 'Invite-only B2B Partner Portal' },
+      bullets: { es: ['Durante el pre-lanzamiento el acceso operativo se habilita únicamente a sedes aprobadas con invitación activa.', 'Envía tu Pre-Registro B2B abajo para recibir evaluación comercial y tu pase de alta.', 'Contacto oficial y aclaraciones: soporte@kineticapp.com.mx.'],
+        en: ['During pre-launch operational access is enabled exclusively for approved venues with an active invitation.', 'Submit your B2B Pre-Registration below for commercial review and onboarding credentials.', 'Official contact & support: soporte@kineticapp.com.mx.'] } },
+    'qr-offline': { tag: { es: 'LLAVE ÓPTICA QR 60S · OFFLINE', en: '60S OPTICAL QR · OFFLINE' }, title: { es: 'Check-in instantáneo sin filas ni hardware', en: 'Instant check-in with zero hardware' },
+      bullets: { es: ['La Llave Óptica QR dinámica rota cada 60s y libera al instante el 60% pendiente.', 'Cola offline segura hasta 24h si cae la señal o Wi-Fi de tu sede.', 'Opera desde cualquier navegador móvil o tablet sin hardware adicional.'],
+        en: ['Dynamic Optical QR rotates every 60s and unlocks the remaining 60% immediately.', '24h offline-safe queue keeps check-ins flowing without Wi-Fi.', 'Runs on any mobile browser or tablet with zero extra hardware.'] } },
     'live-payout': { tag: { es: 'ARQUITECTURA DE COBRO EN VIVO', en: 'LIVE PAYOUT ARCHITECTURE' }, title: { es: 'Reparto 80/20 Fundadoras vs 75/25 Lista', en: '80/20 Founding vs 75/25 List Split' },
-      bullets: { es: ['Cero renta fija mensual ($0.00 MXN/mes) y cobro al 100% sobre tu tarifa publicada sin descuentos.', 'Programa 12×12 Sedes Fundadoras (80% Sede / 20% Kinetic) o Tarifa Oficial de Lista (75% Sede / 25% Kinetic, pasarela absorbida).', 'Apartado 40% Escrow anti-inasistencias (<4h) + liberación 60% con QR dinámico de 60s y dispersión SPEI cada miércoles.'],
-        en: ['Zero monthly subscription ($0.00 MXN/mo) and 100% of your published rate honored with zero discounts.', '12×12 Founding Venues Program (80% Partner / 20% Kinetic) or Official List Rate (75% Partner / 25% Kinetic, gateway absorbed).', '40% Escrow no-show protection (<4h) + 60% unlock via 60s dynamic QR and Wednesday SPEI payouts.'] } },
+      bullets: { es: ['$0 fijo mensual y 100% de tu tarifa publicada sin descuentos ni hardware extra.', '12×12 Fundadoras (80/20 vitalicio condicionado) o Tarifa Lista (75/25, pasarela absorbida).', 'Escrow 40/60 (Tope 200 KC), corte domingo 23:59:59 America/Mazatlan, aclaraciones 48h y SPEI miércoles hábil.'],
+        en: ['$0 fixed monthly fee and 100% of your published rate with zero extra hardware.', '12×12 Founding (conditional lifetime 80/20) or Official List (75/25, gateway absorbed).', '40/60 Escrow (200 KC cap), Sunday 23:59:59 America/Mazatlan cutoff, 48h review & Wed SPEI.'] } },
     'sim-detail': { tag: { es: 'DESGLOSE DEL SIMULADOR', en: 'SIMULATOR BREAKDOWN' }, title: { es: 'Cómo calculamos tu ingreso en horas valle', en: 'How off-peak recovered revenue works' },
-      bullets: { es: ['Bruto semanal = (lugares valle × tarifa) + (inasistencias <4h × 40% Garantía No-Show).', 'Neto SPEI semanal y mensual = Bruto × 80% (Fundadoras 12×12 / Promo 3m) o 75% (Tarifa Lista), sin decimales ocultos.', 'La tarjeta Garantía 40% muestra el monto bruto reservado por inasistencias antes del reparto SPEI.'],
-        en: ['Weekly gross = (off-peak spots × rate) + (no-shows <4h × 40% No-Show Shield).', 'Weekly & monthly net SPEI = Gross × 80% (12×12 Founding / 3-mo Promo) or 75% (List Rate).', 'The 40% Shield metric shows gross protected booking deposits prior to SPEI split.'] } },
+      bullets: { es: ['Bruto semanal = (lugares valle × tarifa) + (inasistencias <4h × 40% Garantía No-Show).', 'Neto SPEI = Bruto × 80% (12×12 Fundadoras) o 75% (Lista), sujeto a retención LIF 2026/2027 según RFC/CSF.', 'La tarjeta Garantía 40% muestra el monto bruto reservado antes del reparto SPEI.'],
+        en: ['Weekly gross = (off-peak spots × rate) + (no-shows <4h × 40% No-Show Shield).', 'Net SPEI = Gross × 80% (12×12 Founding) or 75% (List), subject to LIF 2026/2027 per RFC/CSF.', 'The 40% Shield metric shows gross held deposits prior to SPEI split.'] } },
   };
 
   function byId(id) { return document.getElementById(id); }
@@ -130,38 +142,7 @@
       onCta: function () { closeModal(); var el = byId('triaje'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
   }
 
-  function hasActivePartnerAccess() {
-    try {
-      if (window.localStorage.getItem('@kinetic_web_invite_grant_kenc_v2')) return true;
-      for (var i = 0; i < window.localStorage.length; i += 1) {
-        var k = window.localStorage.key(i) || '';
-        if (k.indexOf('auth-token') !== -1 && window.localStorage.getItem(k)) return true;
-      }
-    } catch (e) { void e; }
-    return false;
-  }
-
-  function openPartnerGateModal(origin) {
-    var en = state.lang === 'en';
-    var wrap = document.createElement('div');
-    var p = document.createElement('p');
-    p.style.cssText = 'font-size:14px;color:var(--text-sec);line-height:1.55;margin:10px 0 18px;';
-    p.textContent = en
-      ? 'Partner Hub (/partner) is open exclusively to invited founding clubs & specialists during pre-launch. Submit your venue request below to receive your private pass.'
-      : 'El Panel de Socios (/partner) opera con invitación privada durante el pre-lanzamiento. Registra tu sede para recibir tu clave de acceso o entra con tu sesión autorizada.';
-    var row = document.createElement('div');
-    row.className = 'cta-row';
-    var req = document.createElement('a');
-    req.href = '#triaje'; req.className = 'btn-cyan'; req.style.flex = '1';
-    req.textContent = en ? 'Request Founding Pass ›' : 'Solicitar Alta Fundadora ›';
-    req.addEventListener('click', closeModal);
-    var go = document.createElement('a');
-    go.href = '/partner'; go.className = 'btn-violet';
-    go.textContent = en ? 'I Have an Invite → /partner' : 'Tengo Invitación → /partner';
-    row.appendChild(req); row.appendChild(go);
-    wrap.appendChild(p); wrap.appendChild(row);
-    showSheet(en ? 'PRIVATE PARTNER ACCESS' : 'ACCESO PRIVADO SOCIOS', en ? 'Partner Hub Pre-Launch Gate' : 'Panel B2B por Invitación', wrap, origin);
-  }
+  function openPartnerGateModal(origin) { openDetail('partner-invite', origin); }
 
   function updateFab() {
     var fab = byId('sociosConciergeFab'), ov = byId('sociosSheetOverlay'), dr = byId('navDrawer');
@@ -212,7 +193,7 @@
     document.querySelectorAll('[data-sdetail]').forEach(function (b) { b.addEventListener('click', function () { openDetail(b.getAttribute('data-sdetail'), b); }); });
     if (byId('sociosSheetOverlay')) byId('sociosSheetOverlay').addEventListener('click', function (ev) { if (ev.target === byId('sociosSheetOverlay')) closeModal(); });
     document.querySelectorAll('a[href="/partner"]').forEach(function (lnk) {
-      lnk.addEventListener('click', function (ev) { if (!hasActivePartnerAccess()) { ev.preventDefault(); setDrawer(false, true); openPartnerGateModal(lnk); } });
+      lnk.addEventListener('click', function (ev) { ev.preventDefault(); setDrawer(false, true); openPartnerGateModal(lnk); });
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') { closeModal(); setDrawer(false); return; }

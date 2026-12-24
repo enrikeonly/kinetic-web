@@ -33,7 +33,7 @@
           body: 'Retención 40% Escrow; falta <4h o No-Show conserva el 40% para tu sede.',
           bullets: [
             'Cada apartado retiene 40% en custodia al instante de reservar.',
-            'Doble Ventana justa: >=72h (o en 5 min tras reservar) devuelve 100%; 72h–4h usa Perdón VIP.',
+            'Doble Ventana justa: >=72h (o en 5 min tras reservar) devuelve 100%; 72h–4h usa Perdón VIP (Tope Escrow 200 KC).',
             'Cancelación <4h o inasistencia conserva el 40% Escrow acreditado a tu sede.',
           ],
         },
@@ -52,9 +52,9 @@
           head: 'Dispersión semanal directa a tu CLABE',
           body: 'Corte domingo 23:59 y depósito SPEI cada miércoles.',
           bullets: [
-            'Corte automático cada domingo 23:59 y depósito bancario SPEI cada miércoles a tu CLABE verificada.',
-            'Programa 12×12 Fundadoras (80% Sede / 20% Kinetic) o Tarifa Oficial de Lista (75% Sede / 25% Kinetic).',
-            'Estado de cuenta por sesión en PDF A4 con retenciones fiscales LIF 2026/2027 según tu CSF.',
+            'Corte automático domingo 23:59:59 America/Mazatlan, aclaraciones 48h y SPEI miércoles hábil a tu CLABE verificada.',
+            'Programa 12×12 Fundadoras (80/20 vitalicio condicionado: >=4 estrellas, <3 Strikes) o Lista 75/25.',
+            'LIF 2026/2027: 2.5% ISR + 50% IVA (RFC verificada); incompatibilidad PF RESICO 626; 20% ISR + 16% IVA solo omisos.',
           ],
         },
       ],
@@ -87,8 +87,8 @@
           v: 'Corte dominical y cumplimiento LIF 2026/2027 por RFC/CSF.',
           bullets: [
             'Pasarela bancaria absorbida íntegramente por Kinetic dentro de la comisión oficial.',
-            'Cálculo fiscal automático alineado a LIF 2026/2027 según constancia fiscal vigente.',
-            'Depósito cada miércoles con trazabilidad por reserva y garantías No-Show.',
+            'B2B2E Hoteles SPEI_ONLY sin REPSE (Numeral 11 STPS) y Club Perks Gold/Platinum ($0 caja sede, validación <5s).',
+            'Política 3 Strikes, NOM-151 y depósito SPEI miércoles hábil tras corte domingo 23:59:59 America/Mazatlan.',
           ],
         },
         {
