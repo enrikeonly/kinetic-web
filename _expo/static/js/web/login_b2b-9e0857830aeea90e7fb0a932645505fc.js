@@ -1,3 +1,3 @@
 var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="e4d38ef5-e312-424f-a472-1967faeedefa",_sentryDebugIdIdentifier="sentry-dbid-e4d38ef5-e312-424f-a472-1967faeedefa")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.8.6"};
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.9.19"};
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return u}});var n=r(d[0]),t=r(d[1]);function u(){return(0,t.jsx)(n.UnifiedLoginScreen,{initialMode:"b2b"})}},759,[758,6]);

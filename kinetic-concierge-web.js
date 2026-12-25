@@ -62,8 +62,8 @@
       return {
         matched: true,
         text: en
-          ? 'Dual-Window Refund Rule: 100% refund if >=72h prior or within 5 min after booking; between 72h–4h VIP Forgiveness applies (Silver 1, Gold 2, Platinum 3/mo); under 4h or No-Show retains 40% Escrow for the venue (0% charge of the remaining 60%). PROFECO Art. 76 Bis rights: 5-calendar-day renewal notice, 30d Pause (max 2/yr), 1-Tap Cancel. Support: soporte@kineticapp.com.mx.'
-          : 'Regla de Doble Ventana (reembolsos): 100% si cancelas >=72h antes o en los primeros 5 min; entre 72h–4h aplican Perdones VIP (Silver 1, Gold 2, Platinum 3/mes); en <4h o No-Show se retiene 40% Escrow para la sede (0% cobro del 60%). Derechos PROFECO Art. 76 Bis: aviso 5 días naturales, Pausa 30d (máx. 2/año) y Baja 1-Tap. Soporte: soporte@kineticapp.com.mx.',
+          ? 'Dual-Window Refund Rule: 100% refund if >=72h prior or within 5 min after booking; between 72h–4h VIP Forgiveness applies (Silver 1, Gold 2, Platinum 3/mo); under 4h or No-Show retains 40% Escrow for the venue (0% charge of the remaining 60%). PROFECO Art. 76 Bis rights: 5-calendar-day renewal notice, 30d Pause (2/2/3/4 per yr by VIP tier), 1-Tap Cancel. Support: soporte@kineticapp.com.mx.'
+          : 'Regla de Doble Ventana (reembolsos): 100% si cancelas >=72h antes o en los primeros 5 min; entre 72h–4h aplican Perdones VIP (Silver 1, Gold 2, Platinum 3/mes); en <4h o No-Show se retiene 40% Escrow para la sede (0% cobro del 60%). Derechos PROFECO Art. 76 Bis: aviso 5 días naturales, Pausa 30d (2/2/3/4 al año por nivel VIP) y Baja 1-Tap. Soporte: soporte@kineticapp.com.mx.',
       };
     }
     if (/\b(3d|seleccion|selection|espacio|estacion|cama|reformer|bici|bicicleta|camilla|spot|station|bed|bike|court)\b/.test(q)) {
@@ -87,8 +87,8 @@
         matched: true,
         ctaRole: roleHint || 'club',
         text: en
-          ? 'Clubs, studios & specialists join at $0/mo fixed fee and 100% published tariff: 75/25 List Rate, 12×12 Founding Program (12 spots/city at conditional lifetime 80/20 + 1 Official Month/yr) and 3-mo 80/20 launch promo. Includes 40% No-Show guarantee, 60s offline QR (24h), and Wednesday SPEI payouts.'
-          : 'Clubes, estudios y consultorios operan con $0/mes fijo y cobro íntegro sobre su tarifa: Tarifa Lista 75/25, Programa 12×12 (12 Sedes Fundadoras por ciudad con 80/20 vitalicio condicionado + 1 Mes Oficial/año) y Promo de lanzamiento 3 meses 80/20. Garantía 40% No-Show, QR 60s (24h offline) y pagos SPEI los miércoles.',
+          ? 'Clubs, studios & specialists join at $0/mo fixed fee and 100% published tariff: 75/25 List Rate, 12×12 Founding Program (12 spots/city at conditional lifetime 80/20 + 1 Official Month/yr) and 3-mo 80/20 launch promo. Includes 40% No-Show guarantee, 60s offline QR (24h), and Net D+7 Escrow SPEI payouts (Wed cut -> next business Wed).'
+          : 'Clubes, estudios y consultorios operan con $0/mes fijo y cobro íntegro sobre su tarifa: Tarifa Lista 75/25, Programa 12×12 (12 Sedes Fundadoras por ciudad con 80/20 vitalicio condicionado + 1 Mes Oficial/año) y Promo de lanzamiento 3 meses 80/20. Garantía 40% No-Show, QR 60s (24h offline) y pagos SPEI bajo Escrow D+7 neto (corte miércoles -> miércoles siguiente hábil).',
       };
     }
     if (isCorp && /\b(descuento|discount|tarifa|rate|calidad|quality|horario|prime)\b/.test(q)) {
@@ -146,8 +146,8 @@
               : 'Kinetic Corporativo brinda a empresas y hoteles un pase portátil en +230 disciplinas con 3 modalidades, bono +5% a +10% en KC, tarifa íntegra para sedes top y reportes agregados bajo LFPDPPP 2025 / SABG.')
           : isSoc
             ? (en
-                ? 'Kinetic connects athletes with your club or clinic at $0/mo fixed fee: 40% Escrow No-Show protection, 60s dynamic QR check-in (24h offline), and Wednesday SPEI settlements.'
-                : 'Kinetic conecta atletas activos con tu club o consultorio a $0/mes fijo: Garantía 40% Escrow anti-inasistencias, check-in QR 60s (24h offline) y pagos SPEI cada miércoles.')
+                ? 'Kinetic connects athletes with your club or clinic at $0/mo fixed fee: 40% Escrow No-Show protection, 60s dynamic QR check-in (24h offline), and Net D+7 SPEI settlements (Wed -> next Wed).'
+                : 'Kinetic conecta atletas activos con tu club o consultorio a $0/mes fijo: Garantía 40% Escrow anti-inasistencias, check-in QR 60s (24h offline) y pagos SPEI D+7 neto (corte mié -> mié siguiente).')
             : (en
                 ? 'Kinetic is the all-in-one fitness, sports & wellness pass: choose your exact 3D spot before leaving home, book with 40/60 Escrow (1 KC = $1 MXN), enter via 60s QR, and level up across 4 athletic pillars.'
                 : 'Kinetic es el pase digital que conecta más de 230 disciplinas de fitness, deporte y recuperación: eliges tu lugar exacto en 3D antes de salir, apartas con 40% Escrow (1 KC = $1 MXN) y entrenas sin filas con QR de 60s.'),
@@ -263,7 +263,7 @@
               : '¡Hola! Soy tu Concierge 24/7 de Kinetic Corporativo. Pregúntame sobre las 3 modalidades, Cero Descuento al Afiliado, privacidad RH o convenios para hoteles.')
           : isSoc
             ? (isEn
-                ? 'Welcome to Kinetic Concierge 24/7 for Clubs & Specialists. Ask about $0/mo fixed fee, the 12×12 program, 40% No-Show protection, or Wednesday SPEI payouts.'
+                ? 'Welcome to Kinetic Concierge 24/7 for Clubs & Specialists. Ask about $0/mo fixed fee, the 12×12 program, 40% No-Show protection, or Net D+7 SPEI payouts.'
                 : '¡Hola! Soy tu Concierge 24/7 de Kinetic para Clubes y Especialistas. Pregúntame sobre $0/mes fijo, el programa 12×12, Garantía 40% No-Show o pagos SPEI.')
             : (isEn
                 ? 'Welcome to Kinetic Concierge 24/7. Ask about 3D spot selection, class cancellations, flexible plans, or training across verified clubs and studios.'

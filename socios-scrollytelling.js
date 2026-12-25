@@ -48,11 +48,11 @@
           ],
         },
         {
-          code: '04', tag: 'SPEI MIÉRCOLES (12×12 · 75/25)',
+          code: '04', tag: 'SPEI D+7 NETO (12×12 · 75/25)',
           head: 'Dispersión semanal directa a tu CLABE',
-          body: 'Corte domingo 23:59 y depósito SPEI cada miércoles.',
+          body: 'Corte miércoles 23:59 y depósito SPEI miércoles siguiente (+7d).',
           bullets: [
-            'Corte automático domingo 23:59:59 America/Mazatlan, aclaraciones 48h y SPEI miércoles hábil a tu CLABE verificada.',
+            'Corte automático miércoles 23:59:59 America/Mazatlan, aclaraciones 48h y SPEI miércoles siguiente hábil (+7 días netos) a tu CLABE verificada.',
             'Programa 12×12 Fundadoras (80/20 vitalicio condicionado: >=4 estrellas, <3 Strikes) o Lista 75/25.',
             'LIF 2026/2027: 2.5% ISR + 50% IVA (RFC verificada); incompatibilidad PF RESICO 626; 20% ISR + 16% IVA solo omisos.',
           ],
@@ -84,11 +84,11 @@
         {
           code: 'SPEI', tag: 'CONCILIACIÓN AUTOMÁTICA',
           k: 'Dispersión SPEI 75/25 · 80/20*',
-          v: 'Corte dominical y cumplimiento LIF 2026/2027 por RFC/CSF.',
+          v: 'Corte miércoles 23:59 (D+7) y cumplimiento LIF 2026/2027 por RFC/CSF.',
           bullets: [
             'Pasarela bancaria absorbida íntegramente por Kinetic dentro de la comisión oficial.',
             'B2B2E Hoteles SPEI_ONLY sin REPSE (Numeral 11 STPS) y Club Perks Gold/Platinum ($0 caja sede, validación <5s).',
-            'Política 3 Strikes, NOM-151 y depósito SPEI miércoles hábil tras corte domingo 23:59:59 America/Mazatlan.',
+            'Política 3 Strikes, NOM-151 y depósito SPEI miércoles siguiente hábil (D+7) tras corte miércoles 23:59:59 America/Mazatlan.',
           ],
         },
         {
@@ -138,11 +138,11 @@
           ],
         },
         {
-          code: '04', tag: 'SPEI WEDNESDAY (12×12 · 75/25)',
+          code: '04', tag: 'NET D+7 SPEI (12×12 · 75/25)',
           head: 'Weekly bank payout to verified CLABE',
-          body: 'Sunday 23:59 cutoff and Wednesday SPEI transfer.',
+          body: 'Wednesday 23:59 cutoff and next Wed SPEI transfer (+7d).',
           bullets: [
-            'Automated Sunday 23:59 cutoff and Wednesday SPEI transfer to your verified CLABE.',
+            'Automated Wednesday 23:59:59 cutoff and next business Wednesday SPEI transfer (+7 net days) to your verified CLABE.',
             '12×12 Founding Program (80/20) or Official List Rate (75% Partner / 25% Kinetic).',
             'Per-session A4 PDF statements with automated Mexican LIF 2026/2027 tax rules.',
           ],
@@ -174,11 +174,11 @@
         {
           code: 'SPEI', tag: 'AUTO SETTLEMENT',
           k: 'Weekly 75/25 · 80/20* SPEI Payouts',
-          v: 'Sunday cutoff and LIF 2026/2027 handling by RFC/CSF.',
+          v: 'Wednesday cutoff (D+7) and LIF 2026/2027 handling by RFC/CSF.',
           bullets: [
             'Card gateway fees absorbed cleanly by Kinetic inside the published split.',
             'Automated Mexican SAT LIF 2026/2027 handling matched to your valid CSF.',
-            'Every Wednesday deposit itemized by check-in and No-Show protection.',
+            'Every Net D+7 Wednesday deposit itemized by check-in and No-Show protection.',
           ],
         },
         {

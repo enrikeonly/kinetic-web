@@ -1,3 +1,3 @@
 var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="eddff10c-49a9-490a-ae57-37e1b58c1b91",_sentryDebugIdIdentifier="sentry-dbid-eddff10c-49a9-490a-ae57-37e1b58c1b91")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.8.6"};
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.9.19"};
 __d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return u.default}});var e,t=r(d[0]),u=(e=t)&&e.__esModule?e:{default:e}},770,[769]);

@@ -1,3 +1,3 @@
 var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="91485fc4-8dd0-4d7b-ae58-3fe2cfb1239c",_sentryDebugIdIdentifier="sentry-dbid-91485fc4-8dd0-4d7b-ae58-3fe2cfb1239c")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.8.6"};
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Kinetic", version: "2.9.19"};
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return s}});var t=r(d[0]);r(d[1]);var n=r(d[2]);function s(){const s=(0,t.useLocalSearchParams)(),o=Array.isArray(s.mode)?s.mode[0]:s.mode,c=String(o||'').trim();return'b2b'===c.toLowerCase()?(0,n.jsx)(t.Redirect,{href:"/register_b2b"}):c.length>0?(0,n.jsx)(t.Redirect,{href:{pathname:'/register',params:{mode:c}}}):(0,n.jsx)(t.Redirect,{href:"/register"})}},768,[776,12,6]);
